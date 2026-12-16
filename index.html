@@ -45,7 +45,6 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar for dark Showa luxury theme */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -95,10 +94,10 @@
           <div class="flex items-center gap-2">
             <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-washi">Hành Trình Tuyết Trắng 2027</h1>
             <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">14 Ngày</span>
-            <button onclick="switchTab('prep')" id="cloud-status-pill" title="Cấu hình đồng bộ 2 vợ chồng"
+            <button onclick="switchTab('prep')" id="cloud-status-pill" title="Trạng thái đồng bộ 2 vợ chồng"
               class="text-[11px] px-2.5 py-0.5 rounded-full bg-charcoal border border-borderDark text-ash hover:border-gold/50 flex items-center gap-1.5 transition-colors">
               <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span id="cloud-status-text">Offline (Máy này)</span>
+              <span id="cloud-status-text">Đang kết nối...</span>
             </button>
           </div>
           <p class="text-xs text-ash">Tokyo • Tohoku • Hokkaido • Tháng 1/2027 (Tàu & Ryokan)</p>
@@ -331,26 +330,25 @@
                 </div>
                 <div>
                   <h3 class="font-serif text-xl font-bold text-washi">Đồng Bộ 2 Vợ Chồng (Samsung & iPhone)</h3>
-                  <p class="text-xs text-ash">Cập nhật tính năng mới không bao giờ mất dữ liệu</p>
+                  <p class="text-xs text-ash">Đã tích hợp sẵn dự án Firebase nhatban2027</p>
                 </div>
               </div>
             </div>
 
-            <div class="bg-sumi/70 border border-borderDark rounded-xl p-3.5 text-xs text-ash space-y-2 leading-relaxed">
-              <p><strong class="text-gold">Bước 1:</strong> Tạo 1 project miễn phí tại <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="text-gold underline">console.firebase.google.com</a> → Bật <strong>Firestore Database</strong> (chế độ Test mode) và <strong>Authentication (Anonymous)</strong>.</p>
-              <p><strong class="text-gold">Bước 2:</strong> Vào <em>Project Settings</em> → thêm Web App → copy đoạn <code class="text-washi">firebaseConfig = { ... }</code> dán vào ô dưới, đặt chung 1 <strong>Mã Chuyến Đi</strong> cho cả 2 máy.</p>
+            <div class="bg-sumi/70 border border-borderDark rounded-xl p-3.5 text-xs text-ash space-y-1.5 leading-relaxed">
+              <p><strong class="text-gold">Tự động kết nối:</strong> Ứng dụng đã cấu hình sẵn phòng chung <code class="text-washi font-semibold">nha-minh-2027</code>. Chỉ cần bạn và vợ mở cùng đường link web trên Samsung & iPhone là dữ liệu tự động đồng bộ tức thì!</p>
             </div>
 
             <div class="space-y-3">
               <div>
                 <label class="block text-xs text-ash uppercase tracking-wider mb-1">Mã Phòng Chuyến Đi Chung (2 máy nhập giống nhau)</label>
-                <input id="cloud-room-id" type="text" placeholder="VD: nhatban2027-giadinh"
+                <input id="cloud-room-id" type="text" value="nha-minh-2027" placeholder="VD: nha-minh-2027"
                   class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2 text-sm text-gold font-medium focus:outline-none focus:border-gold" />
               </div>
 
               <div>
-                <label class="block text-xs text-ash uppercase tracking-wider mb-1">Dán Firebase Config (JSON hoặc đoạn code JS từ Firebase)</label>
-                <textarea id="cloud-firebase-config" rows="4" placeholder='{"apiKey": "AIza...", "authDomain": "...", "projectId": "..."}'
+                <label class="block text-xs text-ash uppercase tracking-wider mb-1">Firebase Config (Đã điền sẵn)</label>
+                <textarea id="cloud-firebase-config" rows="4"
                   class="w-full bg-sumi border border-borderDark rounded-xl p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-gold"></textarea>
               </div>
 
@@ -1521,6 +1519,16 @@
 
     // ==================== STATE MANAGEMENT & REAL-TIME CLOUD SYNC ====================
     const CLOUD_CONFIG_KEY = 'japan_winter_2027_cloud_cfg';
+    const DEFAULT_ROOM_ID = 'nha-minh-2027';
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBzN3Y4k7mtqKQuNnVLRjWpopZ4np7l-mE",
+      authDomain: "nhatban2027-7c55d.firebaseapp.com",
+      projectId: "nhatban2027-7c55d",
+      storageBucket: "nhatban2027-7c55d.firebasestorage.app",
+      messagingSenderId: "1074664153087",
+      appId: "1:1074664153087:web:64aa1913d5d4b93c7a91ca"
+    };
+
     let appData = loadData();
     let activeVaultTag = 'ALL';
     let pushingVaultItemId = null;
@@ -1561,13 +1569,18 @@
 
     function parseFirebaseConfigInput(rawText) {
       let cleaned = (rawText || '').trim();
-      // Allow pasting full JS snippet like `const firebaseConfig = { ... };`
-      const braceStart = cleaned.indexOf('{');
-      const braceEnd = cleaned.lastIndexOf('}');
-      if (braceStart !== -1 && braceEnd > braceStart) {
-        cleaned = cleaned.slice(braceStart, braceEnd + 1);
+      // Match specifically the `firebaseConfig = { ... }` block if user pasted full SDK snippet
+      const cfgMatch = cleaned.match(/firebaseConfig\s*=\s*(\{[\s\S]*?\});/);
+      if (cfgMatch && cfgMatch[1]) {
+        cleaned = cfgMatch[1];
+      } else {
+        const braceStart = cleaned.indexOf('{');
+        const braceEnd = cleaned.lastIndexOf('}');
+        if (braceStart !== -1 && braceEnd > braceStart) {
+          cleaned = cleaned.slice(braceStart, braceEnd + 1);
+        }
       }
-      // Quote unquoted JS object keys safely if user pasted JS object literal
+      // Quote unquoted JS object keys safely without corrupting URLs like "https://..."
       const jsonReady = cleaned
         .replace(/,\s*}/g, '}')
         .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
@@ -1626,7 +1639,6 @@
         const roomRef = doc(db, 'artifacts', 'japan-trip-2027', 'public', 'data', 'trips', roomId);
         const snap = await getDoc(roomRef);
         if (!snap.exists()) {
-          // Seed cloud room with current local data
           await pushStateToCloud();
         }
 
@@ -1673,7 +1685,7 @@
       const roomId = (document.getElementById('cloud-room-id').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const rawCfg = document.getElementById('cloud-firebase-config').value;
       if (!roomId) {
-        showToast('Vui lòng nhập Mã Phòng Chuyến Đi (VD: nhatban2027)!');
+        showToast('Vui lòng nhập Mã Phòng Chuyến Đi (VD: nha-minh-2027)!');
         return;
       }
       try {
@@ -1971,50 +1983,6 @@
       renderDayPills();
     }
 
-    function navigateToStay() {
-      const day = appData.days[appData.selectedDayIndex];
-      if (!day) return;
-      const rawMapUrl = (day.stayMapUrl || '').trim();
-      const stayName = (day.stay || '').trim();
-
-      if (!rawMapUrl && !stayName) {
-        showToast('Hãy nhập tên nơi lưu trú hoặc dán link Google Maps trước!');
-        document.getElementById('day-stay-map-input').focus();
-        return;
-      }
-
-      // Extract destination query or coordinates from Google Maps URL if available, else fallback to stay name
-      let destination = stayName;
-      if (rawMapUrl) {
-        try {
-          const urlObj = new URL(rawMapUrl);
-          const qParam = urlObj.searchParams.get('q') || urlObj.searchParams.get('query') || urlObj.searchParams.get('destination');
-          const placeMatch = rawMapUrl.match(/\/place\/([^/@?]+)/);
-          const coordMatch = rawMapUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-
-          if (qParam) {
-            destination = decodeURIComponent(qParam.replace(/\+/g, ' '));
-          } else if (placeMatch && placeMatch[1]) {
-            destination = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
-          } else if (coordMatch) {
-            destination = `${coordMatch[1]},${coordMatch[2]}`;
-          } else if (stayName) {
-            destination = stayName;
-          } else {
-            // Short link like maps.app.goo.gl -> open directly so Google Maps app resolves the pin
-            window.open(rawMapUrl, '_blank', 'noopener,noreferrer');
-            return;
-          }
-        } catch (e) {
-          destination = stayName || rawMapUrl;
-        }
-      }
-
-      // Google Maps Universal Directions URL (omitting origin defaults to user's live GPS location)
-      const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=transit`;
-      window.open(directionsUrl, '_blank', 'noopener,noreferrer');
-    }
-
     function addNewDay() {
       const nextNum = appData.days.length + 1;
       appData.days.push({
@@ -2063,19 +2031,16 @@
       document.getElementById('act-tags').value = act ? (act.tags || []).join(', ') : '';
       document.getElementById('act-notes').value = act ? (act.notes || '') : '';
 
-      // Populate vault picker
       const picker = document.getElementById('act-vault-picker');
       picker.innerHTML = `<option value="">-- Chọn một địa điểm/video từ Kho Link để điền tự động --</option>` +
         (appData.vault || []).map(v => `<option value="${v.id}">[${v.region}] ${escapeHtml(v.title)}</option>`).join('');
 
-      // Links
       const linksContainer = document.getElementById('act-links-container');
       linksContainer.innerHTML = '';
       if (act && act.links && act.links.length > 0) {
         act.links.forEach(l => addActivityLinkRow(l.label, l.url));
       }
 
-      // Images
       tempModalImages.act = act && act.images ? [...act.images] : [];
       renderModalImagePreviews('act');
 
@@ -2199,7 +2164,6 @@
       const regionFilter = document.getElementById('vault-filter-region').value;
       const platformFilter = document.getElementById('vault-filter-platform').value;
 
-      // Collect all unique tags
       const allTags = new Set();
       (appData.vault || []).forEach(v => (v.tags || []).forEach(t => allTags.add(t)));
 
@@ -2432,7 +2396,6 @@
       const item = (appData.vault || []).find(v => v.id === vaultId);
       if (!item || !item.subItems || !item.subItems[subIdx]) return;
       item.subItems[subIdx].image = dataUrl;
-      // Also update card cover if it is still the default placeholder
       if (!item.images || item.images.length === 0 || item.images[0].includes('unsplash.com')) {
         item.images = [dataUrl];
       }
@@ -2531,7 +2494,6 @@
       let current = null;
 
       lines.forEach(line => {
-        // Match numbered items like "1. Name - Desc" or "**1. Name**" or "- Name: Desc"
         const numberedMatch = line.match(/^(?:\*+)?(\d+[\.\)\-:]|\•|\-)\s*(.+)$/);
         if (numberedMatch) {
           if (current) items.push(current);
@@ -2554,7 +2516,6 @@
       });
       if (current) items.push(current);
 
-      // Map uploaded images sequentially to parsed sub-items
       items.forEach((it, idx) => {
         if (images[idx]) it.image = images[idx];
       });
@@ -2602,7 +2563,6 @@
         throw new Error('Dữ liệu JSON không hợp lệ');
       }
 
-      // Case A: Full trip backup object { days: [...], vault: [...] }
       if (Array.isArray(parsed.days)) {
         appData = parsed;
         appData.selectedDayIndex = 0;
@@ -2615,7 +2575,6 @@
         return;
       }
 
-      // Case B: Array of product/item objects from Gemini (e.g., [{ id, brand, name, area, priceJpy, storage, description, sourceUrl }, ...])
       if (Array.isArray(parsed) && parsed.length > 0 && !parsed[0].title && (parsed[0].name || parsed[0].description)) {
         const firstUrl = (parsed[0].sourceUrl || parsed[0].url || '').split('&t=')[0] || 'https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport';
         const isNewChitose = parsed.some(x => String(x.id || '').startsWith('cts-') || String(x.area || '').includes('Nội địa') || String(x.area || '').includes('Smile Road'));
@@ -2664,7 +2623,6 @@
         return;
       }
 
-      // Case C: Array of standard vault items [ { title, ... } ] or single vault item { title, ... }
       const itemsToAdd = Array.isArray(parsed) ? parsed : [parsed];
       let addedCount = 0;
       if (!appData.vault) appData.vault = [];
@@ -2710,7 +2668,6 @@
         showToast('Vui lòng dán đoạn mã JSON vào ô!');
         return;
       }
-      // Clean optional markdown ```json ... ``` wrapper
       raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
       try {
         const parsed = JSON.parse(raw);
@@ -2843,7 +2800,7 @@
         title: item.title,
         tags: [...(item.tags || [])],
         notes: (item.subItems && item.subItems.length > 0)
-          ? `${item.notes || ''}\n\nDanh sách 15 món đặc sản:\n` + item.subItems.map(s => `• ${s.name} (${s.badge || ''})`).join('\n')
+          ? `${item.notes || ''}\n\nDanh sách đặc sản:\n` + item.subItems.map(s => `• ${s.name} (${s.badge || ''})`).join('\n')
           : (item.notes || ''),
         links: item.url ? [{ label: item.platform || 'Link', url: item.url }] : [],
         images: [...(item.images || [])]
@@ -3159,14 +3116,15 @@
       updateVaultBadge();
       lucide.createIcons();
 
-      // Auto-reconnect cloud sync if previously configured on this device
+      // Auto-connect using saved config or pre-configured Firebase project
       try {
         const savedCloud = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY) || 'null');
-        if (savedCloud && savedCloud.configObj && savedCloud.roomId) {
-          document.getElementById('cloud-room-id').value = savedCloud.roomId;
-          document.getElementById('cloud-firebase-config').value = JSON.stringify(savedCloud.configObj, null, 2);
-          initCloudSync(savedCloud.configObj, savedCloud.roomId, false);
-        }
+        const activeCfg = (savedCloud && savedCloud.configObj) ? savedCloud.configObj : DEFAULT_FIREBASE_CONFIG;
+        const activeRoom = (savedCloud && savedCloud.roomId) ? savedCloud.roomId : DEFAULT_ROOM_ID;
+
+        document.getElementById('cloud-room-id').value = activeRoom;
+        document.getElementById('cloud-firebase-config').value = JSON.stringify(activeCfg, null, 2);
+        initCloudSync(activeCfg, activeRoom, false);
       } catch (e) {}
     });
   </script>
