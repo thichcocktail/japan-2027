@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Nhật Bản 2027" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0D0D0D" />
-  <title>Nhật Bản Mùa Tuyết 2027 | Lịch Trình 14 Ngày</title>
+  <title>Nhật Bản Mùa Tuyết 2027 | 09/02 – 24/02/2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,14 +61,14 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-washi">Hành Trình Tuyết Trắng 2027</h1>
-            <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">14 Ngày</span>
+            <span id="header-days-badge" class="hidden sm:inline-block text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">16 Ngày</span>
             <button onclick="switchTab('prep')" id="cloud-status-pill" title="Trạng thái đồng bộ 2 vợ chồng"
               class="text-[11px] px-2.5 py-0.5 rounded-full bg-charcoal border border-borderDark text-ash hover:border-gold/50 flex items-center gap-1.5 transition-colors">
               <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
               <span id="cloud-status-text">Đang kết nối...</span>
             </button>
           </div>
-          <p class="text-xs text-ash">Tokyo • Tohoku • Hokkaido • Tháng 1/2027 (Tàu & Ryokan)</p>
+          <p class="text-xs text-ash">Tokyo • Tohoku • Hokkaido • 09/02 – 24/02/2027 (Vietnam Airlines • Tàu & Ryokan)</p>
         </div>
       </div>
 
@@ -124,8 +124,8 @@
       <!-- Horizontal Day Selector -->
       <div class="bg-charcoal border border-borderDark rounded-2xl p-3">
         <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-xs uppercase tracking-wider text-ash font-semibold flex items-center gap-1.5">
-            <i data-lucide="train-front" class="w-3.5 h-3.5 text-gold"></i> Chọn Ngày Hành Trình (14 Ngày)
+          <span id="day-selector-heading" class="text-xs uppercase tracking-wider text-ash font-semibold flex items-center gap-1.5">
+            <i data-lucide="train-front" class="w-3.5 h-3.5 text-gold"></i> Chọn Ngày Hành Trình (09/02 – 24/02/2027)
           </span>
           <div class="flex items-center gap-2">
             <button onclick="addNewDay()" class="text-xs text-gold hover:underline flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-panel">
@@ -146,8 +146,8 @@
           <div class="space-y-2 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span id="current-day-badge" class="px-3 py-1 rounded-full bg-velvet text-washi text-xs font-bold tracking-wider uppercase">Ngày 1</span>
-              <input id="day-date-input" type="text" placeholder="VD: 15/01/2027 (Thứ Sáu)" onchange="updateDayField('date', this.value)"
-                class="bg-sumi/70 border border-borderDark rounded-lg px-3 py-1 text-xs text-gold focus:outline-none focus:border-gold" />
+              <input id="day-date-input" type="text" placeholder="VD: 10/02/2027 (Thứ Tư)" onchange="updateDayField('date', this.value)"
+                class="bg-sumi/70 border border-borderDark rounded-lg px-3 py-1 text-xs text-gold focus:outline-none focus:border-gold w-64 sm:w-72" />
               <select id="day-region-select" onchange="updateDayField('region', this.value)"
                 class="bg-sumi/70 border border-borderDark rounded-lg px-3 py-1 text-xs text-washi focus:outline-none focus:border-gold">
                 <option value="Tokyo">Khu vực: Tokyo</option>
@@ -372,7 +372,7 @@
           <!-- Summary Stats Card -->
           <div class="bg-panel border border-borderDark rounded-2xl p-6 space-y-4">
             <h3 class="font-serif text-lg font-bold text-washi flex items-center gap-2">
-              <i data-lucide="pie-chart" class="w-4 h-4 text-gold"></i> Tổng Quan Ngân Sách 14 Ngày
+              <i data-lucide="pie-chart" class="w-4 h-4 text-gold"></i> Tổng Quan Ngân Sách Theo Vùng
             </h3>
             <div id="budget-breakdown" class="space-y-2.5 text-sm">
               <!-- Rendered dynamically -->
@@ -384,7 +384,7 @@
         <div class="lg:col-span-7 bg-panel border border-borderDark rounded-2xl p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-serif text-xl font-bold text-washi">Checklist Mùa Đông Nhật Bản (Tháng 1)</h3>
+              <h3 class="font-serif text-xl font-bold text-washi">Checklist Mùa Đông Nhật Bản (Tháng 2)</h3>
               <p class="text-xs text-ash mt-0.5">Tohoku & Hokkaido âm độ, nhiều tuyết & băng trơn (không trượt tuyết)</p>
             </div>
             <span id="checklist-progress" class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold">0/0 Hoàn tất</span>

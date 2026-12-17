@@ -437,8 +437,14 @@ function navigateToVaultItem(vaultId) {
 // ==================== ITINERARY RENDERING & ACTIONS ====================
 function renderDayPills() {
   const container = document.getElementById('day-pills');
+  const headerBadge = document.getElementById('header-days-badge');
+  if (headerBadge) {
+    headerBadge.textContent = `${appData.days.length} Ngày`;
+  }
   container.innerHTML = appData.days.map((d, idx) => {
     const active = idx === appData.selectedDayIndex;
+    const shortDateMatch = String(d.date || '').match(/(\d{1,2}\/\d{1,2})/);
+    const shortDate = shortDateMatch ? ` • ${shortDateMatch[1]}` : '';
     return `
       <button onclick="selectDay(${idx})"
         class="shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
@@ -446,8 +452,8 @@ function renderDayPills() {
             ? 'bg-velvet border-gold text-washi shadow-md'
             : 'bg-sumi border-borderDark text-ash hover:text-washi hover:border-gold/40'
         }">
-        <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-gold' : 'text-ash'}">Ngày ${idx + 1}</div>
-        <div class="text-xs font-medium truncate max-w-[110px]">${escapeHtml(d.region || 'Nhật Bản')}</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-gold' : 'text-ash'}">Ngày ${idx + 1}${escapeHtml(shortDate)}</div>
+        <div class="text-xs font-medium truncate max-w-[115px]">${escapeHtml(d.region || 'Nhật Bản')}</div>
       </button>
     `;
   }).join('');

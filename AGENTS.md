@@ -1,6 +1,6 @@
 # Japan Winter 2027 — Multi-Agent System & Zero-Hallucination Constitution
 
-Dự án này là Web App Lịch trình & Kho địa điểm chuyến đi **Nhật Bản Mùa Tuyết (Tháng 1/2027: Tokyo • Tohoku • Hokkaido)** của 2 vợ chồng, đồng bộ realtime giữa Samsung & iPhone qua **Firebase Firestore** (phòng `nha-minh-2027`) và host trên GitHub repo `https://github.com/thichcocktail/japan-2027` (nhánh `main`).
+Dự án này là Web App Lịch trình & Kho địa điểm chuyến đi **Nhật Bản Mùa Tuyết (09/02/2027 – 24/02/2027, Vietnam Airlines: Tokyo • Tohoku • Hokkaido)** của 2 vợ chồng, đồng bộ realtime giữa Samsung & iPhone qua **Firebase Firestore** (phòng `nha-minh-2027`) và host trên GitHub repo `https://github.com/thichcocktail/japan-2027` (nhánh `main`).
 
 ---
 
@@ -9,7 +9,7 @@ Dự án này là Web App Lịch trình & Kho địa điểm chuyến đi **Nh�
 Mọi Agent làm việc trong dự án này **BẮT BUỘC** tuân thủ tuyệt đối các nguyên tắc sau — không có ngoại lệ:
 
 1. **Tuyệt đối không dùng trí nhớ để đoán địa chỉ, giờ tàu, giờ mở cửa hay giá tiền**:
-   - Mọi địa điểm, nhà hàng, ryokan, bảo tàng, tuyến tàu JR/bus, thời gian di chuyển, giờ đóng/mở cửa mùa đông (tháng 1 rất nhiều điểm ở Tohoku & Hokkaido đổi giờ hoặc nghỉ đông!) **phải được tra cứu thực tế trên web** (trang chủ chính thức, Tabelog, JR East / JR Hokkaido, Japan-Guide, Google Maps).
+   - Mọi địa điểm, nhà hàng, ryokan, bảo tàng, tuyến tàu JR/bus, thời gian di chuyển, giờ đóng/mở cửa mùa đông (tháng 2 rất nhiều điểm ở Tohoku & Hokkaido đổi giờ hoặc nghỉ đông, hoặc trúng mùa Lễ hội tuyết Sapporo / Otaru!) **phải được tra cứu thực tế trên web** (trang chủ chính thức, Tabelog, JR East / JR Hokkaido, Japan-Guide, Google Maps).
    - Nếu không tìm thấy nguồn xác thực cho một chi tiết, **bắt buộc ghi rõ `[Chưa xác thực]`** và báo cho user — tuyệt đối không tự điền bừa cho đẹp đội hình.
 2. **Mọi đề xuất phải kèm Nguồn Xác Thực & Tên Tiếng Nhật/Chính Thức**:
    - Khi trình bày một quán ăn, khách sạn hoặc điểm tham quan mới, luôn ghi kèm:
@@ -22,6 +22,13 @@ Mọi Agent làm việc trong dự án này **BẮT BUỘC** tuân thủ tuyệt
      - User trực tiếp đưa link Google Maps thật (`maps.app.goo.gl/...` hoặc `google.com/maps/...`), **HOẶC**
      - Đã xác thực 100% tên chính thức + số nhà/phường/thành phố từ nguồn uy tín, tạo URL chuẩn: `https://www.google.com/maps/search/?api=1&query=<Official+Name+Verified+Street+Address+City>`.
    - Nếu hoạt động mới chỉ là dự định chung chưa chốt quán cụ thể (VD: *"Ăn tối Yakiniku tại Tokyo"*), **bắt buộc để `mapUrl: ""`** để web hiện nhãn `⚠️ Gắn Maps` cảnh báo rõ ràng, tuyệt đối không gắn bừa một quán ngẫu nhiên.
+4. **Luật Bảo Vệ Túi Tiền & Bảo Mật (Financial & Security Risk Pre-Warning Law)**:
+   - **Cấm tuyệt đối lưu thông tin nhạy cảm lên code, JSON, Firebase hoặc GitHub**: Mã đặt chỗ máy bay (PNR), số vé điện tử, mã xác nhận đặt phòng khách sạn/Ryokan (Booking ID / PIN), số hộ chiếu, họ tên đầy đủ trên vé, thẻ thanh toán, hoặc Secret API Key.
+   - **Bắt buộc cảnh báo trước (`⚠️ CẢNH BÁO RỦI RO MẤT TIỀN / BẢO MẬT`)**: Trước mọi thao tác hoặc đề xuất có nguy cơ làm user thiệt hại tài chính, Agent **phải cảnh báo rõ ràng ngay đầu phản hồi** trước khi làm, bao gồm:
+     - Nguy cơ lộ dữ liệu đặt chỗ / cá nhân trên repo GitHub Public hoặc Firebase Public.
+     - Vé máy bay / khách sạn / Ryokan không hoàn hủy (*non-refundable*) hoặc mốc ngày bắt đầu tính phí phạt hủy phòng Ryokan (thường phạt 20%–100% trước 3–14 ngày).
+     - Chặng nối chuyến tàu/máy bay sát giờ hoặc rủi ro bão tuyết mùa đông có thể làm trễ chuyến bay/mất bữa tối Kaiseki đã trả tiền ở Ryokan.
+     - Bẫy chi phí vé tàu & hành lý: Mua JR Pass toàn quốc/vùng đắt hơn mua vé lẻ (phải tính toán điểm hòa vốn trước khi khuyên mua!), hoặc bay LCC nội địa Nhật (*Peach / Jetstar* chỉ cho **7kg xách tay**, phát sinh phí ký gửi cao nếu mang đồ mùa đông + quà/rượu).
 
 ---
 

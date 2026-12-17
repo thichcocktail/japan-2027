@@ -4,14 +4,83 @@ window.DEFAULT_TRIP_DATA = {
     "selectedDayIndex":  0,
     "days":  [
                  {
+                     "id":  "day-09feb",
+                     "date":  "09/02/2027 (Thứ Ba • Mùng 4 Tết)",
+                     "region":  "Di chuyển",
+                     "title":  "Khởi hành TP.HCM (SGN T3) → Nối chuyến Đà Nẵng đi Tokyo",
+                     "transit":  "Vietnam Airlines VN146 (19:50 SGN T3 → 21:10 DAD T1) • Nối chuyến VN318 (00:35 DAD T2)",
+                     "stay":  "Nghỉ đêm trên chuyến bay Vietnam Airlines VN318 đi Tokyo Narita",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Da+Nang+International+Airport+Terminal+2",
+                     "activities":  [
+                                        {
+                                            "id":  "a-vn146",
+                                            "slot":  "Chiều",
+                                            "time":  "17:30 - 21:10",
+                                            "cost":  0,
+                                            "title":  "Check-in Tân Sơn Nhất Nhà Ga T3 • Bay VN146 (19:50 → 21:10) đi Đà Nẵng",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tan+Son+Nhat+Airport+Terminal+3+Ho+Chi+Minh+City",
+                                            "tags":  [
+                                                         "#MáyBay"
+                                                     ],
+                                            "notes":  "• Hãng bay: Vietnam Airlines (Economy Lite — Mã đặt chỗ \u0026 số vé giữ riêng trong Gmail cá nhân, tuyệt đối không lưu trên web public)\n• Chỗ ngồi chặng nội địa: Đã chọn 2 ghế cạnh nhau (36D \u0026 36E)\n• Chặng bay: 19:50 SGN (Nhà ga T3) → 21:10 DAD (Nhà ga T1 Quốc nội) • Thời gian bay: 01h20p\n• Hành lý ký gửi miễn cước chiều đi: 1 kiện/người (1PC).",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-vn318-transit",
+                                            "slot":  "Tối",
+                                            "time":  "21:10 - 00:35",
+                                            "title":  "Quá cảnh Đà Nẵng (3h25p): Chuyển Ga T1 sang Ga Quốc Tế T2 • Lên chuyến đêm VN318",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Da+Nang+International+Airport+Terminal+2",
+                                            "cost":  0,
+                                            "tags":  [
+                                                         "#MáyBay"
+                                                     ],
+                                            "notes":  "• Đáp Đà Nẵng Ga T1 lúc 21:10, chuyển sang Nhà ga Quốc tế T2 làm thủ tục xuất cảnh đi Nhật.\n• Chuyến bay VN318 khởi hành 00:35 rạng sáng 10/02/2027 đi Tokyo Narita T1 (bay 05h00p — chưa chọn chỗ ngồi trước, nhớ mở web/app Vietnam Airlines chọn ghế đôi online 24h trước giờ bay).\n• Chuẩn bị sẵn mã QR Visit Japan Web (Nhập cảnh \u0026 Hải quan) trên điện thoại 2 vợ chồng.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        }
+                                    ]
+                 },
+                 {
                      "id":  "day-1",
-                     "date":  "15/01/2027",
+                     "date":  "10/02/2027 (Thứ Tư)",
                      "region":  "Tokyo",
-                     "title":  "Đáp chuyến bay đến Tokyo • Làm quen nhịp sống Ginza",
-                     "transit":  "Narita Express (N’EX) / Limousine Bus → Ga Tokyo / Ginza",
+                     "title":  "Đáp Narita Terminal 1 (07:35) • Vào trung tâm Tokyo \u0026 Dạo phố Ginza",
+                     "transit":  "VN318 đáp Narita T1 (07:35) → Narita Express N\u0027EX (¥3,140, ~60p về Ga Tokyo) hoặc Keisei Skyliner (¥2,580, ~44p về Keisei-Ueno)",
                      "stay":  "Khách sạn khu vực Ginza hoặc Ueno (gần ga JR)",
                      "stayMapUrl":  "https://maps.google.com/?q=Ginza+Tokyo",
                      "activities":  [
+                                        {
+                                            "id":  "a-vn318-arr",
+                                            "slot":  "Sáng",
+                                            "time":  "07:35 - 10:30",
+                                            "title":  "Hạ cánh Tokyo Narita Terminal 1 (成田国際空港 第1ターミナル) • Nhập cảnh \u0026 Đi tàu về Tokyo",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "cost":  6280,
+                                            "tags":  [
+                                                         "#MáyBay",
+                                                         "#TàuHỏa"
+                                                     ],
+                                            "notes":  "• Chuyến VN318 hạ cánh Nhà ga 1 (Terminal 1) sân bay Narita lúc 07:35 sáng giờ Nhật.\n• Làm thủ tục nhập cảnh + lấy 2 kiện hành lý ký gửi (~45-60 phút).\n• Di chuyển về trung tâm: Tàu JR Narita Express (N\u0027EX) từ Narita T1 về thẳng Ga Tokyo (~60 phút, ¥3,140/người = ¥6,280/2 người) hoặc Keisei Skyliner về Keisei-Ueno (~44 phút, ¥2,580/người). Gửi vali tại khách sạn rồi đi chơi nhẹ nhàng.",
+                                            "links":  [
+                                                          {
+                                                              "label":  "Narita Terminal 1",
+                                                              "url":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1"
+                                                          }
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
                                         {
                                             "id":  "a-101",
                                             "slot":  "Trưa",
@@ -57,7 +126,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-2",
-                     "date":  "16/01/2027",
+                     "date":  "11/02/2027 (Thứ Năm • Lễ Quốc Khánh Nhật)",
                      "region":  "Tohoku",
                      "title":  "Tokyo → Ginzan Onsen (Ngôi làng tuyết cổ tích)",
                      "transit":  "Yamagata Shinkansen Tsubasa (Tokyo → Oishida ~3h15p) + Bus Ryokan",
@@ -145,7 +214,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-3",
-                     "date":  "17/01/2027",
+                     "date":  "12/02/2027 (Thứ Sáu)",
                      "region":  "Tohoku",
                      "title":  "Ginzan → Sendai \u0026 Nhà máy Whisky Nikka Miyagikyo",
                      "transit":  "Bus → Oishida → Tàu JR Senzan Line đến Sendai / Sakunami",
@@ -193,7 +262,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-4",
-                     "date":  "18/01/2027",
+                     "date":  "13/02/2027 (Thứ Bảy)",
                      "region":  "Tohoku",
                      "title":  "Sendai → Nyuto Onsenkyo (Suối khoáng ẩn mình giữa rừng tuyết Akita)",
                      "transit":  "Akita Shinkansen Komachi (Sendai → Tazawako) + Bus Ugo Kotsu",
@@ -224,7 +293,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-5",
-                     "date":  "19/01/2027",
+                     "date":  "14/02/2027 (Chủ Nhật • Valentine)",
                      "region":  "Tohoku",
                      "title":  "Nyuto Onsen → Aomori (Vịnh tuyết \u0026 Chợ hải sản)",
                      "transit":  "Tàu Shinkansen Komachi + Hayabusa đến Shin-Aomori",
@@ -273,7 +342,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-6",
-                     "date":  "20/01/2027",
+                     "date":  "15/02/2027 (Thứ Hai)",
                      "region":  "Hokkaido",
                      "title":  "Vượt hầm ngầm Seikan sang Hokkaido • Thành phố cảng Hakodate",
                      "transit":  "Hokkaido Shinkansen Hayabusa (Shin-Aomori → Shin-Hakodate-Hokuto ~1h)",
@@ -324,7 +393,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-7",
-                     "date":  "21/01/2027",
+                     "date":  "16/02/2027 (Thứ Ba)",
                      "region":  "Hokkaido",
                      "title":  "Chợ sáng Hakodate → Khu suối khoáng Noboribetsu",
                      "transit":  "Tàu JR Limited Express Hokuto (Hakodate → Noboribetsu ~2h20p)",
@@ -375,7 +444,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-8",
-                     "date":  "22/01/2027",
+                     "date":  "17/02/2027 (Thứ Tư)",
                      "region":  "Hokkaido",
                      "title":  "Noboribetsu → Thành phố kênh đào cổ Otaru",
                      "transit":  "Tàu JR Hokuto → Sapporo, đổi tàu JR Hakodate Line đi Otaru (~2h)",
@@ -446,7 +515,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-9",
-                     "date":  "23/01/2027",
+                     "date":  "18/02/2027 (Thứ Năm)",
                      "region":  "Hokkaido",
                      "title":  "Nhà máy Whisky Nikka Yoichi → Thủ phủ Sapporo",
                      "transit":  "Tàu JR Hakodate Line (Otaru → Yoichi 25p, sau đó về Sapporo ~1h)",
@@ -495,7 +564,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-10",
-                     "date":  "24/01/2027",
+                     "date":  "19/02/2027 (Thứ Sáu)",
                      "region":  "Hokkaido",
                      "title":  "Khám phá Sapporo: Làng lịch sử Hokkaido, Bảo tàng bia \u0026 Cua hoàng đế",
                      "transit":  "Tàu điện ngầm Sapporo Subway + Bus nội thành",
@@ -542,7 +611,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-11",
-                     "date":  "25/01/2027",
+                     "date":  "20/02/2027 (Thứ Bảy)",
                      "region":  "Di chuyển",
                      "title":  "Bay nội địa Sapporo (New Chitose) → Tokyo",
                      "transit":  "JR Rapid Airport (Sapporo → CTS 37p) + Chuyến bay nội địa về Haneda (HND)",
@@ -588,7 +657,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-12",
-                     "date":  "26/01/2027",
+                     "date":  "21/02/2027 (Chủ Nhật)",
                      "region":  "Tokyo",
                      "title":  "Phố cổ Yanaka • Trải nghiệm tắm Sento \u0026 Quán Bar Whisky cổ điển",
                      "transit":  "Tàu JR Yamanote Line / Tokyo Metro",
@@ -636,7 +705,7 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-13",
-                     "date":  "27/01/2027",
+                     "date":  "22/02/2027 (Thứ Hai)",
                      "region":  "Tokyo",
                      "title":  "Ngày tự do Shopping: Omotesando, Shibuya \u0026 Săn rượu Whisky hiếm",
                      "transit":  "Tokyo Metro Ginza Line / Hanzomon Line",
@@ -667,11 +736,11 @@ window.DEFAULT_TRIP_DATA = {
                  },
                  {
                      "id":  "day-14",
-                     "date":  "28/01/2027",
+                     "date":  "23/02/2027 (Thứ Ba • Lễ Sinh Nhật Nhật Hoàng)",
                      "region":  "Tokyo",
-                     "title":  "Chợ ngoài Tsukiji buổi sáng • Ra sân bay về Việt Nam",
-                     "transit":  "Tàu ra sân bay Narita (NRT) hoặc Haneda (HND)",
-                     "stay":  "Chuyến bay về Việt Nam",
+                     "title":  "Chợ ngoài Tsukiji buổi sáng • Sắp xếp 4 kiện hành lý trước sáng bay về",
+                     "transit":  "Tokyo Metro / JR Yamanote Line",
+                     "stay":  "Khách sạn gần Ga Keisei-Ueno / Nippori hoặc Ga Tokyo (tiện bắt tàu 06:00 sáng mai ra Narita T1)",
                      "activities":  [
                                         {
                                             "id":  "a-1401",
@@ -688,6 +757,75 @@ window.DEFAULT_TRIP_DATA = {
                                                               "label":  "Tsukiji Outer Market",
                                                               "url":  "https://maps.google.com/?q=Tsukiji+Outer+Market"
                                                           }
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-23feb-pack",
+                                            "slot":  "Tối",
+                                            "time":  "19:30 - 21:30",
+                                            "title":  "Đóng gói 4 kiện hành lý ký gửi (2PC/người) \u0026 Đặt vé tàu sớm ra Narita T1",
+                                            "mapUrl":  "",
+                                            "cost":  0,
+                                            "tags":  [
+                                                         "#Shopping",
+                                                         "#Whisky"
+                                                     ],
+                                            "notes":  "• Vé chiều về VN307 được miễn cước tới 2 kiện ký gửi/người (tổng cộng 4 kiện cho 2 vợ chồng) — thoải mái đóng hộp bánh kẹo \u0026 bọc túi khí chống sốc cho các chai Whisky.\n• Mua sẵn vé ngồi chỉ định chuyến sáng sớm mai ra Narita T1 (Keisei Skyliner chuyến 06:00 từ Keisei-Ueno hoặc Narita Express 1 chuyến 06:18 từ Ga Tokyo).",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        }
+                                    ]
+                 },
+                 {
+                     "id":  "day-24feb",
+                     "date":  "24/02/2027 (Thứ Tư)",
+                     "region":  "Di chuyển",
+                     "title":  "Tàu sớm ra Narita Terminal 1 • Bay thẳng VN307 (09:30 → 14:10) về TP.HCM",
+                     "transit":  "Keisei Skyliner 06:00 (→ 06:43 NRT T1) hoặc Narita Express 1 06:18 (→ 07:19 NRT T1) + Vietnam Airlines VN307",
+                     "stay":  "Hạ cánh Tân Sơn Nhất Nhà Ga Quốc Tế T2 lúc 14:10 • Kết thúc chuyến đi",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tan+Son+Nhat+International+Airport+Terminal+2",
+                     "activities":  [
+                                        {
+                                            "id":  "a-24feb-train",
+                                            "slot":  "Sáng",
+                                            "time":  "05:45 - 07:19",
+                                            "title":  "Bắt tàu cao tốc chuyến sớm ra Sân bay Narita Nhà Ga 1 (成田国際空港 第1ターミナル)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "cost":  5160,
+                                            "tags":  [
+                                                         "#TàuHỏa"
+                                                     ],
+                                            "notes":  "• LƯU Ý QUAN TRỌNG: Chuyến VN307 cất cánh lúc 09:30 sáng tại Narita T1 nên cần có mặt ở sân bay khoảng 06:45 - 07:20.\n• Lựa chọn 1 (Nhanh \u0026 sớm nhất — nếu ở Ueno/Nippori): Keisei Skyliner khởi hành 06:00 tại Keisei-Ueno (06:05 Nippori) → tới Narita T1 lúc 06:43 (¥2,580/người, 44 phút) [Có cả chuyến đầu tiên 05:20 → tới 06:04].\n• Lựa chọn 2 (Nếu ở Ga Tokyo): JR Narita Express 1 (N\u0027EX 1) khởi hành 06:18 tại Tokyo Station (Platform 4) → tới Narita T1 lúc 07:19 (¥3,140/người, 61 phút).",
+                                            "links":  [
+                                                          {
+                                                              "label":  "Narita Terminal 1",
+                                                              "url":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1"
+                                                          }
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-vn307",
+                                            "slot":  "Sáng",
+                                            "time":  "07:00 - 14:10",
+                                            "title":  "Check-in Vietnam Airlines Narita T1 • Bay thẳng VN307 (09:30 → 14:10) về Tân Sơn Nhất T2",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "cost":  0,
+                                            "tags":  [
+                                                         "#MáyBay"
+                                                     ],
+                                            "notes":  "• Hãng bay: Vietnam Airlines (Economy Lite — Mã đặt chỗ \u0026 số vé giữ riêng trong Gmail cá nhân)\n• Chuyến bay thẳng VN307: Khởi hành 09:30 từ Tokyo Narita (Nhà ga 1) → Hạ cánh 14:10 tại TP.HCM Tân Sơn Nhất (Nhà ga Quốc tế T2) • Thời gian bay: 06h40p.\n• Hành lý ký gửi miễn cước chiều về: 2 kiện/người (2PC = Tổng 4 kiện cho 2 vợ chồng).",
+                                            "links":  [
+
                                                       ],
                                             "images":  [
 
