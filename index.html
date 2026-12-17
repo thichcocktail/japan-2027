@@ -258,6 +258,10 @@
             <p class="text-xs sm:text-sm text-ash mt-0.5">Lưu link Google Maps, TikTok, YouTube review quán ăn, ryokan, tiệm whisky và đẩy thẳng vào lịch trình.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="openAiAnalyzeModal()" class="bg-gold/15 hover:bg-gold/25 border border-gold text-gold px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>AI Phân Tích Link</span>
+            </button>
             <button onclick="openSmartImportModal()" class="bg-sumi hover:bg-charcoal border border-gold/60 text-gold px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-all">
               <i data-lucide="file-input" class="w-4 h-4"></i>
               <span>Import (Text / Ảnh / JSON)</span>
@@ -869,74 +873,121 @@
               <label class="text-xs text-ash uppercase tracking-wider">Dán nội dung danh sách món / địa điểm *</label>
               <span class="text-[11px] text-gold">Tự tách mục theo số 1., 2., 3...</span>
             </div>
-            <textarea id="imp-text-body" rows="6"
-              placeholder="Dán nội dung copy từ Gemini hoặc ghi chú vào đây. Ví dụ:&#10;1. ISHIYA An Voyage Galette - Bánh quy bơ đậu đỏ bán ở tầng 2 ga nội địa...&#10;2. LeTAO Royal Montagne Brownie - Sô-cô-la trà đen Darjeeling..."
-              class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold"></textarea>
+            <textarea id="imp-text-body" rows="6" placeholder="1. Tên món A - Mô tả chi tiết...&#10;2. Tên món B - Mô tả chi tiết..."
+              class="w-full bg-sumi border border-borderDark rounded-xl p-3 text-xs text-washi focus:outline-none focus:border-gold"></textarea>
           </div>
 
-          <!-- Bulk Image Upload & Auto-Map -->
-          <div class="bg-sumi/70 border border-borderDark rounded-xl p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs text-gold font-semibold flex items-center gap-1.5">
-                  <i data-lucide="images" class="w-3.5 h-3.5"></i> Đính kèm hình ảnh (Tự ghép theo thứ tự 1, 2, 3...)
-                </span>
-                <p class="text-[11px] text-ash">Chọn nhiều ảnh cùng lúc từ máy tính/điện thoại (tự động nén nhẹ).</p>
-              </div>
-              <label class="cursor-pointer bg-panel hover:bg-charcoal border border-gold/50 text-washi px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+          <div class="bg-sumi/60 border border-borderDark rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gold font-semibold">Đính kèm nhiều ảnh (tự khớp ảnh #1, #2... theo số thứ tự)</span>
+              <label class="cursor-pointer bg-panel hover:bg-charcoal border border-gold/40 text-washi px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
                 <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-gold"></i>
-                <span>Chọn nhiều ảnh</span>
+                <span>Chọn ảnh</span>
                 <input type="file" accept="image/*" multiple onchange="handleImportImagesUpload(event)" class="hidden" />
               </label>
             </div>
             <div id="imp-images-preview" class="grid grid-cols-4 sm:grid-cols-6 gap-2 empty:hidden"></div>
           </div>
 
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeSmartImportModal()" class="px-4 py-2 rounded-xl text-sm text-ash hover:text-washi">Hủy</button>
-            <button type="button" onclick="executeTextImport()" class="bg-velvet hover:bg-velvetHover text-washi px-5 py-2.5 rounded-xl text-sm font-medium shadow-lg">
-              Tạo Địa Điểm & Lưu Vào Kho
-            </button>
-          </div>
+          <button type="button" onclick="executeTextImport()"
+            class="w-full bg-velvet hover:bg-velvetHover text-washi py-2.5 rounded-xl text-sm font-medium shadow-lg">
+            Import Từ Văn Bản & Hình Ảnh
+          </button>
         </div>
 
-        <!-- MODE 2: PASTE GEMINI JSON CODE -->
+        <!-- MODE 2: GEMINI JSON CODE -->
         <div id="imp-panel-code" class="hidden space-y-4">
-          <div class="bg-sumi/70 border border-borderDark rounded-xl p-3.5 text-xs text-ash space-y-1.5">
-            <p class="text-gold font-semibold">Hướng dẫn dán code từ Gemini:</p>
-            <p>Dán đoạn mã JSON do Gemini xuất ra (hỗ trợ cả 1 object địa điểm <code class="text-washi">{ "title": "...", "subItems": [...] }</code>, mảng nhiều địa điểm <code class="text-washi">[...]</code>, hoặc toàn bộ file backup <code class="text-washi">{ "days": [...], "vault": [...] }</code>).</p>
-          </div>
-
           <div>
-            <label class="block text-xs text-ash uppercase tracking-wider mb-1.5">Dán mã JSON tại đây *</label>
-            <textarea id="imp-json-code" rows="9" placeholder='{"title": "Sân Bay New Chitose", "region": "Hokkaido", "tags": ["#Souvenir"], "subItems": [...]}'
-              class="w-full bg-sumi border border-borderDark rounded-xl p-3.5 text-xs font-mono text-emerald-300 focus:outline-none focus:border-gold"></textarea>
+            <label class="block text-xs text-ash uppercase tracking-wider mb-1">Dán đoạn mã JSON do Gemini tạo ra *</label>
+            <textarea id="imp-json-code" rows="9" placeholder='[ { "name": "Haskap Jewelry", "brand": "Morimoto", "priceJpy": 2260, ... } ]'
+              class="w-full bg-sumi border border-borderDark rounded-xl p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-gold"></textarea>
           </div>
+          <button type="button" onclick="executeJsonCodeImport()"
+            class="w-full bg-velvet hover:bg-velvetHover text-washi py-2.5 rounded-xl text-sm font-medium shadow-lg">
+            Import Từ Code JSON
+          </button>
+        </div>
 
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeSmartImportModal()" class="px-4 py-2 rounded-xl text-sm text-ash hover:text-washi">Hủy</button>
-            <button type="button" onclick="executeJsonCodeImport()" class="bg-velvet hover:bg-velvetHover text-washi px-5 py-2.5 rounded-xl text-sm font-medium shadow-lg">
-              Import Từ Code JSON
-            </button>
+        <!-- MODE 3: JSON FILE -->
+        <div id="imp-panel-file" class="hidden space-y-4">
+          <label class="cursor-pointer block border-2 border-dashed border-gold/40 hover:border-gold bg-sumi/60 rounded-2xl p-10 text-center space-y-2 transition-colors">
+            <i data-lucide="upload" class="w-8 h-8 text-gold mx-auto"></i>
+            <div class="text-sm font-semibold text-washi">Bấm để chọn file .JSON từ máy</div>
+            <div class="text-xs text-ash">Hỗ trợ file backup toàn bộ lịch trình hoặc file danh sách địa điểm riêng lẻ</div>
+            <input type="file" accept=".json" onchange="handleSmartJsonFileUpload(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: AI VIDEO / LINK ANALYZER (GEMINI) ==================== -->
+  <div id="ai-analyze-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='ai-analyze-modal') closeAiAnalyzeModal()">
+    <div class="bg-panel border border-gold/50 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-panel border-b border-borderDark px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-velvet border border-gold/50 flex items-center justify-center text-gold">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-washi">AI Phân Tích Link Video (YouTube / TikTok)</h3>
+            <p class="text-[11px] text-ash">Tự tóm tắt nội dung, bóc tách địa điểm/món ăn & đẩy thẳng vào Kho Link</p>
+          </div>
+        </div>
+        <button onclick="closeAiAnalyzeModal()" class="p-1.5 rounded-xl bg-sumi border border-borderDark text-ash hover:text-washi">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+        <!-- Gemini API Key Setup -->
+        <div class="bg-sumi/80 border border-borderDark rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs text-gold font-semibold flex items-center gap-1.5">
+              <i data-lucide="key" class="w-3.5 h-3.5"></i> Gemini API Key (Chỉ nhập 1 lần, tự lưu trên máy)
+            </label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] text-washi hover:text-gold underline">
+              Lấy Key miễn phí →
+            </a>
+          </div>
+          <input id="ai-api-key" type="password" placeholder="Dán mã AIza... của bạn vào đây"
+            onchange="localStorage.setItem('japan_2027_gemini_key', this.value.trim())"
+            class="w-full bg-charcoal border border-borderDark rounded-lg px-3 py-2 text-xs text-washi focus:outline-none focus:border-gold" />
+        </div>
+
+        <!-- Video Link Input -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-ash uppercase tracking-wider mb-1">Dán Link YouTube / TikTok / Instagram *</label>
+            <input id="ai-video-url" type="url" placeholder="https://www.youtube.com/watch?v=... hoặc https://vt.tiktok.com/..."
+              class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-ash uppercase tracking-wider mb-1">Ghi chú thêm / Tên video (tùy chọn - giúp AI tìm chuẩn hơn với link TikTok)</label>
+            <textarea id="ai-video-hint" rows="2" placeholder="VD: Top 10 quán ăn ở Otaru, hoặc dán caption TikTok vào đây..."
+              class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2 text-sm text-washi focus:outline-none focus:border-gold"></textarea>
           </div>
         </div>
 
-        <!-- MODE 3: UPLOAD .JSON FILE -->
-        <div id="imp-panel-file" class="hidden space-y-4">
-          <div class="border-2 border-dashed border-borderDark hover:border-gold/50 rounded-2xl p-8 text-center space-y-3 bg-sumi/40 transition-colors">
-            <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold flex items-center justify-center mx-auto">
-              <i data-lucide="file-json" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <h4 class="font-serif text-lg font-bold text-washi">Chọn File Dữ Liệu (.JSON)</h4>
-              <p class="text-xs text-ash mt-1">Hỗ trợ file backup toàn bộ lịch trình 14 ngày hoặc file danh sách địa điểm riêng lẻ.</p>
-            </div>
-            <label class="inline-flex cursor-pointer bg-velvet hover:bg-velvetHover text-washi px-5 py-2.5 rounded-xl text-sm font-medium items-center gap-2 shadow-lg">
-              <i data-lucide="upload" class="w-4 h-4"></i>
-              <span>Chọn File Từ Máy</span>
-              <input type="file" accept=".json,application/json" onchange="handleSmartJsonFileUpload(event)" class="hidden" />
-            </label>
+        <!-- Analyze Button -->
+        <button type="button" id="btn-run-ai-analyze" onclick="runAiVideoAnalysis()"
+          class="w-full bg-velvet hover:bg-velvetHover text-washi py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg">
+          <i data-lucide="wand-2" class="w-4 h-4 text-gold"></i>
+          <span>Phân Tích & Bóc Tách Địa Điểm</span>
+        </button>
+
+        <!-- Result Preview -->
+        <div id="ai-result-container" class="hidden space-y-3 pt-2 border-t border-borderDark">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Kết quả phân tích sẵn sàng!
+            </span>
+            <button type="button" onclick="importAiResultToVault()"
+              class="bg-gold hover:bg-goldDim text-sumi px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Import Thẳng Vào Kho Link
+            </button>
           </div>
+          <div id="ai-result-preview" class="bg-sumi border border-borderDark rounded-xl p-4 space-y-2.5 text-xs text-washi"></div>
         </div>
       </div>
     </div>
@@ -2437,16 +2488,168 @@
       document.getElementById('smart-import-modal').classList.add('hidden');
     }
 
+    // ==================== AI VIDEO / LINK ANALYZER ====================
+    let lastAiParsedResult = null;
+
+    function openAiAnalyzeModal() {
+      const savedKey = localStorage.getItem('japan_2027_gemini_key') || '';
+      document.getElementById('ai-api-key').value = savedKey;
+      document.getElementById('ai-result-container').classList.add('hidden');
+      lastAiParsedResult = null;
+      document.getElementById('ai-analyze-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAiAnalyzeModal() {
+      document.getElementById('ai-analyze-modal').classList.add('hidden');
+    }
+
+    function extractYoutubeThumbnail(url) {
+      if (!url) return '';
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : '';
+    }
+
+    async function runAiVideoAnalysis() {
+      const apiKey = (document.getElementById('ai-api-key').value || '').trim();
+      const videoUrl = (document.getElementById('ai-video-url').value || '').trim();
+      const hint = (document.getElementById('ai-video-hint').value || '').trim();
+
+      if (!apiKey) {
+        showToast('Vui lòng dán Gemini API Key (bấm "Lấy Key miễn phí")!');
+        document.getElementById('ai-api-key').focus();
+        return;
+      }
+      if (!videoUrl) {
+        showToast('Vui lòng dán link YouTube hoặc TikTok!');
+        return;
+      }
+
+      localStorage.setItem('japan_2027_gemini_key', apiKey);
+      const btn = document.getElementById('btn-run-ai-analyze');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang dùng Gemini phân tích & tìm địa điểm...</span>`;
+      lucide.createIcons();
+
+      try {
+        const prompt = `Hãy nghiên cứu và phân tích video/link du lịch Nhật Bản này bằng Google Search:
+URL: ${videoUrl}
+Ghi chú thêm: ${hint || 'Không có'}
+
+Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown, không giải thích ngoài JSON) theo đúng cấu trúc:
+{
+  "title": "Tiêu đề ngắn gọn, hấp dẫn tiếng Việt",
+  "region": "Tokyo" hoặc "Tohoku" hoặc "Hokkaido" hoặc "Khác",
+  "tags": ["#ẨmThực", "#Shopping"],
+  "notes": "Tóm tắt nội dung chính của video bằng tiếng Việt (3-5 câu)",
+  "subItems": [
+    {
+      "name": "Tên địa điểm hoặc món ăn",
+      "badge": "Phân loại ngắn (VD: Ăn tại chỗ / Mua mang về / Tham quan)",
+      "area": "Khu vực / Ga tàu / Tầng",
+      "desc": "Mô tả chi tiết và lưu ý khi đi",
+      "priceJpy": null
+    }
+  ]
+}`;
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            tools: [{ google_search: {} }]
+          })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data?.error?.message || 'Lỗi gọi Gemini API');
+        }
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const jsonStart = cleaned.indexOf('{');
+        const jsonEnd = cleaned.lastIndexOf('}');
+        if (jsonStart === -1 || jsonEnd === -1) {
+          throw new Error('AI không trả về đúng định dạng JSON, hãy thử thêm ghi chú tên video!');
+        }
+
+        const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
+        const ytThumb = extractYoutubeThumbnail(videoUrl);
+
+        lastAiParsedResult = {
+          id: 'v-ai-' + Date.now(),
+          title: parsed.title || 'Địa điểm từ video AI phân tích',
+          region: ['Tokyo', 'Tohoku', 'Hokkaido', 'Khác'].includes(parsed.region) ? parsed.region : 'Khác',
+          url: videoUrl,
+          platform: detectPlatform(videoUrl),
+          tags: Array.isArray(parsed.tags) && parsed.tags.length ? parsed.tags : ['#ẨmThực'],
+          notes: parsed.notes || '',
+          images: ytThumb ? [ytThumb] : [],
+          subItems: Array.isArray(parsed.subItems) ? parsed.subItems : []
+        };
+
+        // Render preview
+        const preview = document.getElementById('ai-result-preview');
+        preview.innerHTML = `
+          ${ytThumb ? `<img src="${escapeHtml(ytThumb)}" class="w-full h-36 object-cover rounded-lg border border-borderDark mb-2" />` : ''}
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-gold/20 text-gold font-semibold">${escapeHtml(lastAiParsedResult.platform)}</span>
+            <span class="px-2 py-0.5 rounded bg-charcoal border border-borderDark text-ash">${escapeHtml(lastAiParsedResult.region)}</span>
+          </div>
+          <h4 class="font-serif text-base font-bold text-washi">${escapeHtml(lastAiParsedResult.title)}</h4>
+          <p class="text-ash leading-relaxed">${escapeHtml(lastAiParsedResult.notes)}</p>
+          ${lastAiParsedResult.subItems.length > 0 ? `
+            <div class="pt-2 border-t border-borderDark/70 space-y-1.5">
+              <div class="text-gold font-semibold">Đã bóc tách ${lastAiParsedResult.subItems.length} địa điểm / món:</div>
+              ${lastAiParsedResult.subItems.map((s, i) => `
+                <div class="p-2 rounded-lg bg-charcoal border border-borderDark/60">
+                  <div class="font-semibold text-washi">${i + 1}. ${escapeHtml(s.name)} ${s.area ? `<span class="text-ash font-normal">• ${escapeHtml(s.area)}</span>` : ''}</div>
+                  <div class="text-ash mt-0.5">${escapeHtml(s.desc || '')}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+        document.getElementById('ai-result-container').classList.remove('hidden');
+        showToast('Phân tích xong! Kiểm tra rồi bấm Import.');
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }
+    }
+
+    function importAiResultToVault() {
+      if (!lastAiParsedResult) return;
+      if (!appData.vault) appData.vault = [];
+      appData.vault.unshift(lastAiParsedResult);
+      saveData();
+      closeAiAnalyzeModal();
+      switchTab('vault');
+      renderVault();
+      showToast(`Đã thêm "${lastAiParsedResult.title}" vào Kho Link & đồng bộ 2 máy!`);
+    }
+
     function switchImportTab(tab) {
       ['text', 'code', 'file'].forEach(t => {
-        document.getElementById(`imp-panel-${t}`).classList.toggle('hidden', t !== tab);
+        const panel = document.getElementById(`imp-panel-${t}`);
         const btn = document.getElementById(`imp-tab-${t}`);
-        if (t === tab) {
-          btn.classList.add('bg-velvet', 'text-washi');
-          btn.classList.remove('text-ash');
-        } else {
-          btn.classList.remove('bg-velvet', 'text-washi');
-          btn.classList.add('text-ash');
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          if (t === tab) {
+            btn.classList.add('bg-velvet', 'text-washi');
+            btn.classList.remove('text-ash');
+          } else {
+            btn.classList.remove('bg-velvet', 'text-washi');
+            btn.classList.add('text-ash');
+          }
         }
       });
       lucide.createIcons();
