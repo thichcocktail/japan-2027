@@ -75,7 +75,7 @@
 <body class="min-h-screen flex flex-col washi-texture selection:bg-velvet selection:text-washi">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300 translate-y-4 opacity-0">
     <div class="bg-panel border border-gold/60 text-washi px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
       <i data-lucide="sparkles" class="w-5 h-5 text-gold shrink-0"></i>
       <span id="toast-msg" class="text-sm font-medium">Đã lưu thay đổi</span>
@@ -975,6 +975,9 @@
           <i data-lucide="wand-2" class="w-4 h-4 text-gold"></i>
           <span>Phân Tích & Bóc Tách Địa Điểm</span>
         </button>
+
+        <!-- Inline Status / Error Box inside Modal -->
+        <div id="ai-status-box" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
 
         <!-- Result Preview -->
         <div id="ai-result-container" class="hidden space-y-3 pt-2 border-t border-borderDark">
@@ -2495,9 +2498,25 @@
       const savedKey = localStorage.getItem('japan_2027_gemini_key') || '';
       document.getElementById('ai-api-key').value = savedKey;
       document.getElementById('ai-result-container').classList.add('hidden');
+      const statusBox = document.getElementById('ai-status-box');
+      if (statusBox) statusBox.classList.add('hidden');
       lastAiParsedResult = null;
       document.getElementById('ai-analyze-modal').classList.remove('hidden');
       lucide.createIcons();
+    }
+
+    function setAiStatus(type, message) {
+      const box = document.getElementById('ai-status-box');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-red-950/60', 'border-red-500/50', 'text-red-200', 'bg-amber-950/60', 'border-amber-500/50', 'text-amber-200', 'bg-emerald-950/60', 'border-emerald-500/50', 'text-emerald-200');
+      if (type === 'error') {
+        box.classList.add('bg-red-950/60', 'border-red-500/50', 'text-red-200');
+      } else if (type === 'loading') {
+        box.classList.add('bg-amber-950/60', 'border-amber-500/50', 'text-amber-200');
+      } else {
+        box.classList.add('bg-emerald-950/60', 'border-emerald-500/50', 'text-emerald-200');
+      }
+      box.textContent = message;
     }
 
     function closeAiAnalyzeModal() {
@@ -2508,6 +2527,44 @@
       if (!url) return '';
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : '';
+    }
+
+    async function fetchTikTokMeta(videoUrl) {
+      try {
+        // Thử gọi trực tiếp TikTok oEmbed API (hoạt động tốt với link tiktok.com/@user/video/...)
+        const oembedUrl = `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`;
+        let resp = await fetch(oembedUrl);
+        if (resp.ok) {
+          const d = await resp.json();
+          if (d && (d.title || d.thumbnail_url)) {
+            return {
+              title: d.title || '',
+              author: d.author_name || '',
+              thumbnail: d.thumbnail_url || ''
+            };
+          }
+        }
+      } catch (e) {
+        // Bỏ qua để thử qua CORS proxy bên dưới (cho link rút gọn vt.tiktok.com)
+      }
+
+      try {
+        // Dùng proxy miễn phí AllOrigins để lấy JSON từ oEmbed khi trình duyệt chặn CORS
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`)}`;
+        const resp = await fetch(proxyUrl);
+        if (resp.ok) {
+          const d = await resp.json();
+          if (d && (d.title || d.thumbnail_url)) {
+            return {
+              title: d.title || '',
+              author: d.author_name || '',
+              thumbnail: d.thumbnail_url || ''
+            };
+          }
+        }
+      } catch (e) {}
+
+      return null;
     }
 
     async function runAiVideoAnalysis() {
@@ -2529,33 +2586,51 @@
       const btn = document.getElementById('btn-run-ai-analyze');
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang dùng Gemini phân tích & tìm địa điểm...</span>`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang đọc dữ liệu video & phân tích...</span>`;
+      document.getElementById('ai-result-container').classList.add('hidden');
       lucide.createIcons();
 
       try {
-        const prompt = `Hãy nghiên cứu và phân tích video/link du lịch Nhật Bản này bằng Google Search:
-URL: ${videoUrl}
-Ghi chú thêm: ${hint || 'Không có'}
+        let fetchedMetaText = '';
+        let autoThumb = extractYoutubeThumbnail(videoUrl);
 
-Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown, không giải thích ngoài JSON) theo đúng cấu trúc:
+        if (videoUrl.toLowerCase().includes('tiktok.com')) {
+          setAiStatus('loading', 'Đang tự động đọc caption & ảnh bìa từ TikTok...');
+          const ttMeta = await fetchTikTokMeta(videoUrl);
+          if (ttMeta && (ttMeta.title || ttMeta.author)) {
+            if (ttMeta.thumbnail) autoThumb = ttMeta.thumbnail;
+            fetchedMetaText = `\n[Dữ liệu thật lấy được từ TikTok]\n- Kênh: ${ttMeta.author}\n- Caption/Tiêu đề: ${ttMeta.title}`;
+            setAiStatus('loading', `Đã đọc được caption TikTok! Đang gửi cho Gemini phân tích...`);
+          } else if (!hint) {
+            setAiStatus('error', '⚠️ Không đọc được nội dung thật từ link TikTok này (TikTok đang chặn truy cập từ trình duyệt). Để TUYỆT ĐỐI không bịa thông tin, app đã dừng phân tích. Bạn vui lòng mở video TikTok, copy caption/mô tả (hoặc gõ tên quán) dán vào ô "Ghi chú thêm" rồi bấm lại!');
+            return;
+          } else {
+            setAiStatus('loading', 'Không đọc tự động được link TikTok, sẽ CHỈ phân tích dựa trên ghi chú bạn đã nhập...');
+          }
+        } else {
+          setAiStatus('loading', 'Đang kết nối Gemini API để phân tích video & bóc tách địa điểm...');
+        }
+
+        const prompt = `Bạn là trợ lý du lịch trung thực tuyệt đối. CHỈ dựa trên dữ liệu thật được cung cấp bên dưới (tuyệt đối KHÔNG tự bịa địa chỉ, tên quán, giá tiền hoặc nội dung không có trong dữ liệu). Nếu thông tin nào không có trong dữ liệu, hãy ghi rõ "Chưa có thông tin trong dữ liệu".
+URL: ${videoUrl}
+Ghi chú của người dùng: ${hint || 'Không có'}${fetchedMetaText}
+
+Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc markdown, không giải thích ngoài JSON) theo đúng cấu trúc 4 phần sau:
 {
-  "title": "Tiêu đề ngắn gọn, hấp dẫn tiếng Việt",
+  "title": "Tiêu đề ngắn gọn tiếng Việt dựa trên dữ liệu thật",
   "region": "Tokyo" hoặc "Tohoku" hoặc "Hokkaido" hoặc "Khác",
   "tags": ["#ẨmThực", "#Shopping"],
-  "notes": "Tóm tắt nội dung chính của video bằng tiếng Việt (3-5 câu)",
-  "subItems": [
-    {
-      "name": "Tên địa điểm hoặc món ăn",
-      "badge": "Phân loại ngắn (VD: Ăn tại chỗ / Mua mang về / Tham quan)",
-      "area": "Khu vực / Ga tàu / Tầng",
-      "desc": "Mô tả chi tiết và lưu ý khi đi",
-      "priceJpy": null
-    }
-  ]
+  "summary": "Tóm tắt nội dung chính dựa strictly trên dữ liệu được cung cấp",
+  "addressNotes": "Ghi chú địa chỉ nếu có trong dữ liệu, nếu không ghi 'Chưa có thông tin trong dữ liệu'",
+  "otherNotes": "Ghi chú khác nếu có trong dữ liệu, nếu không ghi 'Chưa có thông tin trong dữ liệu'",
+  "imageHint": "Mô tả hình ảnh nếu được nhắc tới, nếu không ghi 'Chưa có thông tin'",
+  "subItems": []
 }`;
 
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(endpoint, {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        // Thử gọi kèm Google Search trước; nếu API key bị hạn chế tool thì tự fallback sang gọi chuẩn
+        let resp = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -2564,21 +2639,41 @@ Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc m
           })
         });
 
-        const data = await resp.json();
+        let data = await resp.json();
         if (!resp.ok) {
-          throw new Error(data?.error?.message || 'Lỗi gọi Gemini API');
+          setAiStatus('loading', 'Chế độ tìm kiếm web đang bận, đang thử lại chế độ phân tích chuẩn...');
+          resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+          data = await resp.json();
         }
 
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!resp.ok) {
+          throw new Error(data?.error?.message || `Lỗi API (${resp.status})`);
+        }
+
+        const rawText = (data?.candidates?.[0]?.content?.parts || [])
+          .map(p => p.text || '')
+          .join('\n');
         const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
         const jsonStart = cleaned.indexOf('{');
         const jsonEnd = cleaned.lastIndexOf('}');
         if (jsonStart === -1 || jsonEnd === -1) {
-          throw new Error('AI không trả về đúng định dạng JSON, hãy thử thêm ghi chú tên video!');
+          throw new Error('AI không trả về đúng định dạng JSON. Hãy thêm vài chữ mô tả vào ô "Ghi chú thêm" (VD: tên quán / khu vực) rồi bấm thử lại!');
         }
 
         const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
-        const ytThumb = extractYoutubeThumbnail(videoUrl);
+
+        const formattedNotes = [
+          parsed.summary ? `📌 Tóm tắt clip:\n${parsed.summary}` : '',
+          parsed.addressNotes ? `📍 Địa chỉ:\n${parsed.addressNotes}` : '',
+          parsed.otherNotes ? `📝 Ghi chú khác:\n${parsed.otherNotes}` : '',
+          parsed.imageHint ? `🖼️ Hình gợi nhớ:\n${parsed.imageHint}` : ''
+        ].filter(Boolean).join('\n\n') || (parsed.notes || '');
 
         lastAiParsedResult = {
           id: 'v-ai-' + Date.now(),
@@ -2587,21 +2682,30 @@ Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc m
           url: videoUrl,
           platform: detectPlatform(videoUrl),
           tags: Array.isArray(parsed.tags) && parsed.tags.length ? parsed.tags : ['#ẨmThực'],
-          notes: parsed.notes || '',
-          images: ytThumb ? [ytThumb] : [],
+          notes: formattedNotes,
+          images: autoThumb ? [autoThumb] : [],
           subItems: Array.isArray(parsed.subItems) ? parsed.subItems : []
         };
 
         // Render preview
         const preview = document.getElementById('ai-result-preview');
         preview.innerHTML = `
-          ${ytThumb ? `<img src="${escapeHtml(ytThumb)}" class="w-full h-36 object-cover rounded-lg border border-borderDark mb-2" />` : ''}
+          ${autoThumb ? `<img src="${escapeHtml(autoThumb)}" class="w-full h-36 object-cover rounded-lg border border-borderDark mb-2" />` : `
+            <div class="w-full p-2.5 rounded-lg bg-charcoal border border-dashed border-gold/40 text-gold text-[11px] flex items-center gap-2 mb-2">
+              <i data-lucide="image" class="w-4 h-4 shrink-0"></i>
+              <span><strong>Hình gợi nhớ:</strong> ${escapeHtml(parsed.imageHint || 'Chưa lấy được ảnh bìa tự động — bạn có thể thêm ảnh sau khi Import.')}</span>
+            </div>
+          `}
           <div class="flex items-center gap-2 text-[11px]">
             <span class="px-2 py-0.5 rounded bg-gold/20 text-gold font-semibold">${escapeHtml(lastAiParsedResult.platform)}</span>
             <span class="px-2 py-0.5 rounded bg-charcoal border border-borderDark text-ash">${escapeHtml(lastAiParsedResult.region)}</span>
           </div>
           <h4 class="font-serif text-base font-bold text-washi">${escapeHtml(lastAiParsedResult.title)}</h4>
-          <p class="text-ash leading-relaxed">${escapeHtml(lastAiParsedResult.notes)}</p>
+          <div class="space-y-2 text-xs leading-relaxed">
+            ${parsed.summary ? `<div class="p-2.5 rounded-lg bg-charcoal/80 border border-borderDark/70"><span class="text-gold font-semibold">📌 Tóm tắt nội dung clip:</span><div class="text-ash mt-0.5 whitespace-pre-line">${escapeHtml(parsed.summary)}</div></div>` : ''}
+            ${parsed.addressNotes ? `<div class="p-2.5 rounded-lg bg-charcoal/80 border border-borderDark/70"><span class="text-gold font-semibold">📍 Ghi chú địa chỉ:</span><div class="text-ash mt-0.5 whitespace-pre-line">${escapeHtml(parsed.addressNotes)}</div></div>` : ''}
+            ${parsed.otherNotes ? `<div class="p-2.5 rounded-lg bg-charcoal/80 border border-borderDark/70"><span class="text-gold font-semibold">📝 Ghi chú khác:</span><div class="text-ash mt-0.5 whitespace-pre-line">${escapeHtml(parsed.otherNotes)}</div></div>` : ''}
+          </div>
           ${lastAiParsedResult.subItems.length > 0 ? `
             <div class="pt-2 border-t border-borderDark/70 space-y-1.5">
               <div class="text-gold font-semibold">Đã bóc tách ${lastAiParsedResult.subItems.length} địa điểm / món:</div>
@@ -2615,9 +2719,11 @@ Hãy trả về DUY NHẤT một đối tượng JSON hợp lệ (không bọc m
           ` : ''}
         `;
         document.getElementById('ai-result-container').classList.remove('hidden');
+        setAiStatus('success', 'Đã phân tích xong! Bạn kiểm tra thông tin bên dưới rồi bấm "Import Thẳng Vào Kho Link".');
         showToast('Phân tích xong! Kiểm tra rồi bấm Import.');
       } catch (err) {
         console.error(err);
+        setAiStatus('error', 'Lỗi phân tích: ' + (err.message || 'Không xác định'));
         showToast('Lỗi: ' + err.message);
       } finally {
         btn.disabled = false;
