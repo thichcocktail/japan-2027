@@ -1,0 +1,43 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "firestore.rules",
+      "AGENTS.md",
+      "scripts/**",
+      "data/**",
+      ".agents/**",
+      ".backups/**",
+      ".git/**",
+      "**/.*"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Japan 2027",
+        "supportEmail": "duynguyen3491@gmail.com",
+        "authorizedRedirectUris": [
+          "https://nhatban2027-7c55d.firebaseapp.com/__/auth/handler",
+          "https://nhatban2027-7c55d.web.app/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

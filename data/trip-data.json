@@ -3,119 +3,28 @@
     "selectedDayIndex":  0,
     "days":  [
                  {
-                     "id":  "day-09feb",
-                     "date":  "09/02/2027 (Thứ Ba • Mùng 4 Tết)",
-                     "region":  "Di chuyển",
-                     "title":  "Khởi hành TP.HCM (SGN T3) → Nối chuyến Đà Nẵng đi Tokyo",
-                     "transit":  "Vietnam Airlines VN146 (19:50 SGN T3 → 21:10 DAD T1) • Nối chuyến VN318 (00:35 DAD T2)",
-                     "stay":  "Nghỉ đêm trên chuyến bay Vietnam Airlines VN318 đi Tokyo Narita",
-                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Da+Nang+International+Airport+Terminal+2",
-                     "activities":  [
-                                        {
-                                            "id":  "a-vn146",
-                                            "slot":  "Chiều",
-                                            "time":  "17:30 - 21:10",
-                                            "cost":  0,
-                                            "title":  "Check-in Tân Sơn Nhất Nhà Ga T3 • Bay VN146 (19:50 → 21:10) đi Đà Nẵng",
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tan+Son+Nhat+Airport+Terminal+3+Ho+Chi+Minh+City",
-                                            "tags":  [
-                                                         "#MáyBay"
-                                                     ],
-                                            "notes":  "• Hãng bay: Vietnam Airlines (Economy Lite — Mã đặt chỗ \u0026 số vé giữ riêng trong Gmail cá nhân, tuyệt đối không lưu trên web public)\n• Chỗ ngồi chặng nội địa: Đã chọn 2 ghế cạnh nhau (36D \u0026 36E)\n• Chặng bay: 19:50 SGN (Nhà ga T3) → 21:10 DAD (Nhà ga T1 Quốc nội) • Thời gian bay: 01h20p\n• Hành lý ký gửi miễn cước chiều đi: 1 kiện/người (1PC).",
-                                            "links":  [
-
-                                                      ],
-                                            "images":  [
-
-                                                       ]
-                                        },
-                                        {
-                                            "id":  "a-vn318-transit",
-                                            "slot":  "Tối",
-                                            "time":  "21:10 - 00:35",
-                                            "title":  "Quá cảnh Đà Nẵng (3h25p): Chuyển Ga T1 sang Ga Quốc Tế T2 • Lên chuyến đêm VN318",
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Da+Nang+International+Airport+Terminal+2",
-                                            "cost":  0,
-                                            "tags":  [
-                                                         "#MáyBay"
-                                                     ],
-                                            "notes":  "• Đáp Đà Nẵng Ga T1 lúc 21:10, chuyển sang Nhà ga Quốc tế T2 làm thủ tục xuất cảnh đi Nhật.\n• Chuyến bay VN318 khởi hành 00:35 rạng sáng 10/02/2027 đi Tokyo Narita T1 (bay 05h00p — chưa chọn chỗ ngồi trước, nhớ mở web/app Vietnam Airlines chọn ghế đôi online 24h trước giờ bay).\n• Chuẩn bị sẵn mã QR Visit Japan Web (Nhập cảnh \u0026 Hải quan) trên điện thoại 2 vợ chồng.",
-                                            "links":  [
-
-                                                      ],
-                                            "images":  [
-
-                                                       ]
-                                        }
-                                    ]
-                 },
-                 {
                      "id":  "day-1",
-                     "date":  "10/02/2027 (Thứ Tư)",
-                     "region":  "Tokyo",
-                     "title":  "Đáp Narita Terminal 1 (07:35) • Vào trung tâm Tokyo \u0026 Dạo phố Ginza",
-                     "transit":  "VN318 đáp Narita T1 (07:35) → Narita Express N\u0027EX (¥3,140, ~60p về Ga Tokyo) hoặc Keisei Skyliner (¥2,580, ~44p về Keisei-Ueno)",
-                     "stay":  "Khách sạn khu vực Ginza hoặc Ueno (gần ga JR)",
-                     "stayMapUrl":  "https://maps.google.com/?q=Ginza+Tokyo",
+                     "date":  "09/02/2027",
+                     "region":  "Flight",
+                     "title":  "SGN → Tokyo Narita (VN306)",
+                     "transit":  "Vietnam Airlines VN306 (00:05 SGN T2 → 07:45 NRT T1)",
+                     "stay":  "Trên máy bay (ngủ đêm)",
+                     "stayMapUrl":  "",
                      "activities":  [
-                                        {
-                                            "id":  "a-vn318-arr",
-                                            "slot":  "Sáng",
-                                            "time":  "07:35 - 10:30",
-                                            "title":  "Hạ cánh Tokyo Narita Terminal 1 (成田国際空港 第1ターミナル) • Nhập cảnh \u0026 Đi tàu về Tokyo",
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
-                                            "cost":  6280,
-                                            "tags":  [
-                                                         "#MáyBay",
-                                                         "#TàuHỏa"
-                                                     ],
-                                            "notes":  "• Chuyến VN318 hạ cánh Nhà ga 1 (Terminal 1) sân bay Narita lúc 07:35 sáng giờ Nhật.\n• Làm thủ tục nhập cảnh + lấy 2 kiện hành lý ký gửi (~45-60 phút).\n• Di chuyển về trung tâm: Tàu JR Narita Express (N\u0027EX) từ Narita T1 về thẳng Ga Tokyo (~60 phút, ¥3,140/người = ¥6,280/2 người) hoặc Keisei Skyliner về Keisei-Ueno (~44 phút, ¥2,580/người). Gửi vali tại khách sạn rồi đi chơi nhẹ nhàng.",
-                                            "links":  [
-                                                          {
-                                                              "label":  "Narita Terminal 1",
-                                                              "url":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1"
-                                                          }
-                                                      ],
-                                            "images":  [
-
-                                                       ]
-                                        },
                                         {
                                             "id":  "a-101",
-                                            "slot":  "Trưa",
-                                            "time":  "13:00 - 15:00",
-                                            "title":  "Nhận phòng, lấy thẻ Suica \u0026 eSIM tại ga Tokyo",
-                                            "cost":  4000,
+                                            "slot":  "Sáng",
+                                            "time":  "00:05",
+                                            "title":  "Bay Vietnam Airlines VN306 đi Narita (NRT T1)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#TàuHỏa"
+                                                         "Di chuyển",
+                                                         "VN306"
                                                      ],
-                                            "notes":  "Nạp sẵn 5.000¥ vào thẻ Suica trên Apple/Google Wallet.",
+                                            "notes":  "Hành lý ký gửi 2 kiện/người (2PC). Có mặt sân bay Tân Sơn Nhất T2 trước 21:00 ngày 08/02.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Tokyo Station",
-                                                              "url":  "https://maps.google.com/?q=Tokyo+Station"
-                                                          }
-                                                      ],
-                                            "images":  [
 
-                                                       ]
-                                        },
-                                        {
-                                            "id":  "a-102",
-                                            "slot":  "Tối",
-                                            "time":  "18:30 - 21:00",
-                                            "title":  "Ăn tối Ramen / Yakitori ở Yurakucho Gado-shita \u0026 dạo Ginza",
-                                            "cost":  8000,
-                                            "tags":  [
-                                                         "#ẨmThực",
-                                                         "#Shopping"
-                                                     ],
-                                            "notes":  "Khu quán nhậu dưới gầm đường ray tàu hỏa mang đậm không khí Showa.",
-                                            "links":  [
-                                                          {
-                                                              "label":  "Yurakucho Gado-shita",
-                                                              "url":  "https://maps.google.com/?q=Yurakucho+Gado-shita"
-                                                          }
                                                       ],
                                             "images":  [
 
@@ -125,83 +34,63 @@
                  },
                  {
                      "id":  "day-2",
-                     "date":  "11/02/2027 (Thứ Năm • Lễ Quốc Khánh Nhật)",
-                     "region":  "Tohoku",
-                     "title":  "Tokyo → Ginzan Onsen (Ngôi làng tuyết cổ tích)",
-                     "transit":  "Yamagata Shinkansen Tsubasa (Tokyo → Oishida ~3h15p) + Bus Ryokan",
-                     "stay":  "Ryokan cổ tại Ginzan Onsen (Bao gồm bữa tối Kaiseki \u0026 Onsen)",
-                     "stayMapUrl":  "https://maps.google.com/?q=Ginzan+Onsen",
+                     "date":  "10/02/2027",
+                     "region":  "Hokkaido",
+                     "title":  "NRT → Sapporo \u0026 Snow Festival (Base 1: 5N)",
+                     "transit":  "Nội địa NRT → CTS (New Chitose) + JR Rapid Airport → Sapporo",
+                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 1/5)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-201",
                                             "slot":  "Sáng",
-                                            "time":  "08:00 - 11:30",
-                                            "title":  "Lên tàu Shinkansen Tsubasa đi ga Oishida, ngắm tuyết dày dần",
-                                            "cost":  26000,
+                                            "time":  "07:45",
+                                            "title":  "Hạ cánh NRT T1, làm thủ tục nhập cảnh \u0026 bay nội địa đi CTS",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=New+Chitose+Airport+Hokkaido",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#TàuHỏa"
+                                                         "Di chuyển",
+                                                         "CTS"
                                                      ],
-                                            "notes":  "Mua hộp cơm Ekiben tại ga Tokyo để ăn sáng trên tàu.",
+                                            "notes":  "⚠️ Lưu ý: Nối chuyến nội địa tại Nhật cần ít nhất 2.5–3 tiếng. Nếu bay LCC (Peach/Jetstar) chỉ miễn phí 7kg xách tay, cân nhắc mua trước hành lý ký gửi.",
                                             "links":  [
 
-                                                      ],
-                                            "images":  [
-
-                                                       ],
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Oishida+Station+Yamagata"
-                                        },
-                                        {
-                                            "id":  "a-202",
-                                            "slot":  "Trưa",
-                                            "time":  "13:00 - 15:00",
-                                            "title":  "Ăn mì Soba nóng \u0026 bánh Cà ri chiên Haikara-san tại Ginzan",
-                                            "cost":  3500,
-                                            "tags":  [
-                                                         "#ẨmThực",
-                                                         "#PhốCổ"
-                                                     ],
-                                            "notes":  "Check-in ryokan lúc 15:00, thay Yukata và áo khoác Haori dày.",
-                                            "links":  [
-                                                          {
-                                                              "label":  "Ginzan Onsen",
-                                                              "url":  "https://maps.google.com/?q=Ginzan+Onsen"
-                                                          }
                                                       ],
                                             "images":  [
 
                                                        ]
                                         },
                                         {
-                                            "id":  "a-203",
+                                            "id":  "a-202",
                                             "slot":  "Chiều",
-                                            "time":  "16:30 - 18:00",
-                                            "title":  "Chụp ảnh giờ xanh (Blue Hour) khi đèn khí gas bật sáng trên tuyết",
-                                            "cost":  0,
+                                            "time":  "14:30",
+                                            "title":  "JR Rapid Airport → Ga Sapporo \u0026 Check-in (5 đêm)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
+                                            "cost":  1150,
                                             "tags":  [
-                                                         "#PhốCổ",
-                                                         "#Onsen"
+                                                         "JR",
+                                                         "Base Camp 1"
                                                      ],
-                                            "notes":  "Khoảnh khắc đẹp nhất trong ngày tại Ginzan Onsen.",
+                                            "notes":  "Ở cố định 5 đêm tại Sapporo (10–14/02) để không phải kéo vali di chuyển nhiều.",
                                             "links":  [
 
                                                       ],
                                             "images":  [
-                                                           "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format\u0026fit=crop\u0026w=900\u0026q=80"
-                                                       ],
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Ginzan+Onsen+Obanazawa+Yamagata"
+
+                                                       ]
                                         },
                                         {
                                             "id":  "a-204",
                                             "slot":  "Tối",
-                                            "time":  "19:00 - 21:30",
-                                            "title":  "Tiệc tối Kaiseki bò Yamagata \u0026 ngâm suối nước nóng ngoài trời",
+                                            "time":  "17:30",
+                                            "title":  "Sapporo Snow Festival — Odori Park \u0026 Susukino Ice World",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Odori+Park+Sapporo+Hokkaido",
                                             "cost":  0,
                                             "tags":  [
-                                                         "#Ryokan",
-                                                         "#Onsen",
-                                                         "#ẨmThực"
+                                                         "Lễ hội tuyết",
+                                                         "Sapporo"
                                                      ],
-                                            "notes":  "Đã bao gồm trong giá phòng ryokan.",
+                                            "notes":  "Lễ hội tuyết Sapporo diễn ra đầu tháng 2 (thường 04–11/02). Đèn chiếu sáng buổi tối đến ~22:00. Ăn tối Soup Curry hoặc Ramen khu Susukino.",
                                             "links":  [
 
                                                       ],
@@ -213,28 +102,27 @@
                  },
                  {
                      "id":  "day-3",
-                     "date":  "12/02/2027 (Thứ Sáu)",
-                     "region":  "Tohoku",
-                     "title":  "Ginzan → Sendai \u0026 Nhà máy Whisky Nikka Miyagikyo",
-                     "transit":  "Bus → Oishida → Tàu JR Senzan Line đến Sendai / Sakunami",
-                     "stay":  "Khách sạn trung tâm ga Sendai",
+                     "date":  "11/02/2027",
+                     "region":  "Hokkaido",
+                     "title":  "Xe trượt tuyết động cơ \u0026 Phô mai Hokkaido",
+                     "transit":  "Xe đưa đón / Taxi khu Tây Sapporo + Subway/JR",
+                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 2/5)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-301",
-                                            "slot":  "Chiều",
-                                            "time":  "13:30 - 15:30",
-                                            "title":  "Tham quan \u0026 nếm thử rượu tại Nikka Whisky Miyagikyo Distillery",
-                                            "cost":  3000,
+                                            "slot":  "Sáng",
+                                            "time":  "09:30",
+                                            "title":  "Snowmobile Land Sapporo (Xe trượt tuyết có động cơ)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Wonderland+Sapporo+Snowmobile+Land",
+                                            "cost":  15000,
                                             "tags":  [
-                                                         "#Whisky",
-                                                         "#Shopping"
+                                                         "Trải nghiệm",
+                                                         "Tuyết"
                                                      ],
-                                            "notes":  "Nằm giữa thung lũng tuyết phủ rất đẹp, nhớ đặt tour trước trên web.",
+                                            "notes":  "Tại Wonderland Sapporo (Nishi-ku, Sapporo). Có xe trượt tuyết động cơ chạy đường rừng tuyết, cần đặt lịch trước.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Nikka Miyagikyo",
-                                                              "url":  "https://maps.google.com/?q=Nikka+Whisky+Miyagikyo+Distillery"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -242,14 +130,35 @@
                                         },
                                         {
                                             "id":  "a-302",
-                                            "slot":  "Tối",
-                                            "time":  "19:00 - 21:00",
-                                            "title":  "Thưởng thức đặc sản Lưỡi bò nướng Gyutan tại Sendai",
-                                            "cost":  7000,
+                                            "slot":  "Chiều",
+                                            "time":  "14:00",
+                                            "title":  "Xưởng phô mai Fattoria Bio Hokkaido (ファットリアビオ北海道)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Fattoria+Bio+Hokkaido+Sapporo",
+                                            "cost":  2500,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Phô mai",
+                                                         "Sapporo"
                                                      ],
-                                            "notes":  "Gợi ý quán Rikyu hoặc Date no Gyutan ngay khu phố Ichibancho.",
+                                            "notes":  "Xưởng phô mai thủ công kiểu Ý dùng sữa tươi Hokkaido (Shiroishi-ku, Sapporo). Mở cửa ~11:00–17:00, nên kiểm tra ngày nghỉ lễ 11/02 trước khi đi.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-303",
+                                            "slot":  "Tối",
+                                            "time":  "17:30",
+                                            "title":  "Tiệm Cheese Okoku (チーズ王国) — Daimaru Sapporo B1F",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Daimaru+Sapporo+Station",
+                                            "cost":  3000,
+                                            "tags":  [
+                                                         "Phô mai",
+                                                         "Mua sắm"
+                                                     ],
+                                            "notes":  "Nằm tại tầng hầm B1F Daimaru Sapporo (liền ga Sapporo), mở 10:00–20:00. Sau đó ăn tối Jingisukan (cừu nướng) hoặc hải sản gần ga.",
                                             "links":  [
 
                                                       ],
@@ -261,58 +170,114 @@
                  },
                  {
                      "id":  "day-4",
-                     "date":  "13/02/2027 (Thứ Bảy)",
-                     "region":  "Tohoku",
-                     "title":  "Sendai → Nyuto Onsenkyo (Suối khoáng ẩn mình giữa rừng tuyết Akita)",
-                     "transit":  "Akita Shinkansen Komachi (Sendai → Tazawako) + Bus Ugo Kotsu",
-                     "stay":  "Tsurunoyu Onsen hoặc Tae-no-yu (Nyuto Onsenkyo)",
+                     "date":  "12/02/2027",
+                     "region":  "Hokkaido",
+                     "title":  "Otaru Day Trip: Cánh cụt, Sake Tanaka \u0026 Kênh đào",
+                     "transit":  "JR Rapid Airport / Hakodate Line (Sapporo ↔ Otaru ~35 phút)",
+                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 3/5)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-401",
-                                            "slot":  "Chiều",
-                                            "time":  "15:00 - 18:00",
-                                            "title":  "Ngâm bồn khoáng trắng sữa ngoài trời giữa rừng tuyết dày 2m",
-                                            "cost":  0,
+                                            "slot":  "Sáng",
+                                            "time":  "09:30",
+                                            "title":  "Otaru Aquarium — Penguin Snow Walk (小樽水族館)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Otaru+Aquarium+Hokkaido",
+                                            "cost":  1300,
                                             "tags":  [
-                                                         "#Onsen",
-                                                         "#Ryokan"
+                                                         "Thủy cung",
+                                                         "Otaru"
                                                      ],
-                                            "notes":  "Trải nghiệm onsen truyền thống lâu đời bậc nhất vùng Tohoku.",
+                                            "notes":  "Từ ga Otaru đi bus Chuo ~25 phút. Mùa đông (thường 10:00–16:00) có tiết mục chim cánh cụt diễu hành trên tuyết.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Nyuto Onsenkyo",
-                                                              "url":  "https://maps.google.com/?q=Nyuto+Onsenkyo"
-                                                          }
+
                                                       ],
                                             "images":  [
 
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-402",
+                                            "slot":  "Trưa",
+                                            "time":  "12:30",
+                                            "title":  "Chợ Sankaku Market (三角市場) — Kaisendon",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sankaku+Market+Otaru",
+                                            "cost":  3500,
+                                            "tags":  [
+                                                         "Ăn uống",
+                                                         "Hải sản"
+                                                     ],
+                                            "notes":  "Ngay cạnh ga JR Otaru, nổi tiếng cơm hải sản tươi sống (nhím biển, cua, cá hồi).",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-403",
+                                            "slot":  "Chiều",
+                                            "time":  "14:30",
+                                            "title":  "Xưởng rượu Tanaka Sake Brewery Kikkogura (田中酒造 亀甲蔵)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tanaka+Sake+Brewery+Kikkogura+Otaru",
+                                            "cost":  2000,
+                                            "tags":  [
+                                                         "Sake",
+                                                         "Otaru"
+                                                     ],
+                                            "notes":  "Mở cửa 09:00–18:00. Tham quan hầm ủ sake cổ và nếm thử miễn phí nhiều loại sake địa phương.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-803",
+                                            "slot":  "Tối",
+                                            "time":  "17:00",
+                                            "title":  "Kênh đào Otaru \u0026 Otaru Snow Light Path (小樽雪あかりの路)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Otaru+Canal+Hokkaido",
+                                            "cost":  0,
+                                            "tags":  [
+                                                         "Ngắm cảnh",
+                                                         "Otaru"
+                                                     ],
+                                            "notes":  "Thắp nến tuyết dọc kênh đào từ ~17:00–21:00. Đi tàu JR về lại Sapporo nghỉ ngơi.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+                                                           "https://images.unsplash.com/photo-1548567117-02328f050eaa?auto=format\u0026fit=crop\u0026w=900\u0026q=80"
                                                        ]
                                         }
                                     ]
                  },
                  {
                      "id":  "day-5",
-                     "date":  "14/02/2027 (Chủ Nhật • Valentine)",
-                     "region":  "Tohoku",
-                     "title":  "Nyuto Onsen → Aomori (Vịnh tuyết \u0026 Chợ hải sản)",
-                     "transit":  "Tàu Shinkansen Komachi + Hayabusa đến Shin-Aomori",
-                     "stay":  "Khách sạn gần ga Aomori",
+                     "date":  "13/02/2027",
+                     "region":  "Hokkaido",
+                     "title":  "Noboribetsu Day Trip: Thung lũng Địa Ngục \u0026 Onsen",
+                     "transit":  "JR Limited Express Hokuto / Suzuran (Sapporo ↔ Noboribetsu ~1h15m) + Bus ~15m",
+                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 4/5)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-501",
-                                            "slot":  "Trưa",
-                                            "time":  "12:30 - 14:00",
-                                            "title":  "Tự chọn tô cơm hải sản Nokkedon tại chợ Furukawa",
-                                            "cost":  4000,
+                                            "slot":  "Sáng",
+                                            "time":  "09:30",
+                                            "title":  "Thung lũng Địa Ngục Jigokudani (登別地獄谷)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Noboribetsu+Jigokudani+Hokkaido",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Thiên nhiên",
+                                                         "Noboribetsu"
                                                      ],
-                                            "notes":  "Mua phiếu tại cửa chợ rồi đi từng sạp chọn sashimi đặt lên bát cơm nóng.",
+                                            "notes":  "Đi bộ trên sàn gỗ ngắm khói lưu huỳnh bốc lên giữa tuyết trắng. Mang giày chống trượt.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Aomori Gyosai Center",
-                                                              "url":  "https://maps.google.com/?q=Aomori+Gyosai+Center"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -321,48 +286,47 @@
                                         {
                                             "id":  "a-502",
                                             "slot":  "Chiều",
-                                            "time":  "15:00 - 17:00",
-                                            "title":  "Tham quan Bảo tàng đèn lồng Nebuta Warasse \u0026 mua bánh táo Aomori",
-                                            "cost":  2500,
+                                            "time":  "13:00",
+                                            "title":  "Tắm Onsen trong ngày (Sekisuitei hoặc Dai-ichi Takimotokan)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Noboribetsu+Sekisuitei+Hokkaido",
+                                            "cost":  2250,
                                             "tags":  [
-                                                         "#PhốCổ",
-                                                         "#Shopping"
+                                                         "Onsen",
+                                                         "Noboribetsu"
                                                      ],
-                                            "notes":  "Aomori nổi tiếng nhất Nhật Bản về táo và rượu táo Cidre.",
+                                            "notes":  "Đi về trong ngày (không ngủ lại). Dai-ichi Takimotokan mở tắm ngày 09:00–16:00 (~¥2,250); Sekisuitei có bồn riêng đặt trước.",
                                             "links":  [
 
                                                       ],
                                             "images":  [
 
-                                                       ],
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Nebuta+Museum+WA+RASSE+1-1-1+Yasukata+Aomori"
+                                                       ]
                                         }
                                     ]
                  },
                  {
                      "id":  "day-6",
-                     "date":  "15/02/2027 (Thứ Hai)",
+                     "date":  "14/02/2027",
                      "region":  "Hokkaido",
-                     "title":  "Vượt hầm ngầm Seikan sang Hokkaido • Thành phố cảng Hakodate",
-                     "transit":  "Hokkaido Shinkansen Hayabusa (Shin-Aomori → Shin-Hakodate-Hokuto ~1h)",
-                     "stay":  "Khách sạn khu vực ga Hakodate hoặc Bay Area",
+                     "title":  "Valentine thư giãn tại Sapporo",
+                     "transit":  "Subway / Bus nội đô Sapporo",
+                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 5/5)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-601",
-                                            "slot":  "Chiều",
-                                            "time":  "14:30 - 16:30",
-                                            "title":  "Dạo khu kho gạch đỏ Kanemori \u0026 dốc Motomachi nhìn ra vịnh tuyết",
-                                            "cost":  3000,
+                                            "slot":  "Sáng",
+                                            "time":  "10:00",
+                                            "title":  "Đền Hokkaido Jingu \u0026 Công viên Maruyama (北海道神宮)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Hokkaido+Jingu+Sapporo",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#PhốCổ",
-                                                         "#Shopping"
+                                                         "Văn hóa",
+                                                         "Sapporo"
                                                      ],
-                                            "notes":  "Nhớ thử bánh phô mai Pastry Snaffle’s ngay trong khu kho gạch đỏ.",
+                                            "notes":  "Tản bộ nhẹ nhàng dưới rừng tuyết, ghé Rokkatei trong khuôn viên ăn bánh mochi nướng.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Kanemori Red Brick Warehouse",
-                                                              "url":  "https://maps.google.com/?q=Kanemori+Red+Brick+Warehouse"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -370,19 +334,37 @@
                                         },
                                         {
                                             "id":  "a-602",
-                                            "slot":  "Tối",
-                                            "time":  "17:30 - 19:30",
-                                            "title":  "Đi cáp treo lên đỉnh núi Hakodate ngắm toàn cảnh eo biển đêm",
-                                            "cost":  3600,
+                                            "slot":  "Chiều",
+                                            "time":  "13:30",
+                                            "title":  "Làng lịch sử Hokkaido (Kaitaku-no-Mura / 北海道開拓の村)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Historical+Village+of+Hokkaido",
+                                            "cost":  800,
                                             "tags":  [
-                                                         "#PhốCổ"
+                                                         "Lịch sử",
+                                                         "Tuyết"
                                                      ],
-                                            "notes":  "Mặc thật ấm vì gió trên đỉnh núi rất buốt.",
+                                            "notes":  "Mở cửa mùa đông 09:00–16:30 (nhận khách đến 16:00). Có xe ngựa kéo trên tuyết cực đẹp.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Mount Hakodate Ropeway",
-                                                              "url":  "https://maps.google.com/?q=Mount+Hakodate+Ropeway"
-                                                          }
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-603",
+                                            "slot":  "Tối",
+                                            "time":  "18:30",
+                                            "title":  "Ăn tối Valentine tại Sapporo",
+                                            "mapUrl":  "",
+                                            "cost":  12000,
+                                            "tags":  [
+                                                         "Valentine",
+                                                         "Ăn tối"
+                                                     ],
+                                            "notes":  "Chưa chốt quán cụ thể — có thể chọn cua hoàng đế (Kani Honke) hoặc steak Wagyu.",
+                                            "links":  [
+
                                                       ],
                                             "images":  [
 
@@ -392,27 +374,27 @@
                  },
                  {
                      "id":  "day-7",
-                     "date":  "16/02/2027 (Thứ Ba)",
-                     "region":  "Hokkaido",
-                     "title":  "Chợ sáng Hakodate → Khu suối khoáng Noboribetsu",
-                     "transit":  "Tàu JR Limited Express Hokuto (Hakodate → Noboribetsu ~2h20p)",
-                     "stay":  "Ryokan Onsen tại Noboribetsu (Dai-ichi Takimotokan hoặc Mahoroba)",
+                     "date":  "15/02/2027",
+                     "region":  "Tohoku",
+                     "title":  "CTS Shopping → Bay Sendai (Base 2: 3N)",
+                     "transit":  "JR → CTS + Bay nội địa CTS → SDJ (~1h10m) + Sendai Airport Access → Sendai",
+                     "stay":  "Khách sạn gần Ga Sendai (Đêm 1/3)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sendai+Station+Miyagi",
                      "activities":  [
                                         {
                                             "id":  "a-701",
                                             "slot":  "Sáng",
-                                            "time":  "08:00 - 09:30",
-                                            "title":  "Câu mực tươi tại chỗ \u0026 ăn cua lông tại Chợ sáng Hakodate",
-                                            "cost":  6500,
+                                            "time":  "09:30",
+                                            "title":  "Sân bay New Chitose (CTS) — Mua đặc sản Hokkaido",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=New+Chitose+Airport+Domestic+Terminal",
+                                            "cost":  10000,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Mua sắm",
+                                                         "CTS"
                                                      ],
-                                            "notes":  "Mực câu lên được đầu bếp thái sashimi ăn ngay tại quầy.",
+                                            "notes":  "Dành 2 tiếng ở ga nội địa CTS mua bánh kẹo (LeTAO, Royce, Shiroi Koibito, Rokkatei) trước khi bay.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Hakodate Morning Market",
-                                                              "url":  "https://maps.google.com/?q=Hakodate+Morning+Market"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -421,19 +403,36 @@
                                         {
                                             "id":  "a-702",
                                             "slot":  "Chiều",
-                                            "time":  "15:00 - 17:00",
-                                            "title":  "Thăm Thung lũng Địa Ngục Jigokudani bốc khói giữa tuyết trắng",
+                                            "time":  "13:30",
+                                            "title":  "Bay thẳng CTS → Sendai (SDJ) \u0026 về Ga Sendai",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sendai+Airport+Miyagi",
                                             "cost":  0,
                                             "tags":  [
-                                                         "#Onsen",
-                                                         "#PhốCổ"
+                                                         "Di chuyển",
+                                                         "Base Camp 2"
                                                      ],
-                                            "notes":  "Đi bộ 10 phút từ phố chính Noboribetsu.",
+                                            "notes":  "Bay ~1h10m, tàu Sendai Airport Access Line từ SDJ về ga Sendai mất 25 phút (¥660).",
                                             "links":  [
-                                                          {
-                                                              "label":  "Jigokudani Hell Valley",
-                                                              "url":  "https://maps.google.com/?q=Noboribetsu+Jigokudani"
-                                                          }
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-703",
+                                            "slot":  "Tối",
+                                            "time":  "18:00",
+                                            "title":  "Ăn tối Lưỡi bò nướng Gyutan (牛たん) tại Ga Sendai",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Gyutan+Dori+Sendai+Station",
+                                            "cost":  5000,
+                                            "tags":  [
+                                                         "Ăn uống",
+                                                         "Sendai"
+                                                     ],
+                                            "notes":  "Phố Gyutan-dori tầng 3 ga Sendai (Rikyu, Kisuke, Zenjiro).",
+                                            "links":  [
+
                                                       ],
                                             "images":  [
 
@@ -443,27 +442,27 @@
                  },
                  {
                      "id":  "day-8",
-                     "date":  "17/02/2027 (Thứ Tư)",
-                     "region":  "Hokkaido",
-                     "title":  "Noboribetsu → Thành phố kênh đào cổ Otaru",
-                     "transit":  "Tàu JR Hokuto → Sapporo, đổi tàu JR Hakodate Line đi Otaru (~2h)",
-                     "stay":  "Khách sạn gần kênh đào Otaru",
+                     "date":  "16/02/2027",
+                     "region":  "Tohoku",
+                     "title":  "Vịnh Matsushima \u0026 Hàu nướng mùa đông",
+                     "transit":  "JR Senseki Line (Sendai → Matsushima-Kaigan ~40 phút)",
+                     "stay":  "Khách sạn gần Ga Sendai (Đêm 2/3)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sendai+Station+Miyagi",
                      "activities":  [
                                         {
                                             "id":  "a-801",
-                                            "slot":  "Trưa",
-                                            "time":  "12:30 - 14:00",
-                                            "title":  "Ăn cơm hải sản tại Chợ Sankaku ngay cạnh ga Otaru",
-                                            "cost":  6000,
+                                            "slot":  "Sáng",
+                                            "time":  "09:30",
+                                            "title":  "Du thuyền Vịnh Matsushima \u0026 Chùa Zuiganji (瑞巌寺)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Matsushima+Bay+Miyagi",
+                                            "cost":  1500,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Ngắm cảnh",
+                                                         "Matsushima"
                                                      ],
-                                            "notes":  "Thử cua hoàng đế, nhím biển Uni và trứng cá hồi Ikura.",
+                                            "notes":  "Một trong 3 thắng cảnh đẹp nhất Nhật Bản. Tàu du lịch vịnh ~50 phút.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Sankaku Market Otaru",
-                                                              "url":  "https://maps.google.com/?q=Sankaku+Market+Otaru"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -471,72 +470,48 @@
                                         },
                                         {
                                             "id":  "a-802",
-                                            "slot":  "Chiều",
-                                            "time":  "14:30 - 17:30",
-                                            "title":  "Phố Sakaimachi: Bảo tàng hộp nhạc, đồ thủy tinh Kitaichi \u0026 bánh LeTAO",
-                                            "cost":  5000,
+                                            "slot":  "Trưa",
+                                            "time":  "12:30",
+                                            "title":  "Ăn trưa Hàu nướng Matsushima (牡蠣小屋)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Matsushima+Fish+Market+Miyagi",
+                                            "cost":  3500,
                                             "tags":  [
-                                                         "#PhốCổ",
-                                                         "#Shopping",
-                                                         "#ẨmThực"
+                                                         "Hải sản",
+                                                         "Mùa đông"
                                                      ],
-                                            "notes":  "Lên tháp chuông quán LeTAO Pathos uống trà \u0026 ăn bánh Double Fromage.",
+                                            "notes":  "Tháng 2 là mùa hàu béo nhất tại Matsushima.",
                                             "links":  [
 
                                                       ],
                                             "images":  [
 
-                                                       ],
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Otaru+Music+Box+Museum+4-1+Sumiyoshi-cho+Otaru+Hokkaido"
-                                        },
-                                        {
-                                            "id":  "a-803",
-                                            "slot":  "Tối",
-                                            "time":  "18:00 - 20:30",
-                                            "title":  "Ngắm kênh đào Otaru lên đèn dầu cổ \u0026 ăn Sushi Otaru",
-                                            "cost":  10000,
-                                            "tags":  [
-                                                         "#PhốCổ",
-                                                         "#ẨmThực"
-                                                     ],
-                                            "notes":  "Otaru được mệnh danh là thủ phủ Sushi của Hokkaido.",
-                                            "links":  [
-                                                          {
-                                                              "label":  "Otaru Canal",
-                                                              "url":  "https://maps.google.com/?q=Otaru+Canal"
-                                                          }
-                                                      ],
-                                            "images":  [
-                                                           "https://images.unsplash.com/photo-1548567117-02328f050eaa?auto=format\u0026fit=crop\u0026w=900\u0026q=80"
                                                        ]
                                         }
                                     ]
                  },
                  {
                      "id":  "day-9",
-                     "date":  "18/02/2027 (Thứ Năm)",
-                     "region":  "Hokkaido",
-                     "title":  "Nhà máy Whisky Nikka Yoichi → Thủ phủ Sapporo",
-                     "transit":  "Tàu JR Hakodate Line (Otaru → Yoichi 25p, sau đó về Sapporo ~1h)",
-                     "stay":  "Khách sạn khu Odori / Susukino (Sapporo)",
+                     "date":  "17/02/2027",
+                     "region":  "Tohoku",
+                     "title":  "Nikka Miyagikyo \u0026 Gửi vali Takkyubin đi Tokyo",
+                     "transit":  "JR Senzan Line (Sendai → Sakunami ~40 phút) + Shuttle Bus",
+                     "stay":  "Khách sạn gần Ga Sendai (Đêm 3/3)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sendai+Station+Miyagi",
                      "activities":  [
                                         {
                                             "id":  "a-901",
                                             "slot":  "Sáng",
-                                            "time":  "09:30 - 12:00",
-                                            "title":  "Tham quan nhà máy chưng cất Whisky Nikka Yoichi \u0026 săn chai giới hạn",
-                                            "cost":  5000,
+                                            "time":  "08:30",
+                                            "title":  "Gửi vali lớn bằng Takkyubin từ Sendai thẳng về Tokyo",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sendai+Station+Miyagi",
+                                            "cost":  2500,
                                             "tags":  [
-                                                         "#Whisky",
-                                                         "#Shopping",
-                                                         "#PhốCổ"
+                                                         "Hành lý",
+                                                         "Takkyubin"
                                                      ],
-                                            "notes":  "Kiến trúc đá kiểu Scotland phủ tuyết trắng. Đặt trước suất tham quan buổi sáng.",
+                                            "notes":  "Chỉ mang balo/vali nhỏ 2 ngày đi Tendo Onsen \u0026 Ginzan cho nhẹ nhàng.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Nikka Whisky Yoichi Distillery",
-                                                              "url":  "https://maps.google.com/?q=Nikka+Whisky+Yoichi+Distillery"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -544,14 +519,16 @@
                                         },
                                         {
                                             "id":  "a-902",
-                                            "slot":  "Tối",
-                                            "time":  "19:00 - 21:30",
-                                            "title":  "Ăn Soup Curry Hokkaido \u0026 dạo phố đêm Susukino",
-                                            "cost":  5000,
+                                            "slot":  "Chiều",
+                                            "time":  "10:30",
+                                            "title":  "Nhà máy rượu Nikka Whisky Miyagikyo (ニッカウヰスキー宮城峡蒸溜所)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Nikka+Whisky+Miyagikyo+Distillery",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Whisky",
+                                                         "Sendai"
                                                      ],
-                                            "notes":  "Gợi ý Soup Curry Garaku hoặc Suage+.",
+                                            "notes":  "Bắt buộc đặt lịch tour trước trên website chính thức. Có nếm thử miễn phí \u0026 quầy bán chai giới hạn.",
                                             "links":  [
 
                                                       ],
@@ -563,27 +540,27 @@
                  },
                  {
                      "id":  "day-10",
-                     "date":  "19/02/2027 (Thứ Sáu)",
-                     "region":  "Hokkaido",
-                     "title":  "Khám phá Sapporo: Làng lịch sử Hokkaido, Bảo tàng bia \u0026 Cua hoàng đế",
-                     "transit":  "Tàu điện ngầm Sapporo Subway + Bus nội thành",
-                     "stay":  "Khách sạn khu Odori / Susukino (Sapporo)",
+                     "date":  "18/02/2027",
+                     "region":  "Tohoku",
+                     "title":  "Chùa vách đá Yamadera → Tendo Onsen (Base 3: 2N)",
+                     "transit":  "JR Senzan Line (Sendai → Yamadera ~1h, Yamadera → Yamagata/Tendo)",
+                     "stay":  "Shohakutei Azumaso (松伯亭 あづま荘) — Tendo Onsen (Đêm 1/2)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Shohakutei+Azumaso+Tendo+Yamagata",
                      "activities":  [
                                         {
                                             "id":  "a-1001",
                                             "slot":  "Sáng",
-                                            "time":  "09:30 - 12:00",
-                                            "title":  "Dạo Làng lịch sử Kaitaku-no-Mura (ngôi làng cổ thời Meiji giữa tuyết)",
-                                            "cost":  2000,
+                                            "time":  "09:30",
+                                            "title":  "Chùa Yamadera (山寺 / 立石寺) phủ tuyết",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Yamadera+Risshakuji+Yamagata",
+                                            "cost":  300,
                                             "tags":  [
-                                                         "#PhốCổ"
+                                                         "Chùa",
+                                                         "Yamagata"
                                                      ],
-                                            "notes":  "Cảnh quan rất giống bối cảnh truyện Golden Kamuy.",
+                                            "notes":  "Gửi balo ở locker ga Yamadera. Leo ~1,015 bậc đá ngắm thung lũng tuyết. Mang crampon/đế chống trượt.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Historical Village of Hokkaido",
-                                                              "url":  "https://maps.google.com/?q=Historical+Village+of+Hokkaido"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -591,14 +568,16 @@
                                         },
                                         {
                                             "id":  "a-1002",
-                                            "slot":  "Tối",
-                                            "time":  "18:30 - 21:00",
-                                            "title":  "Bữa tối thịnh soạn Cua tuyết / Cua hoàng đế \u0026 thịt cừu nướng Jingisukan",
-                                            "cost":  15000,
+                                            "slot":  "Chiều",
+                                            "time":  "15:00",
+                                            "title":  "Check-in Ryokan Shohakutei Azumaso \u0026 Tắm riêng YUTORE",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Shohakutei+Azumaso+Tendo+Yamagata",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Ryokan",
+                                                         "Onsen riêng"
                                                      ],
-                                            "notes":  "Có thể ăn tại Sapporo Beer Garden hoặc quán Kani Honke.",
+                                            "notes":  "⚠️ Lưu ý: Check-in trước 17:30 để kịp bữa tối Kaiseki (thường phạt hủy 20%–100% trước 3–14 ngày). Có bồn tắm riêng (Kashikiri YUTORE) cho 2 vợ chồng.",
                                             "links":  [
 
                                                       ],
@@ -610,74 +589,57 @@
                  },
                  {
                      "id":  "day-11",
-                     "date":  "20/02/2027 (Thứ Bảy)",
-                     "region":  "Di chuyển",
-                     "title":  "Bay nội địa Sapporo (New Chitose) → Tokyo",
-                     "transit":  "JR Rapid Airport (Sapporo → CTS 37p) + Chuyến bay nội địa về Haneda (HND)",
-                     "stay":  "Khách sạn tại Tokyo (Shinjuku / Shibuya / Ginza)",
+                     "date":  "19/02/2027",
+                     "region":  "Tohoku",
+                     "title":  "Ginzan Onsen Day Trip từ Tendo",
+                     "transit":  "JR Tendo → Oishida (vé giấy ¥530) + Bus Hanagasa → Ginzan Onsen",
+                     "stay":  "Shohakutei Azumaso (松伯亭 あづま荘) — Tendo Onsen (Đêm 2/2)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Shohakutei+Azumaso+Tendo+Yamagata",
                      "activities":  [
                                         {
-                                            "id":  "a-1101",
-                                            "slot":  "Sáng",
-                                            "time":  "10:00 - 12:30",
-                                            "title":  "Mua sắm bánh kẹo Hokkaido \u0026 ăn Ramen tại sân bay New Chitose",
-                                            "cost":  8000,
+                                            "id":  "a-203",
+                                            "slot":  "Chiều",
+                                            "time":  "13:30",
+                                            "title":  "Làng cổ Ginzan Onsen (銀山温泉) lên đèn tuyết rơi",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Ginzan+Onsen+Obanazawa+Yamagata",
+                                            "cost":  2000,
                                             "tags":  [
-                                                         "#Shopping",
-                                                         "#ẨmThực"
+                                                         "Ngắm cảnh",
+                                                         "Ginzan"
                                                      ],
-                                            "notes":  "Sân bay New Chitose như một thiên đường ẩm thực \u0026 quà lưu niệm.",
+                                            "notes":  "⚠️ CẢNH BÁO: (1) Ga Oishida KHÔNG dùng thẻ Suica/IC — phải mua vé giấy tại máy (Tendo ↔ Oishida ¥530/chiều). (2) Chuyến xe bus cuối từ Ginzan về ga Oishida là 18:21 — tuyệt đối không để lỡ chuyến!",
                                             "links":  [
 
                                                       ],
                                             "images":  [
-
-                                                       ],
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=New+Chitose+Airport+Domestic+Terminal+Bibi+Chitose+Hokkaido"
-                                        },
-                                        {
-                                            "id":  "a-1102",
-                                            "slot":  "Tối",
-                                            "time":  "19:00 - 21:30",
-                                            "title":  "Ăn tối bò Wagyu Yakiniku tại Tokyo",
-                                            "cost":  14000,
-                                            "tags":  [
-                                                         "#ẨmThực"
-                                                     ],
-                                            "notes":  "Đặt bàn trước trên Tabelog.",
-                                            "links":  [
-
-                                                      ],
-                                            "images":  [
-
+                                                           "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format\u0026fit=crop\u0026w=900\u0026q=80"
                                                        ]
                                         }
                                     ]
                  },
                  {
                      "id":  "day-12",
-                     "date":  "21/02/2027 (Chủ Nhật)",
+                     "date":  "20/02/2027",
                      "region":  "Tokyo",
-                     "title":  "Phố cổ Yanaka • Trải nghiệm tắm Sento \u0026 Quán Bar Whisky cổ điển",
-                     "transit":  "Tàu JR Yamanote Line / Tokyo Metro",
-                     "stay":  "Khách sạn tại Tokyo",
+                     "title":  "Tendo → Tokyo bằng Shinkansen Tsubasa (Base 4: 4N)",
+                     "transit":  "Yamagata Shinkansen Tsubasa (Tendo → Tokyo ~2h55m, đi thẳng)",
+                     "stay":  "Khách sạn tại Tokyo (Đêm 1/4)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tokyo+Station",
                      "activities":  [
                                         {
                                             "id":  "a-1201",
                                             "slot":  "Sáng",
-                                            "time":  "10:00 - 12:30",
-                                            "title":  "Dạo phố cổ Yanaka Ginza (khu phố gỗ không bị bom đạn tàn phá)",
-                                            "cost":  3000,
+                                            "time":  "09:30",
+                                            "title":  "Lên Shinkansen Tsubasa thẳng từ Ga Tendo về Tokyo",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tendo+Station+Yamagata",
+                                            "cost":  11500,
                                             "tags":  [
-                                                         "#PhốCổ",
-                                                         "#ẨmThực"
+                                                         "Shinkansen",
+                                                         "Base Camp 4"
                                                      ],
-                                            "notes":  "Ăn bánh thịt chiên Menchi-katsu và uống cà phê rang xay thủ công.",
+                                            "notes":  "Tàu đi thẳng không cần đổi tàu, ngắm núi tuyết Tohoku qua cửa sổ.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Yanaka Ginza",
-                                                              "url":  "https://maps.google.com/?q=Yanaka+Ginza"
-                                                          }
+
                                                       ],
                                             "images":  [
 
@@ -685,14 +647,16 @@
                                         },
                                         {
                                             "id":  "a-1202",
-                                            "slot":  "Tối",
-                                            "time":  "20:30 - 23:00",
-                                            "title":  "Thưởng thức Japanese Whisky tại Bar Trench / Bar Benfiddich / Ginza Bar",
-                                            "cost":  9000,
+                                            "slot":  "Chiều",
+                                            "time":  "14:00",
+                                            "title":  "Nhận phòng khách sạn Tokyo \u0026 nhận lại vali Takkyubin",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tokyo+Station",
+                                            "cost":  0,
                                             "tags":  [
-                                                         "#Whisky"
+                                                         "Check-in",
+                                                         "Tokyo"
                                                      ],
-                                            "notes":  "Trải nghiệm nghệ thuật pha chế Bartending đỉnh cao của Nhật.",
+                                            "notes":  "Ở cố định 4 đêm tại Tokyo (20–23/02).",
                                             "links":  [
 
                                                       ],
@@ -704,28 +668,65 @@
                  },
                  {
                      "id":  "day-13",
-                     "date":  "22/02/2027 (Thứ Hai)",
+                     "date":  "21/02/2027",
                      "region":  "Tokyo",
-                     "title":  "Ngày tự do Shopping: Omotesando, Shibuya \u0026 Săn rượu Whisky hiếm",
-                     "transit":  "Tokyo Metro Ginza Line / Hanzomon Line",
-                     "stay":  "Khách sạn tại Tokyo",
+                     "title":  "Phố cổ Yanaka, Shibamata \u0026 Whisky Bar",
+                     "transit":  "JR Yamanote / Keisei Line",
+                     "stay":  "Khách sạn tại Tokyo (Đêm 2/4)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tokyo+Station",
                      "activities":  [
                                         {
                                             "id":  "a-1301",
-                                            "slot":  "Chiều",
-                                            "time":  "14:00 - 18:00",
-                                            "title":  "Shopping quần áo, đồng hồ, mỹ phẩm (hoàn thuế Tax-Free) \u0026 ghé Liquor Mountain",
-                                            "cost":  30000,
+                                            "slot":  "Sáng",
+                                            "time":  "10:00",
+                                            "title":  "Phố cổ Shibamata (柴又帝釈天参道) \u0026 Đền Taishakuten",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Shibamata+Taishakuten+Tokyo",
+                                            "cost":  1500,
                                             "tags":  [
-                                                         "#Shopping",
-                                                         "#Whisky"
+                                                         "Phố cổ",
+                                                         "Tokyo"
                                                      ],
-                                            "notes":  "Mang theo hộ chiếu gốc để làm thủ tục hoàn thuế 10% tại quầy.",
+                                            "notes":  "Thưởng thức bánh Kusa-dango và không khí Shitamachi xưa.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Liquor Mountain Ginza 777",
-                                                              "url":  "https://maps.google.com/?q=Liquor+Mountain+Ginza+777"
-                                                          }
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-1302",
+                                            "slot":  "Chiều",
+                                            "time":  "14:30",
+                                            "title":  "Phố Yanaka Ginza (谷中銀座)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Yanaka+Ginza+Tokyo",
+                                            "cost":  2000,
+                                            "tags":  [
+                                                         "Ăn vặt",
+                                                         "Tokyo"
+                                                     ],
+                                            "notes":  "Phố cổ mèo, ăn vặt Menchi-katsu và dạo hoàng hôn.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-1303",
+                                            "slot":  "Tối",
+                                            "time":  "20:00",
+                                            "title":  "Whisky Bar tại Tokyo",
+                                            "mapUrl":  "",
+                                            "cost":  8000,
+                                            "tags":  [
+                                                         "Whisky",
+                                                         "Bar"
+                                                     ],
+                                            "notes":  "Chưa chốt quán cụ thể.",
+                                            "links":  [
+
                                                       ],
                                             "images":  [
 
@@ -735,44 +736,63 @@
                  },
                  {
                      "id":  "day-14",
-                     "date":  "23/02/2027 (Thứ Ba • Lễ Sinh Nhật Nhật Hoàng)",
+                     "date":  "22/02/2027",
                      "region":  "Tokyo",
-                     "title":  "Chợ ngoài Tsukiji buổi sáng • Sắp xếp 4 kiện hành lý trước sáng bay về",
-                     "transit":  "Tokyo Metro / JR Yamanote Line",
-                     "stay":  "Khách sạn gần Ga Keisei-Ueno / Nippori hoặc Ga Tokyo (tiện bắt tàu 06:00 sáng mai ra Narita T1)",
+                     "title":  "Omotesando, Shibuya \u0026 Săn rượu Ginza",
+                     "transit":  "Tokyo Metro Ginza / Chiyoda Line",
+                     "stay":  "Khách sạn tại Tokyo (Đêm 3/4)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tokyo+Station",
                      "activities":  [
                                         {
                                             "id":  "a-1401",
                                             "slot":  "Sáng",
-                                            "time":  "08:30 - 10:30",
-                                            "title":  "Ăn sáng Sushi, trứng cuộn Tamagoyaki \u0026 matcha tại Tsukiji Outer Market",
-                                            "cost":  6000,
+                                            "time":  "10:00",
+                                            "title":  "Bánh mì AMAM DACOTAN Omotesando (アマムダコタン 表参道店)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=AMAM+DACOTAN+Omotesando+Tokyo",
+                                            "cost":  2000,
                                             "tags":  [
-                                                         "#ẨmThực"
+                                                         "Cafe",
+                                                         "Omotesando"
                                                      ],
-                                            "notes":  "Kiểm tra lại hành lý ký gửi (đặc biệt các chai rượu whisky bọc chống sốc).",
+                                            "notes":  "Mở cửa 10:00, thường xếp hàng sớm.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Tsukiji Outer Market",
-                                                              "url":  "https://maps.google.com/?q=Tsukiji+Outer+Market"
-                                                          }
+
                                                       ],
                                             "images":  [
 
                                                        ]
                                         },
                                         {
-                                            "id":  "a-23feb-pack",
-                                            "slot":  "Tối",
-                                            "time":  "19:30 - 21:30",
-                                            "title":  "Đóng gói 4 kiện hành lý ký gửi (2PC/người) \u0026 Đặt vé tàu sớm ra Narita T1",
-                                            "mapUrl":  "",
-                                            "cost":  0,
+                                            "id":  "a-1402",
+                                            "slot":  "Chiều",
+                                            "time":  "14:00",
+                                            "title":  "Shibuya \u0026 Liquor Mountain Ginza 777 (リカマン銀座777)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Liquor+Mountain+Ginza+777+Tokyo",
+                                            "cost":  15000,
                                             "tags":  [
-                                                         "#Shopping",
-                                                         "#Whisky"
+                                                         "Whisky",
+                                                         "Mua sắm"
                                                      ],
-                                            "notes":  "• Vé chiều về VN307 được miễn cước tới 2 kiện ký gửi/người (tổng cộng 4 kiện cho 2 vợ chồng) — thoải mái đóng hộp bánh kẹo \u0026 bọc túi khí chống sốc cho các chai Whisky.\n• Mua sẵn vé ngồi chỉ định chuyến sáng sớm mai ra Narita T1 (Keisei Skyliner chuyến 06:00 từ Keisei-Ueno hoặc Narita Express 1 chuyến 06:18 từ Ga Tokyo).",
+                                            "notes":  "Thử rượu và mua rượu Nhật mang về.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
+                                            "id":  "a-1403",
+                                            "slot":  "Tối",
+                                            "time":  "19:00",
+                                            "title":  "Ăn tối Wagyu tại Tokyo",
+                                            "mapUrl":  "",
+                                            "cost":  15000,
+                                            "tags":  [
+                                                         "Wagyu",
+                                                         "Ăn tối"
+                                                     ],
+                                            "notes":  "Chưa chốt quán cụ thể.",
                                             "links":  [
 
                                                       ],
@@ -783,46 +803,75 @@
                                     ]
                  },
                  {
-                     "id":  "day-24feb",
-                     "date":  "24/02/2027 (Thứ Tư)",
-                     "region":  "Di chuyển",
-                     "title":  "Tàu sớm ra Narita Terminal 1 • Bay thẳng VN307 (09:30 → 14:10) về TP.HCM",
-                     "transit":  "Keisei Skyliner 06:00 (→ 06:43 NRT T1) hoặc Narita Express 1 06:18 (→ 07:19 NRT T1) + Vietnam Airlines VN307",
-                     "stay":  "Hạ cánh Tân Sơn Nhất Nhà Ga Quốc Tế T2 lúc 14:10 • Kết thúc chuyến đi",
-                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tan+Son+Nhat+International+Airport+Terminal+2",
+                     "id":  "day-15",
+                     "date":  "23/02/2027",
+                     "region":  "Tokyo",
+                     "title":  "Chợ Tsukiji \u0026 Đóng gói 4 kiện hành lý",
+                     "transit":  "Tokyo Metro Hibiya Line",
+                     "stay":  "Khách sạn tại Tokyo (Đêm 4/4)",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tokyo+Station",
                      "activities":  [
                                         {
-                                            "id":  "a-24feb-train",
+                                            "id":  "a-1501",
                                             "slot":  "Sáng",
-                                            "time":  "05:45 - 07:19",
-                                            "title":  "Bắt tàu cao tốc chuyến sớm ra Sân bay Narita Nhà Ga 1 (成田国際空港 第1ターミナル)",
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
-                                            "cost":  5160,
+                                            "time":  "09:00",
+                                            "title":  "Chợ ngoài Tsukiji (築地場外市場)",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Tsukiji+Outer+Market+Tokyo",
+                                            "cost":  5000,
                                             "tags":  [
-                                                         "#TàuHỏa"
+                                                         "Ăn uống",
+                                                         "Tsukiji"
                                                      ],
-                                            "notes":  "• LƯU Ý QUAN TRỌNG: Chuyến VN307 cất cánh lúc 09:30 sáng tại Narita T1 nên cần có mặt ở sân bay khoảng 06:45 - 07:20.\n• Lựa chọn 1 (Nhanh \u0026 sớm nhất — nếu ở Ueno/Nippori): Keisei Skyliner khởi hành 06:00 tại Keisei-Ueno (06:05 Nippori) → tới Narita T1 lúc 06:43 (¥2,580/người, 44 phút) [Có cả chuyến đầu tiên 05:20 → tới 06:04].\n• Lựa chọn 2 (Nếu ở Ga Tokyo): JR Narita Express 1 (N\u0027EX 1) khởi hành 06:18 tại Tokyo Station (Platform 4) → tới Narita T1 lúc 07:19 (¥3,140/người, 61 phút).",
+                                            "notes":  "Ăn sáng hải sản, trứng cuộn, matcha.",
                                             "links":  [
-                                                          {
-                                                              "label":  "Narita Terminal 1",
-                                                              "url":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1"
-                                                          }
+
                                                       ],
                                             "images":  [
 
                                                        ]
                                         },
                                         {
-                                            "id":  "a-vn307",
-                                            "slot":  "Sáng",
-                                            "time":  "07:00 - 14:10",
-                                            "title":  "Check-in Vietnam Airlines Narita T1 • Bay thẳng VN307 (09:30 → 14:10) về Tân Sơn Nhất T2",
-                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "id":  "a-1502",
+                                            "slot":  "Tối",
+                                            "time":  "19:00",
+                                            "title":  "Đóng gói 4 kiện hành lý ký gửi (2PC/người) \u0026 bọc chai rượu",
+                                            "mapUrl":  "",
                                             "cost":  0,
                                             "tags":  [
-                                                         "#MáyBay"
+                                                         "Chuẩn bị",
+                                                         "Hành lý"
                                                      ],
-                                            "notes":  "• Hãng bay: Vietnam Airlines (Economy Lite — Mã đặt chỗ \u0026 số vé giữ riêng trong Gmail cá nhân)\n• Chuyến bay thẳng VN307: Khởi hành 09:30 từ Tokyo Narita (Nhà ga 1) → Hạ cánh 14:10 tại TP.HCM Tân Sơn Nhất (Nhà ga Quốc tế T2) • Thời gian bay: 06h40p.\n• Hành lý ký gửi miễn cước chiều về: 2 kiện/người (2PC = Tổng 4 kiện cho 2 vợ chồng).",
+                                            "notes":  "Chuẩn bị sẵn sàng ra sân bay sáng sớm mai.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        }
+                                    ]
+                 },
+                 {
+                     "id":  "day-16",
+                     "date":  "24/02/2027",
+                     "region":  "Flight",
+                     "title":  "Narita T1 → SGN (VN307)",
+                     "transit":  "Keisei Skyliner 06:00 / N\u0027EX 06:18 → NRT T1 + VN307 (09:30 → 14:10 SGN T2)",
+                     "stay":  "Về đến TP.HCM",
+                     "stayMapUrl":  "",
+                     "activities":  [
+                                        {
+                                            "id":  "a-1601",
+                                            "slot":  "Sáng",
+                                            "time":  "06:00",
+                                            "title":  "Tàu sớm ra Narita T1 \u0026 Bay VN307 về SGN",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Narita+International+Airport+Terminal+1",
+                                            "cost":  2570,
+                                            "tags":  [
+                                                         "Di chuyển",
+                                                         "VN307"
+                                                     ],
+                                            "notes":  "Keisei Skyliner từ Ueno lúc 06:00 (đến NRT T1 ~06:44) hoặc N\u0027EX từ Tokyo 06:18. Có mặt quầy check-in trước 07:00 cho chuyến VN307 (09:30 → 14:10).",
                                             "links":  [
 
                                                       ],

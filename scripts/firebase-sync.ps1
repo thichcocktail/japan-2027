@@ -1,11 +1,12 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('pull', 'push', 'status')]
+    [ValidateSet('pull', 'push', 'status', 'build')]
     [string]$Action,
 
     [string]$RoomId = 'nha-minh-2027',
     [string]$DataFile = '',
-    [switch]$UpdateDefaultJs
+    [switch]$UpdateDefaultJs,
+    [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,6 +18,7 @@ if (-not $DataFile) {
 }
 $DefaultJsFile = Join-Path $RepoRoot 'js\default-data.js'
 $BackupDir = Join-Path $RepoRoot '.backups'
+$StateFile = Join-Path $BackupDir 'sync-state.json'
 
 $ApiKey = 'AIzaSyBzN3Y4k7mtqKQuNnVLRjWpopZ4np7l-mE'
 $ProjectId = 'nhatban2027-7c55d'
@@ -113,6 +115,24 @@ function Save-Backup([string]$SourceJsonText, [string]$Tag) {
     return $backupPath
 }
 
+function Save-SyncState([string]$UpdatedAt) {
+    if (-not (Test-Path $BackupDir)) {
+        New-Item -ItemType Directory -Path $BackupDir -Force | Out-Null
+    }
+    $state = @{ room = $RoomId; lastSyncedUpdatedAt = "$UpdatedAt"; savedAt = (Get-Date).ToString('s') } | ConvertTo-Json
+    [System.IO.File]::WriteAllText($StateFile, $state, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+# 'build' = offline: only regenerate js/default-data.js from the local data file (for local demo preview)
+if ($Action -eq 'build') {
+    if (-not (Test-Path $DataFile)) { throw "Data file not found: $DataFile" }
+    $localObj = [System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    Test-TripDataSchema -Obj $localObj
+    Write-DefaultDataJs -JsonText ($localObj | ConvertTo-Json -Depth 20)
+    Write-Output "Built $DefaultJsFile from $DataFile (local only, nothing pushed)."
+    exit 0
+}
+
 $token = Get-AnonymousIdToken
 
 if ($Action -eq 'status') {
@@ -165,6 +185,11 @@ if ($Action -eq 'pull') {
     $prettyJson = $parsed | ConvertTo-Json -Depth 20
     [System.IO.File]::WriteAllText($DataFile, $prettyJson, (New-Object System.Text.UTF8Encoding($false)))
     Write-Output "Pulled live Firebase room '$RoomId' ($($remote.chunkCount) chunk(s)) -> $DataFile"
+    $defaultDataPath = Join-Path $RepoRoot 'data\trip-data.json'
+    if ((Resolve-Path $DataFile).Path -eq (Resolve-Path $defaultDataPath).Path) {
+        Save-SyncState -UpdatedAt $remote.updatedAt
+        Write-Output "Recorded sync base updatedAt=$($remote.updatedAt)"
+    }
 
     if ($UpdateDefaultJs) {
         Write-DefaultDataJs -JsonText $prettyJson
@@ -184,6 +209,17 @@ if ($Action -eq 'push') {
 
     $remote = Get-FullRemotePayload -Token $token -Room $RoomId
     if ($null -ne $remote -and $remote.payload) {
+        # Safety guard: refuse to overwrite changes made on the phones since our last pull/push
+        $baseUpdatedAt = $null
+        if (Test-Path $StateFile) {
+            $baseUpdatedAt = ([System.IO.File]::ReadAllText($StateFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json).lastSyncedUpdatedAt
+        }
+        if (-not $Force -and "$baseUpdatedAt" -ne "$($remote.updatedAt)") {
+            $remoteCopy = Save-Backup -SourceJsonText $remote.payload -Tag "remote-$RoomId-changed"
+            Write-Error ("ABORTED: Firebase room '$RoomId' changed since last sync (base=$baseUpdatedAt, remote=$($remote.updatedAt)). " +
+                "Someone edited on a phone. Remote copy saved to $remoteCopy - merge it into $DataFile, then push with -Force.")
+            exit 2
+        }
         $bak = Save-Backup -SourceJsonText $remote.payload -Tag "remote-$RoomId-pre-push"
         Write-Output "Backed up previous remote state to: $bak"
     }
@@ -229,6 +265,7 @@ if ($Action -eq 'push') {
     Invoke-RestMethod -Method Patch -Uri $rootUrl -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $rootBytes | Out-Null
 
     Write-Output "Pushed $DataFile -> live Firebase room '$RoomId' (chunks=$($chunks.Count), updatedAt=$nowMs)"
+    Save-SyncState -UpdatedAt "$nowMs"
 
     if ($UpdateDefaultJs) {
         $prettyJson = $localObj | ConvertTo-Json -Depth 20

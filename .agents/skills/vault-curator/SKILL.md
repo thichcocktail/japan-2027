@@ -69,4 +69,5 @@ Trình bày thẻ Preview rõ ràng trong chat:
 - **Tóm tắt món ngon / Giờ mở cửa / Giá tham khảo / Lưu ý đặt bàn hoặc xếp hàng**
 - *(Nếu nhiều món)* Danh sách tóm tắt các `subItems`
 - **Nguồn xác thực**: Liệt kê link Tabelog / Trang chủ / Nguồn tra cứu.
+- **Cảnh báo rủi ro (nếu có)**: Cảnh báo rõ nếu quán bắt buộc đặt cọc/phạt hủy bàn (*no-show fee*), chỉ nhận tiền mặt (*cash-only*), hoặc giá cao bất thường.
 - **Câu chốt**: *"Thông tin đã đối chiếu xác thực. Mày duyệt `ok` là tao đẩy thẳng vào Kho Link (hoặc nhét luôn vào Ngày X nếu mày muốn) + sync Firebase & GitHub `main`!"*

@@ -1,8 +1,17 @@
 // ==================== STATE MANAGEMENT & REAL-TIME CLOUD SYNC ====================
-const STORAGE_KEY = 'japan_winter_2027_trip_v1';
+// DEMO MODE: opening index.html locally (file:// or localhost) or adding ?demo=1 shows the local DRAFT
+// from js/default-data.js and NEVER reads/writes Firebase, so drafts can be previewed safely before publishing.
+const IS_DEMO = location.protocol === 'file:'
+  || ['localhost', '127.0.0.1'].includes(location.hostname)
+  || new URLSearchParams(location.search).has('demo');
+const STORAGE_KEY = IS_DEMO ? 'japan_winter_2027_trip_demo' : 'japan_winter_2027_trip_v1';
 const CLOUD_CONFIG_KEY = 'japan_winter_2027_cloud_cfg';
 const DEFAULT_ROOM_ID = 'nha-minh-2027';
 const CHUNK_CHAR_SIZE = 450000;
+const ALLOWED_EMAILS = ['duynguyen3491@gmail.com', 'vynguyen1901@gmail.com'];
+let authInstance = null;
+let googleProviderInstance = null;
+let pendingCloudInit = null;
 
 const DEFAULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBzN3Y4k7mtqKQuNnVLRjWpopZ4np7l-mE",
@@ -29,6 +38,10 @@ let lightboxState = { images: [], index: 0, title: '' };
 let cloudState = { active: false, db: null, unsub: null, roomId: '', isApplyingRemote: false };
 
 function loadData() {
+  if (IS_DEMO) {
+    // Always start the demo from the freshest local draft file
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -57,6 +70,10 @@ function saveData(silent = false) {
   }
   updateBudgets();
   updateVaultBadge();
+  if (IS_DEMO) {
+    if (!silent) showToast('DEMO: thay đổi chỉ tạm trên máy này, không đồng bộ');
+    return;
+  }
   if (cloudState.active && !cloudState.isApplyingRemote) {
     pushStateToCloud(silent);
   } else if (!silent) {
@@ -91,6 +108,7 @@ function updateCloudStatusUI(status, text) {
   dot.className = 'w-2 h-2 rounded-full ' + (
     status === 'connected' ? 'bg-emerald-400 animate-pulse' :
     status === 'connecting' ? 'bg-amber-400 animate-ping' :
+    status === 'demo' ? 'bg-sky-400' :
     status === 'error' ? 'bg-red-500 animate-pulse' : 'bg-amber-400'
   );
   if (disconnectBtn) {
@@ -146,88 +164,207 @@ async function pushStateToCloud(silent = false) {
   }
 }
 
+function showAuthGate(statusText = '', errorText = '', showSwitchBtn = false) {
+  const gate = document.getElementById('auth-gate');
+  const statusEl = document.getElementById('auth-gate-status');
+  const errEl = document.getElementById('auth-gate-error');
+  const switchBtn = document.getElementById('btn-google-signout-gate');
+  if (gate) gate.classList.remove('hidden');
+  if (statusEl) statusEl.textContent = statusText;
+  if (errEl) {
+    errEl.textContent = errorText;
+    errEl.classList.toggle('hidden', !errorText);
+  }
+  if (switchBtn) switchBtn.classList.toggle('hidden', !showSwitchBtn);
+}
+
+function hideAuthGate(userEmail) {
+  const gate = document.getElementById('auth-gate');
+  if (gate) gate.classList.add('hidden');
+  const row = document.getElementById('auth-user-row');
+  const emailEl = document.getElementById('auth-user-email');
+  if (row && emailEl && userEmail) {
+    emailEl.textContent = userEmail;
+    row.classList.remove('hidden');
+  }
+}
+
+async function signInWithGoogle() {
+  if (!authInstance || !googleProviderInstance) {
+    showAuthGate('', 'Đang khởi tạo đăng nhập Google, vui lòng thử lại sau 1 giây.');
+    return;
+  }
+  try {
+    showAuthGate('Đang mở cửa sổ đăng nhập Google...');
+    const { signInWithPopup, signInWithRedirect } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+    try {
+      await signInWithPopup(authInstance, googleProviderInstance);
+    } catch (popupErr) {
+      if (popupErr && (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/operation-not-supported-in-this-environment')) {
+        await signInWithRedirect(authInstance, googleProviderInstance);
+      } else {
+        throw popupErr;
+      }
+    }
+  } catch (err) {
+    console.error('Lỗi đăng nhập Google:', err);
+    showAuthGate('', 'Đăng nhập chưa thành công: ' + (err.message || err.code || 'Vui lòng thử lại.'));
+  }
+}
+
+async function signOutGoogle() {
+  try {
+    if (cloudState.unsub) cloudState.unsub();
+    cloudState = { active: false, db: null, unsub: null, roomId: '', isApplyingRemote: false };
+    const row = document.getElementById('auth-user-row');
+    if (row) row.classList.add('hidden');
+    if (authInstance) {
+      const { signOut } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+      await signOut(authInstance);
+    }
+    showAuthGate('Đã đăng xuất. Vui lòng chọn đúng Gmail được cấp quyền.');
+    updateCloudStatusUI('offline', 'Chưa đăng nhập');
+  } catch (err) {
+    console.error('Lỗi đăng xuất:', err);
+  }
+}
+
+async function startFirestoreSyncForUser(app, configObj, roomId, isManualConnect) {
+  const { getFirestore, doc, onSnapshot, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+  const db = getFirestore(app);
+  if (cloudState.unsub) cloudState.unsub();
+
+  cloudState.active = true;
+  cloudState.db = db;
+  cloudState.roomId = roomId;
+
+  const roomRef = doc(db, 'artifacts', 'japan-trip-2027', 'public', 'data', 'trips', roomId);
+  const snap = await getDoc(roomRef);
+  if (!snap.exists()) {
+    await pushStateToCloud(true);
+  }
+
+  cloudState.unsub = onSnapshot(roomRef, async docSnap => {
+    if (!docSnap.exists()) return;
+    const data = docSnap.data();
+    if (data && data.payload) {
+      try {
+        let fullPayload = data.payload;
+        const chunkCount = Number(data.chunkCount || 1);
+        if (chunkCount > 1) {
+          const chunkReads = [];
+          for (let i = 1; i < chunkCount; i++) {
+            const cRef = doc(db, 'artifacts', 'japan-trip-2027', 'public', 'data', 'trips', `${roomId}__c${i}`);
+            chunkReads.push(getDoc(cRef));
+          }
+          const chunkSnaps = await Promise.all(chunkReads);
+          for (const cSnap of chunkSnaps) {
+            if (!cSnap.exists() || !cSnap.data()?.chunk) {
+              throw new Error('Thiếu dữ liệu chunk từ Cloud');
+            }
+            fullPayload += cSnap.data().chunk;
+          }
+        }
+
+        const remoteData = JSON.parse(fullPayload);
+        if (remoteData && Array.isArray(remoteData.days)) {
+          const keepSelectedIdx = appData.selectedDayIndex || 0;
+          cloudState.isApplyingRemote = true;
+          appData = remoteData;
+          appData.selectedDayIndex = Math.min(keepSelectedIdx, appData.days.length - 1);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          } catch (e) {}
+          renderItinerary();
+          renderVault();
+          renderChecklist();
+          renderBudgetBreakdown();
+          updateVaultBadge();
+          cloudState.isApplyingRemote = false;
+        }
+      } catch (e) {
+        console.error('Lỗi đọc dữ liệu Cloud:', e);
+        cloudState.isApplyingRemote = false;
+      }
+    }
+    updateCloudStatusUI('connected', `Đang đồng bộ: ${roomId}`);
+  }, err => {
+    console.error('Lỗi đồng bộ realtime:', err);
+    updateCloudStatusUI('error', 'Lỗi quyền Firestore');
+  });
+
+  localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({ configObj, roomId }));
+  updateCloudStatusUI('connected', `Đang đồng bộ: ${roomId}`);
+  if (isManualConnect) showToast(`Đã kết nối phòng chung "${roomId}"!`);
+}
+
 async function initCloudSync(configObj, roomId, isManualConnect = false) {
   if (!configObj || !configObj.apiKey || !configObj.projectId || !roomId) return;
-  updateCloudStatusUI('connecting', 'Đang kết nối...');
+  updateCloudStatusUI('connecting', 'Đang kiểm tra đăng nhập...');
+  pendingCloudInit = { configObj, roomId, isManualConnect };
+  showAuthGate('Đang kiểm tra phiên đăng nhập...');
   try {
     const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
-    const { getAuth, signInAnonymously } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
-    const { getFirestore, doc, onSnapshot, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+    const {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      getRedirectResult,
+      setPersistence,
+      browserLocalPersistence
+    } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
 
     const app = getApps().length ? getApps()[0] : initializeApp(configObj);
     const auth = getAuth(app);
-    await signInAnonymously(auth);
-    if (!auth.currentUser) return;
+    authInstance = auth;
+    googleProviderInstance = new GoogleAuthProvider();
+    googleProviderInstance.setCustomParameters({ prompt: 'select_account' });
+    await setPersistence(auth, browserLocalPersistence);
+    getRedirectResult(auth).catch(() => {});
 
-    const db = getFirestore(app);
-    if (cloudState.unsub) cloudState.unsub();
-
-    cloudState.active = true;
-    cloudState.db = db;
-    cloudState.roomId = roomId;
-
-    const roomRef = doc(db, 'artifacts', 'japan-trip-2027', 'public', 'data', 'trips', roomId);
-    const snap = await getDoc(roomRef);
-    if (!snap.exists()) {
-      await pushStateToCloud(true);
-    }
-
-    cloudState.unsub = onSnapshot(roomRef, async docSnap => {
-      if (!docSnap.exists()) return;
-      const data = docSnap.data();
-      if (data && data.payload) {
-        try {
-          let fullPayload = data.payload;
-          const chunkCount = Number(data.chunkCount || 1);
-          if (chunkCount > 1) {
-            const chunkReads = [];
-            for (let i = 1; i < chunkCount; i++) {
-              const cRef = doc(db, 'artifacts', 'japan-trip-2027', 'public', 'data', 'trips', `${roomId}__c${i}`);
-              chunkReads.push(getDoc(cRef));
-            }
-            const chunkSnaps = await Promise.all(chunkReads);
-            for (const cSnap of chunkSnaps) {
-              if (!cSnap.exists() || !cSnap.data()?.chunk) {
-                throw new Error('Thiếu dữ liệu chunk từ Cloud');
-              }
-              fullPayload += cSnap.data().chunk;
-            }
-          }
-
-          const remoteData = JSON.parse(fullPayload);
-          if (remoteData && Array.isArray(remoteData.days)) {
-            const keepSelectedIdx = appData.selectedDayIndex || 0;
-            cloudState.isApplyingRemote = true;
-            appData = remoteData;
-            appData.selectedDayIndex = Math.min(keepSelectedIdx, appData.days.length - 1);
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch (e) {}
-            renderItinerary();
-            renderVault();
-            renderChecklist();
-            renderBudgetBreakdown();
-            updateVaultBadge();
-            cloudState.isApplyingRemote = false;
-          }
-        } catch (e) {
-          console.error('Lỗi đọc dữ liệu Cloud:', e);
-          cloudState.isApplyingRemote = false;
+    if (!window._japanAuthBound) {
+      window._japanAuthBound = true;
+      onAuthStateChanged(auth, async user => {
+        const target = pendingCloudInit || { configObj, roomId, isManualConnect: false };
+        if (!user) {
+          cloudState.active = false;
+          updateCloudStatusUI('offline', 'Cần đăng nhập Google');
+          showAuthGate('Vui lòng đăng nhập bằng Google để mở lịch trình.');
+          return;
         }
+        const email = (user.email || '').toLowerCase();
+        if (!user.emailVerified || !ALLOWED_EMAILS.includes(email)) {
+          cloudState.active = false;
+          updateCloudStatusUI('error', 'Sai tài khoản Google');
+          showAuthGate(
+            '',
+            `Tài khoản "${user.email || 'không rõ'}" chưa được cấp quyền. Vui lòng đổi sang đúng Gmail của 2 vợ chồng.`,
+            true
+          );
+          return;
+        }
+        hideAuthGate(user.email);
+        try {
+          await startFirestoreSyncForUser(app, target.configObj, target.roomId, target.isManualConnect);
+        } catch (err) {
+          console.error(err);
+          cloudState.active = false;
+          updateCloudStatusUI('error', 'Lỗi quyền Firestore');
+          showToast('Lỗi đồng bộ Firebase: ' + err.message);
+        }
+      });
+    } else if (auth.currentUser) {
+      const email = (auth.currentUser.email || '').toLowerCase();
+      if (auth.currentUser.emailVerified && ALLOWED_EMAILS.includes(email)) {
+        hideAuthGate(auth.currentUser.email);
+        await startFirestoreSyncForUser(app, configObj, roomId, isManualConnect);
       }
-      updateCloudStatusUI('connected', `Đang đồng bộ: ${roomId}`);
-    }, err => {
-      console.error('Lỗi đồng bộ realtime:', err);
-      updateCloudStatusUI('error', 'Lỗi quyền Firestore');
-    });
-
-    localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({ configObj, roomId }));
-    updateCloudStatusUI('connected', `Đang đồng bộ: ${roomId}`);
-    if (isManualConnect) showToast(`Đã kết nối phòng chung "${roomId}"!`);
+    }
   } catch (err) {
     console.error(err);
     cloudState.active = false;
     updateCloudStatusUI('error', 'Kết nối thất bại');
+    showAuthGate('', 'Lỗi kết nối Firebase Auth: ' + (err.message || 'Vui lòng thử lại.'));
     if (isManualConnect) showToast('Lỗi cấu hình Firebase: ' + err.message);
   }
 }
@@ -461,7 +598,10 @@ function renderDayPills() {
 
 function selectDay(idx) {
   appData.selectedDayIndex = idx;
-  saveData(true);
+  // Viewing a day is a local UI preference only: never push the whole trip to Firestore for it
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch (e) {}
   renderItinerary();
 }
 
@@ -2041,6 +2181,13 @@ window.addEventListener('DOMContentLoaded', () => {
   renderItinerary();
   updateVaultBadge();
   lucide.createIcons();
+
+  if (IS_DEMO) {
+    document.getElementById('demo-banner')?.classList.remove('hidden');
+    updateCloudStatusUI('demo', 'DEMO • Bản nháp chưa đồng bộ');
+    document.title = '[DEMO] ' + document.title;
+    return;
+  }
 
   // Auto-connect using saved config or pre-configured Firebase project
   try {

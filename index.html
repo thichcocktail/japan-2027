@@ -50,6 +50,44 @@
     </div>
   </div>
 
+  <!-- Demo / Draft Preview Banner (shown only in local demo mode) -->
+  <div id="demo-banner" class="hidden bg-sky-950 border-b border-sky-500/50 text-sky-100 text-xs sm:text-sm px-4 py-2 text-center">
+    🧪 <strong>CHẾ ĐỘ XEM THỬ (DEMO)</strong> — Đây là bản nháp trên máy, <strong>chưa</strong> đẩy lên Firebase / GitHub. Mọi chỉnh sửa ở đây chỉ tạm thời.
+    <button type="button" onclick="location.reload()" class="ml-2 underline text-gold font-semibold">Tải lại bản nháp gốc</button>
+  </div>
+
+  <!-- Private Couple Auth Gate (Kiểu A: Google Sign-In allowlist) -->
+  <div id="auth-gate" class="hidden fixed inset-0 z-[120] bg-sumi/98 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-panel border border-gold/40 rounded-2xl p-6 shadow-2xl text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-velvet border border-gold/50 flex items-center justify-center shadow-inner">
+        <span class="font-serif text-gold text-3xl font-bold">雪</span>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="font-serif text-xl font-bold text-washi">Hành Trình Tuyết Trắng 2027</h2>
+        <p class="text-xs text-ash leading-relaxed">Sổ tay riêng tư của 2 vợ chồng.<br />Vui lòng đăng nhập đúng Gmail được cấp quyền.</p>
+      </div>
+      <p id="auth-gate-status" class="text-xs text-ash min-h-[1rem]"></p>
+      <p id="auth-gate-error" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-500/40 rounded-xl px-3 py-2 leading-relaxed"></p>
+      <div class="space-y-2">
+        <button type="button" id="btn-google-signin" onclick="signInWithGoogle()"
+          class="w-full bg-washi hover:bg-white text-sumi font-semibold px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2.5 transition-all shadow-lg">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Đăng nhập bằng Google</span>
+        </button>
+        <button type="button" id="btn-google-signout-gate" onclick="signOutGoogle()"
+          class="hidden w-full bg-sumi hover:bg-charcoal border border-borderDark text-ash hover:text-washi px-4 py-2.5 rounded-xl text-xs font-medium transition-all">
+          Đổi tài khoản Google khác
+        </button>
+      </div>
+      <p class="text-[11px] text-ash/70">Đăng nhập 1 lần — điện thoại sẽ tự nhớ cho các lần mở sau.</p>
+    </div>
+  </div>
+
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-sumi/95 backdrop-blur-md border-b border-borderDark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -68,7 +106,7 @@
               <span id="cloud-status-text">Đang kết nối...</span>
             </button>
           </div>
-          <p class="text-xs text-ash">Tokyo • Tohoku • Hokkaido • 09/02 – 24/02/2027 (Vietnam Airlines • Tàu & Ryokan)</p>
+          <p class="text-xs text-ash">Hokkaido • Tohoku • Tokyo • 09/02 – 24/02/2027 (Vietnam Airlines • Tàu & Ryokan)</p>
         </div>
       </div>
 
@@ -308,7 +346,11 @@
             </div>
 
             <div class="bg-sumi/70 border border-borderDark rounded-xl p-3.5 text-xs text-ash space-y-1.5 leading-relaxed">
-              <p><strong class="text-gold">Tự động kết nối:</strong> Ứng dụng đã cấu hình sẵn phòng chung <code class="text-washi font-semibold">nha-minh-2027</code>. Chỉ cần bạn và vợ mở cùng đường link web trên Samsung & iPhone là dữ liệu tự động đồng bộ tức thì!</p>
+              <p><strong class="text-gold">Bảo mật Kiểu A:</strong> Chỉ 2 Gmail vợ chồng được phép đọc/ghi dữ liệu trên phòng <code class="text-washi font-semibold">nha-minh-2027</code>. Máy tự nhớ đăng nhập sau lần đầu tiên.</p>
+              <div id="auth-user-row" class="hidden pt-1 flex items-center justify-between gap-2 border-t border-borderDark/70">
+                <span class="truncate">Đang đăng nhập: <strong id="auth-user-email" class="text-emerald-300"></strong></span>
+                <button type="button" onclick="signOutGoogle()" class="shrink-0 text-[11px] text-ash hover:text-red-400 underline">Đăng xuất</button>
+              </div>
             </div>
 
             <div class="space-y-3">

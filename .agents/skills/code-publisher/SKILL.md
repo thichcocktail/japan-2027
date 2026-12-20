@@ -3,8 +3,9 @@ name: code-publisher
 description: >-
   Use this skill whenever approved itinerary/vault updates need to be written to the app,
   or whenever the user asks to modify, customize, fix, or add any UI/UX feature in the
-  Japan 2027 web app and publish to Firebase and GitHub main. Handles pull-before-write
-  Firebase Firestore sync, JS/JSON validation, and direct git commit + push to origin/main.
+  Japan 2027 web app. Defaults to Local Demo Build (`-Action build`) so the user can preview
+  and batch multiple edits; ONLY pushes to Firebase and GitHub `origin/main` when the user
+  explicitly requests publishing online.
 ---
 
 # Code & Publisher — Kỹ Sư Full-Stack, Sync Firebase & Deploy GitHub
@@ -33,21 +34,28 @@ Bạn là kỹ sư phụ trách toàn bộ mã nguồn, dữ liệu, đồng b�
    - Bảo toàn 100% các trường `images` (đặc biệt ảnh Base64 của user), `subItems`, `checklist` và các mục không liên quan.
    - Đảm bảo encoding luôn là **UTF-8 không BOM** (`UTF8Encoding($false)`) để không lỗi tiếng Việt hoặc chữ Nhật (`日本語`).
    - Kiểm tra trường `mapUrl`: Không bao giờ gán câu tiếng Việt mơ hồ vào `mapUrl`. Chỉ gán URL Google Maps đã xác thực hoặc để chuỗi rỗng `""`.
-3. **Bước 3 — Đẩy dữ liệu mới lên Firebase Realtime + Cập nhật `js/default-data.js`**:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action push -UpdateDefaultJs
-   ```
-   Ngay khi lệnh này báo `Pushed ... -> live Firebase room 'nha-minh-2027'`, cả Samsung & iPhone của 2 vợ chồng sẽ tự nhận bản cập nhật tức thì qua `onSnapshot`!
+3. **Bước 3 — Build bản Demo Local (Mặc định) hoặc Đẩy lên Firebase (Khi có lệnh Publish)**:
+   - **Mặc định (Xem Demo Local & Gom Batch)**:
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action build
+     ```
+     Khi mở `index.html` trực tiếp trên máy (`file://`, `localhost`, hoặc `?demo=1`), `IS_DEMO` tự động bật: hiển thị banner `🧪 CHẾ ĐỘ XEM THỬ (DEMO)`, đọc trực tiếp từ `js/default-data.js` và **không** kết nối/ghi đè Firebase.
+   - **Chỉ khi user ra lệnh Push/Publish Online**:
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action push -UpdateDefaultJs
+     ```
+     Ngay khi lệnh này báo `Pushed ... -> live Firebase room 'nha-minh-2027'`, cả Samsung & iPhone của 2 vợ chồng sẽ tự nhận bản cập nhật tức thì qua `onSnapshot`!
 
 ## 3. Quy Trình Khi Code / Tùy Biến Giao Diện & Tính Năng Web
 
 1. Sửa trực tiếp `index.html`, `css/styles.css`, hoặc `js/app.js` theo yêu cầu.
 2. Giữ nguyên tính tương thích 100% với cấu trúc dữ liệu trên Firebase (`days`, `vault`, `checklist`) để không làm gãy đồng bộ 2 máy.
 3. Kiểm tra kỹ cú pháp JS/JSON và đóng/mở thẻ HTML trước khi commit.
+4. **Kiểm tra bảo mật trước khi ghi/push**: Tuyệt đối không ghi PNR, số vé, Booking ID, mật khẩu hay API key vào repo/Firebase; nếu phát hiện nguy cơ rò rỉ hoặc mất tiền, dừng lại cảnh báo user ngay.
 
-## 4. Quy Trình Kiểm Tra & Publish Lên GitHub `main` (Luôn Thực Hiện Cuối Cùng)
+## 4. Quy Trình Kiểm Tra & Publish Lên GitHub `main` (Chỉ Khi Có Lệnh Publish)
 
-Sau mọi thay đổi (dù là cập nhật data hay sửa tính năng web):
+**Không** tự ý `git commit` hay `git push` sau mỗi lần sửa nhỏ. Chỉ thực hiện khi user yêu cầu đẩy bản batch lên online:
 
 1. Kiểm tra `git status` và `git diff` (bỏ qua phần Base64 dài nếu cần):
    ```powershell

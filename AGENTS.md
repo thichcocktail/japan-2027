@@ -41,11 +41,12 @@ Khung chat chính đóng vai trò **0. Tổng Điều Phối (Orchestrator & App
 | **0. Tổng Điều Phối** | Main Chat (`AGENTS.md`) | Router & Cổng Duyệt | Nhận yêu cầu từ user → Gọi đúng chuyên gia → Trình phương án đã xác thực → **Chờ user gật đầu (`ok` / `chốt`)** rồi mới kích hoạt `code-publisher`. |
 | **1. Chuyên Gia Lịch Trình** | `itinerary-planner` | **Read-Only + Web Search** | Tư vấn, sắp xếp và tối ưu lịch trình 14 ngày mùa tuyết (giờ tàu Shinkansen/JR, dự phòng trễ tàu do tuyết, giờ mặt trời lặn sớm ~16:15, hạn chót check-in ăn Kaiseki tại Ryokan, gửi hành lý Takkyubin). |
 | **2. Chuyên Gia Kho Link** | `vault-curator` | **Read-Only + Web/Video/Maps** | Nhận link TikTok, YouTube, Instagram, Tabelog, Google Maps, ảnh hoặc tên quán → Bóc tách & đối chiếu thực tế trên web → Tạo bản nháp thẻ Kho Link (kèm `subItems` nếu video nhiều món) + `mapUrl` chuẩn. |
-| **3. Kỹ Sư Code & Publish** | `code-publisher` | **Full Write + Firebase + Git** | Pull dữ liệu sống từ Firebase → Merge dữ liệu đã duyệt hoặc code tính năng/giao diện web không giới hạn → Validate JSON/JS → Push thẳng lên Firebase `nha-minh-2027` + `git commit & push` lên nhánh `main`. |
+| **3. Kỹ Sư Code & Publish** | `code-publisher` | **Local Demo First + Batch Publish** | Pull dữ liệu sống từ Firebase (nếu cần) → Merge dữ liệu đã duyệt hoặc code tính năng/giao diện web **trên máy local trước** → Chạy `-Action build` để user xem Demo (`index.html` ở chế độ `DEMO`). **Chỉ** push Firebase & GitHub `main` khi user ra lệnh publish. |
 
-### Quy Tắc Cổng Duyệt (Human-in-the-Loop Gate)
+### Quy Tắc Cổng Duyệt 2 Tầng (Local Demo First & Batch Publish)
 - **Khi user hỏi ý kiến lịch trình, nhờ gợi ý, hoặc quăng link/video/địa điểm vào**: Chạy quy trình của `itinerary-planner` hoặc `vault-curator`, xuất bản nháp rõ ràng kèm nguồn xác thực và hỏi user chốt chưa. **Chưa sửa dữ liệu hay push Git ở bước này.**
-- **Khi user xác nhận (`"ok"`, `"chốt"`, `"cập nhật đi"`, `"đẩy lên đi"`) HOẶC yêu cầu trực tiếp sửa code/giao diện/tính năng web**: Chạy ngay quy trình của `code-publisher` để thực thi, đồng bộ Firebase (nếu đổi data), và **luôn `git commit` + `git push origin main` ngay sau khi kiểm tra sạch lỗi**.
+- **Mặc định khi user duyệt bản nháp (`"ok"`, `"chốt"`) HOẶC yêu cầu sửa code/giao diện/tính năng web**: Chạy `code-publisher` ở chế độ **Local Demo First** — sửa file local + chạy `firebase-sync.ps1 -Action build` để cập nhật bản Xem Thử (`index.html`). Có thể gom nhiều yêu cầu sửa liên tiếp vào bản nháp local.
+- **Chỉ Publish Online khi có lệnh rõ ràng**: **TUYỆT ĐỐI KHÔNG** tự ý chạy `-Action push` lên Firebase hay `git commit` + `git push origin main` sau từng yêu cầu nhỏ. Chỉ khi user ra lệnh rõ (`"push lên đi"`, `"publish"`, `"đẩy lên online / github / firebase"`) mới chạy quy trình đồng bộ Firebase + commit & push 1 lần cho toàn bộ batch.
 
 ---
 
@@ -60,12 +61,19 @@ Khung chat chính đóng vai trò **0. Tổng Điều Phối (Orchestrator & App
 
 ### Lệnh Bắt Buộc Khi Cập Nhật Lịch Trình / Kho Link / Checklist
 Để **không bao giờ ghi đè làm mất dữ liệu hoặc ảnh** mà 2 vợ chồng vừa thêm trên Samsung / iPhone:
-1. **Bước 1 (Pull từ Firebase về trước)**:
+
+#### A. Khi làm bản nháp Demo Local (Mặc định)
+1. **Bước 1 (Pull từ Firebase về trước nếu chưa có base mới)**:
    `powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action pull`
 2. **Bước 2 (Merge dữ liệu đã duyệt vào `data/trip-data.json`)**: Giữ nguyên mọi `images` (Base64/URL), `checklist`, và các mục khác của user.
-3. **Bước 3 (Push ngược lên Firebase + Sinh lại `js/default-data.js`)**:
+3. **Bước 3 (Build bản Demo Local — KHÔNG đẩy lên Firebase/GitHub)**:
+   `powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action build`
+   Mở `index.html` trên máy để xem bản nháp ở chế độ `🧪 CHẾ ĐỘ XEM THỬ (DEMO)`.
+
+#### B. Khi user chốt đẩy lên Online (Batch Publish)
+1. **Push ngược lên Firebase + Sinh lại `js/default-data.js`** (có kiểm tra chống ghi đè `sync-state.json`):
    `powershell -ExecutionPolicy Bypass -File scripts\firebase-sync.ps1 -Action push -UpdateDefaultJs`
-4. **Bước 4 (Commit & Push lên GitHub `main`)**:
+2. **Commit & Push lên GitHub `main`**:
    `& "C:\Program Files\Git\cmd\git.exe" add -A`
    `& "C:\Program Files\Git\cmd\git.exe" commit -m "<mô tả rõ thay đổi>"`
    `& "C:\Program Files\Git\cmd\git.exe" push origin main`
