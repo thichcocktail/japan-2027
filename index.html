@@ -597,20 +597,27 @@
         <input type="hidden" id="vault-id" />
 
         <div>
-          <label class="block text-xs text-ash uppercase tracking-wider mb-1.5">Đường dẫn URL (Google Maps, TikTok, YouTube...) *</label>
-          <input id="vault-url" type="url" required oninput="autoDetectPlatformPreview(this.value)" placeholder="https://maps.app.goo.gl/... hoặc https://www.tiktok.com/..."
-            class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold" />
-          <div id="platform-preview" class="mt-1.5 text-xs text-gold flex items-center gap-1.5">
-            <i data-lucide="globe" class="w-3.5 h-3.5"></i> <span>Tự động nhận diện nguồn link</span>
-          </div>
+          <label class="block text-xs text-gold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Link Google Maps (để dẫn đường)
+          </label>
+          <input id="vault-map-url" type="text" placeholder="https://maps.app.goo.gl/... hoặc link Google Maps"
+            class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-gold focus:outline-none focus:border-gold" />
         </div>
 
-        <div>
-          <label class="block text-xs text-gold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Link Google Maps chuẩn để dẫn đường (nếu URL trên là TikTok / YouTube)
-          </label>
-          <input id="vault-map-url" type="text" placeholder="Dán https://maps.app.goo.gl/... hoặc địa chỉ chính thức đã xác thực"
-            class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2 text-xs text-gold focus:outline-none focus:border-gold" />
+        <div class="bg-sumi/60 border border-borderDark rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs text-gold uppercase tracking-wider font-semibold flex items-center gap-1.5">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Link Review (YouTube, TikTok, Instagram...)
+            </label>
+            <button type="button" onclick="addVaultReviewLinkRow()"
+              class="px-2.5 py-1 rounded-lg bg-panel hover:bg-charcoal border border-gold/40 text-gold text-xs font-medium flex items-center gap-1 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm link
+            </button>
+          </div>
+          <div id="vault-review-links-list" class="space-y-2">
+            <!-- Dynamic review link rows -->
+          </div>
+          <p class="text-[11px] text-ash/70">Có thể thêm 1, 2, 3... link review khác nhau cho cùng 1 địa điểm. Để trống nhãn sẽ tự nhận diện nền tảng.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -25,6 +25,7 @@ Khi user gửi link (TikTok, YouTube, Instagram, Google Maps, Tabelog...), ảnh
      - **Địa chỉ chuẩn xác**: Số nhà (`Chome-Ban-Go`), Phường/Quận (`Ku`/`Shi`), Tỉnh (`Tokyo`/`Hokkaido`...), Ga tàu gần nhất + Lối ra + Số phút đi bộ.
      - **Giờ mở cửa & Ngày nghỉ định kỳ (Đặc biệt lưu ý mùa đông / Tháng 1)**: Ghi rõ giờ mở cửa và lưu ý xếp hàng / bán hết sớm (*sold out*) / bắt buộc đặt bàn trước (*reservation required*).
      - **Món đặc trưng & Tầm giá (`¥`)**: Chỉ ghi giá khi có nguồn xác thực.
+     - **Hình ảnh món đặc trưng (BẮT BUỘC đối với quán ăn / cafe / tiệm bánh)**: Phải đính kèm vài tấm hình thực tế về các món đặc trưng của quán (ưu tiên ảnh user gửi lưu tĩnh tại `images/vault/` để tiết kiệm dung lượng Firestore, hoặc URL xác thực `HTTP 200` từ trang chủ/Wikimedia — nếu chưa tìm được ảnh thật phải báo rõ cho user, tuyệt đối không gắn ảnh bừa/sai món).
 3. **Chuẩn hóa `mapUrl` chống đi lạc**:
    - Nếu user gửi trực tiếp link Google Maps thật (`maps.app.goo.gl/...` hoặc `google.com/maps/...`): Giữ nguyên 100% link đó làm `mapUrl`!
    - Nếu link gốc là TikTok / YouTube / Instagram / Web:

@@ -16,6 +16,7 @@ Mọi Agent làm việc trong dự án này **BẮT BUỘC** tuân thủ tuyệt
      - **Tên chính thức + Tên tiếng Nhật (`日本語`)** (để đối chiếu biển hiệu tại Nhật không bao giờ nhầm quán trùng tên).
      - **Địa chỉ xác thực + Ga gần nhất / Lối ra (Exit) + Thời gian đi bộ**.
      - **Link nguồn xác thực** (Website chính thức / Tabelog / Japan-Guide / Link gốc user gửi).
+     - **Hình ảnh bắt buộc đối với quán ăn**: Mọi quán ăn/tiệm bánh/cafe đưa vào **Kho Link & Điểm** bắt buộc phải kèm **vài tấm hình thực tế về các món đặc trưng của quán** (ưu tiên ảnh gốc user gửi lưu tĩnh vào `images/vault/` hoặc URL xác thực HTTP 200 từ nguồn chính thức/Wikimedia — tuyệt đối không gắn ảnh giả hay sai món).
 3. **Chuẩn hóa `mapUrl` chống đi lạc tuyệt đối**:
    - **Cấm tuyệt đối** tự bịa link rút gọn `maps.app.goo.gl/...` hoặc tự chế tọa độ GPS.
    - Chỉ điền `mapUrl` khi:
@@ -77,3 +78,19 @@ Khung chat chính đóng vai trò **0. Tổng Điều Phối (Orchestrator & App
    `& "C:\Program Files\Git\cmd\git.exe" add -A`
    `& "C:\Program Files\Git\cmd\git.exe" commit -m "<mô tả rõ thay đổi>"`
    `& "C:\Program Files\Git\cmd\git.exe" push origin main`
+
+---
+
+## 4. Chiến Lược Chọn Model Cho Subagent (Tiết Kiệm Quota Token)
+
+Theo yêu cầu của user, khi điều phối subagent qua `invoke_subagent`, **chủ động chọn mức `Model` tối thiểu đủ dùng** để tiết kiệm quota token mà vẫn giữ chất lượng & Luật Zero-Hallucination:
+
+| Mức `Model` | Khi nào sử dụng | Ví dụ task |
+| :--- | :--- | :--- |
+| **`flash_lite`** | Việc siêu nhẹ, lặp lại, bóc tách/tóm tắt văn bản đơn giản | Tóm tắt ngắn caption/link, format lại bảng, kiểm tra nhanh file nhỏ |
+| **`flash`** | Tra cứu web thực tế, kiểm chứng địa chỉ/giờ mở cửa/ảnh, tìm kiếm thông tin gọn | `vault-curator`, `research` tìm thông tin quán ăn, tra cứu 1 tuyến tàu hoặc giờ mùa đông |
+| **`pro`** / **`inherit`** | Suy luận phức tạp nhiều ràng buộc, kiến trúc code, bảo mật | `itinerary-planner` tối ưu lại lịch trình nhiều ngày, `firestore-rules-author`, sửa bug khó / refactor nhiều file |
+
+### Lưu ý giữ cache:
+- **Không đổi model ở khung chat chính giữa chừng** trong một phiên dài (tránh reset prompt cache làm tốn token hơn).
+- Chỉ dùng mức model phù hợp cho **subagent** chạy độc lập; riêng khi task nhạy cảm (bảo mật, tài chính, rules) luôn ưu tiên `pro` hoặc `inherit`.

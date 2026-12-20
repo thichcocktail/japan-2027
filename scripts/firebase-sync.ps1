@@ -24,13 +24,25 @@ $ApiKey = 'AIzaSyBzN3Y4k7mtqKQuNnVLRjWpopZ4np7l-mE'
 $ProjectId = 'nhatban2027-7c55d'
 $ChunkCharSize = 450000
 
-function Get-AnonymousIdToken {
-    $authUrl = "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$ApiKey"
-    $resp = Invoke-RestMethod -Method Post -Uri $authUrl -ContentType 'application/json; charset=utf-8' -Body '{}'
-    if (-not $resp.idToken) {
-        throw 'Failed to obtain anonymous Firebase ID token.'
+function Get-FirebaseAccessToken {
+    $cfgPath = Join-Path $env:USERPROFILE '.config\configstore\firebase-tools.json'
+    if (-not (Test-Path $cfgPath)) {
+        throw 'Chua dang nhap Firebase CLI. Chay: npx.cmd -y firebase-tools@latest login'
     }
-    return $resp.idToken
+    $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
+    $nowMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+    if (-not $cfg.tokens -or -not $cfg.tokens.access_token -or ($cfg.tokens.expires_at -and ([long]$cfg.tokens.expires_at -lt ($nowMs + 60000)))) {
+        # Trigger silent token refresh via firebase-tools CLI
+        $prevPref = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        & npx.cmd -y firebase-tools@latest projects:list --non-interactive *> $null
+        $ErrorActionPreference = $prevPref
+        $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
+    }
+    if (-not $cfg.tokens -or -not $cfg.tokens.access_token) {
+        throw 'Khong lay duoc token Firebase CLI. Vui long chay lai: npx.cmd -y firebase-tools@latest login'
+    }
+    return $cfg.tokens.access_token
 }
 
 function Get-FirestoreDocUrl([string]$DocId) {
@@ -133,7 +145,7 @@ if ($Action -eq 'build') {
     exit 0
 }
 
-$token = Get-AnonymousIdToken
+$token = Get-FirebaseAccessToken
 
 if ($Action -eq 'status') {
     $remote = Get-FullRemotePayload -Token $token -Room $RoomId

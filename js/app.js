@@ -926,10 +926,77 @@ function detectPlatform(url) {
   return 'Web';
 }
 
+function getVaultReviewLinks(item) {
+  if (!item) return [];
+  if (Array.isArray(item.reviewLinks) && item.reviewLinks.length > 0) {
+    return item.reviewLinks
+      .filter(l => l && l.url && String(l.url).trim())
+      .map(l => ({
+        url: String(l.url).trim(),
+        label: l.label ? String(l.label).trim() : '',
+        platform: l.platform || detectPlatform(l.url)
+      }));
+  }
+  if (item.url && !isGoogleMapsUrl(item.url)) {
+    return [{ url: item.url, label: '', platform: item.platform || detectPlatform(item.url) }];
+  }
+  return [];
+}
+
+function getReviewBadgeIcon(platform) {
+  if (platform === 'YouTube') return 'youtube';
+  if (platform === 'TikTok') return 'video';
+  if (platform === 'Instagram') return 'instagram';
+  return 'external-link';
+}
+
+function addVaultReviewLinkRow(linkData = { url: '', label: '' }) {
+  const list = document.getElementById('vault-review-links-list');
+  if (!list) return;
+  const row = document.createElement('div');
+  row.className = 'vault-review-row flex flex-col sm:flex-row gap-2 items-stretch sm:items-center';
+  row.innerHTML = `
+    <input type="url" class="vault-review-url flex-1 bg-charcoal border border-borderDark rounded-lg px-3 py-2 text-xs text-washi focus:outline-none focus:border-gold"
+      placeholder="https://youtube.com/... | tiktok.com/... | instagram.com/..." value="${escapeHtml(linkData.url || '')}" />
+    <div class="flex gap-2 items-center">
+      <input type="text" class="vault-review-label w-32 sm:w-28 bg-charcoal border border-borderDark rounded-lg px-2.5 py-2 text-xs text-gold focus:outline-none focus:border-gold"
+        placeholder="Nhãn (tuỳ chọn)" value="${escapeHtml(linkData.label || '')}" />
+      <button type="button" onclick="this.closest('.vault-review-row').remove()" title="Xóa link này"
+        class="p-2 rounded-lg bg-panel border border-borderDark text-ash hover:text-red-400 hover:border-red-500/40 shrink-0">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  `;
+  list.appendChild(row);
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderVaultReviewLinksInputs(links) {
+  const list = document.getElementById('vault-review-links-list');
+  if (!list) return;
+  list.innerHTML = '';
+  const initial = (links && links.length > 0) ? links : [{ url: '', label: '' }];
+  initial.forEach(l => addVaultReviewLinkRow(l));
+}
+
+function collectVaultReviewLinksInputs() {
+  const rows = document.querySelectorAll('#vault-review-links-list .vault-review-row');
+  const out = [];
+  rows.forEach(row => {
+    const url = (row.querySelector('.vault-review-url')?.value || '').trim();
+    const label = (row.querySelector('.vault-review-label')?.value || '').trim();
+    if (url) {
+      out.push({ url, label, platform: detectPlatform(url) });
+    }
+  });
+  return out;
+}
+
 function autoDetectPlatformPreview(url) {
+  const el = document.getElementById('platform-preview');
+  if (!el) return;
   const p = detectPlatform(url);
-  document.getElementById('platform-preview').innerHTML =
-    `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> <span>Nguồn nhận diện: <strong>${p}</strong></span>`;
+  el.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> <span>Nguồn nhận diện: <strong>${p}</strong></span>`;
   lucide.createIcons();
 }
 
@@ -983,6 +1050,19 @@ function renderVault() {
     const subItems = item.subItems || [];
     const hasSubItems = subItems.length > 0;
     const hasVerifiedMap = Boolean(resolveVaultMapTarget(item));
+    const reviewLinks = getVaultReviewLinks(item);
+    const reviewLinksHtml = reviewLinks.length > 0
+      ? `<div class="flex flex-wrap gap-1.5 pt-1">
+          ${reviewLinks.map((rl, idx) => {
+            const label = rl.label || (rl.platform !== 'Web' ? rl.platform : `Review ${idx + 1}`);
+            return `<a href="${escapeHtml(rl.url)}" target="_blank" rel="noopener noreferrer"
+              class="text-[11px] px-2.5 py-1 rounded-lg bg-sumi hover:bg-charcoal border border-borderDark hover:border-gold/50 text-gold flex items-center gap-1 font-medium transition-colors">
+              <i data-lucide="${getReviewBadgeIcon(rl.platform)}" class="w-3 h-3 shrink-0"></i>
+              <span class="truncate max-w-[140px]">${escapeHtml(label)}</span>
+            </a>`;
+          }).join('')}
+        </div>`
+      : '';
     const coverHtml = images.length > 0
       ? `<div class="relative h-40 w-full overflow-hidden rounded-xl border border-borderDark bg-sumi cursor-pointer group" onclick="${hasSubItems ? `openVaultDetailModal('${item.id}')` : `openLightbox('vault', '${item.id}', 0)`}">
           <img src="${escapeHtml(images[0])}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/600x400/1E1D1B/D4AF37?text=Nhat+Ban'"
@@ -1024,15 +1104,18 @@ function renderVault() {
           <div class="flex flex-wrap gap-1.5">
             ${(item.tags || []).map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-sumi border border-borderDark text-gold">${escapeHtml(t)}</span>`).join('')}
           </div>
+          ${reviewLinksHtml}
         </div>
 
         <div class="pt-3 border-t border-borderDark flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
-              class="text-xs text-gold hover:underline flex items-center gap-1 font-medium">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở Link
-            </a>
             ${navBtnHtml}
+            ${reviewLinks.length === 0 && item.url ? `
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                class="text-xs text-gold hover:underline flex items-center gap-1 font-medium">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở Link
+              </a>
+            ` : ''}
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="openPushModal('${item.id}')"
@@ -1117,12 +1200,20 @@ function openVaultDetailModal(vaultId) {
           </div>
         ` : ''}
         <p class="text-xs text-ash leading-relaxed">${escapeHtml(sub.desc || '')}</p>
-        ${sub.sourceUrl ? `
-          <div class="pt-1">
-            <a href="${escapeHtml(sub.sourceUrl)}" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-[11px] text-gold hover:underline">
-              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Xem đoạn video món này
-            </a>
+        ${(sub.mapUrl || sub.sourceUrl) ? `
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            ${sub.mapUrl ? `
+              <a href="${escapeHtml(sub.mapUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-velvet/40 hover:bg-velvet border border-gold/40 text-washi font-medium transition-colors">
+                <i data-lucide="navigation" class="w-3 h-3 text-gold"></i> Chỉ đường (Google Maps)
+              </a>
+            ` : ''}
+            ${sub.sourceUrl && /youtube\.com|youtu\.be|tiktok\.com|instagram\.com/i.test(sub.sourceUrl) ? `
+              <a href="${escapeHtml(sub.sourceUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-[11px] text-gold hover:underline">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Xem video
+              </a>
+            ` : ''}
           </div>
         ` : ''}
       </div>
@@ -1757,13 +1848,12 @@ function openVaultModal(vaultId = null) {
   const item = vaultId ? (appData.vault || []).find(v => v.id === vaultId) : null;
   document.getElementById('vault-modal-title').textContent = item ? 'Chỉnh Sửa Địa Điểm / Link' : 'Lưu Link / Địa Điểm Tham Khảo';
   document.getElementById('vault-id').value = item ? item.id : '';
-  document.getElementById('vault-url').value = item ? item.url : '';
-  document.getElementById('vault-map-url').value = item ? (item.mapUrl || '') : '';
+  document.getElementById('vault-map-url').value = item ? (item.mapUrl || (isGoogleMapsUrl(item.url) ? item.url : '')) : '';
   document.getElementById('vault-title').value = item ? item.title : '';
   document.getElementById('vault-region').value = item ? (item.region || 'Tokyo') : 'Tokyo';
   document.getElementById('vault-tags').value = item ? (item.tags || []).join(', ') : '';
   document.getElementById('vault-notes').value = item ? (item.notes || '') : '';
-  autoDetectPlatformPreview(item ? item.url : '');
+  renderVaultReviewLinksInputs(getVaultReviewLinks(item));
 
   tempModalImages.vault = item && item.images ? [...item.images] : [];
   renderModalImagePreviews('vault');
@@ -1780,13 +1870,19 @@ function saveVaultItem(e) {
   e.preventDefault();
   const id = document.getElementById('vault-id').value;
   const existing = id ? (appData.vault || []).find(v => v.id === id) : null;
-  const url = document.getElementById('vault-url').value.trim();
   const explicitMapUrl = document.getElementById('vault-map-url').value.trim();
+  const reviewLinks = collectVaultReviewLinksInputs();
+  if (!explicitMapUrl && reviewLinks.length === 0) {
+    showToast('Vui lòng nhập ít nhất 1 link Google Maps hoặc 1 link Review!');
+    return;
+  }
+  const primaryUrl = reviewLinks.length > 0 ? reviewLinks[0].url : explicitMapUrl;
   const payload = {
     id: id || 'v-' + Date.now(),
-    url,
-    mapUrl: explicitMapUrl || (isGoogleMapsUrl(url) ? url : ''),
-    platform: detectPlatform(url),
+    url: primaryUrl,
+    mapUrl: explicitMapUrl,
+    reviewLinks,
+    platform: reviewLinks.length > 0 ? reviewLinks[0].platform : detectPlatform(explicitMapUrl),
     title: document.getElementById('vault-title').value.trim(),
     region: document.getElementById('vault-region').value,
     tags: parseTags(document.getElementById('vault-tags').value),
