@@ -7,7 +7,7 @@ const IS_DEMO = location.protocol === 'file:'
 const STORAGE_KEY = IS_DEMO ? 'japan_winter_2027_trip_demo' : 'japan_winter_2027_trip_v1';
 const CLOUD_CONFIG_KEY = 'japan_winter_2027_cloud_cfg';
 const DEFAULT_ROOM_ID = 'nha-minh-2027';
-const CHUNK_CHAR_SIZE = 450000;
+const CHUNK_CHAR_SIZE = 350000;
 const ALLOWED_EMAILS = ['duynguyen3491@gmail.com', 'vynguyen1901@gmail.com'];
 let authInstance = null;
 let googleProviderInstance = null;

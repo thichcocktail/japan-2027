@@ -13,16 +13,16 @@ rules_version = '2';
 // Document Type 1 — Root Room Document
 //   Document ID: ^[a-zA-Z0-9_-]{1,64}$ (excluding *__c<digits>), e.g. 'nha-minh-2027'
 //   Fields:
-//     - payload: string (required, 1..500000 chars) - JSON string chunk 0 (CHUNK_CHAR_SIZE = 450000)
-//     - chunkCount: int (required, 1..50) - total number of chunks including root chunk 0
-//     - updatedAt: int (required, > 0) - client epoch timestamp in milliseconds
+//     - payload: string (required, 1..950000) - JSON string chunk 0 (client CHUNK_CHAR_SIZE = 350000; sized below 1 MiB limit)
+//     - chunkCount: number (int or float, required, 1..100) - total number of chunks including root chunk 0
+//     - updatedAt: number (int or float, required, > 0) - client epoch timestamp in milliseconds
 //
 // Document Type 2 — Overflow Chunk Document
 //   Document ID: ^[a-zA-Z0-9_-]{1,64}__c[1-9][0-9]*$, e.g. 'nha-minh-2027__c1', 'nha-minh-2027__c2'
 //   Fields:
-//     - chunk: string (required, 1..500000 chars) - JSON string overflow chunk N
-//     - chunkIndex: int (required, 1..50) - 1-based overflow chunk index
-//     - updatedAt: int (required, > 0) - client epoch timestamp in milliseconds
+//     - chunk: string (required, 1..950000) - JSON string overflow chunk N
+//     - chunkIndex: number (int or float, required, 1..100) - 1-based overflow chunk index
+//     - updatedAt: number (int or float, required, > 0) - client epoch timestamp in milliseconds
 //
 // Note on scripts/firebase-sync.ps1:
 //   Uses Google OAuth/Admin REST access token, which bypasses Security Rules;
@@ -50,7 +50,7 @@ service cloud.firestore {
              request.auth.token.email_verified == true &&
              'email' in request.auth.token &&
              request.auth.token.email is string &&
-             request.auth.token.email in [
+             request.auth.token.email.lower() in [
                'duynguyen3491@gmail.com',
                'vynguyen1901@gmail.com'
              ];
@@ -73,10 +73,18 @@ service cloud.firestore {
              request.resource.data[field].size() <= maxLen;
     }
 
-    // Validate positive integer field (e.g. epoch ms timestamp)
-    function isPositiveInt(field) {
-      return request.resource.data[field] is int &&
+    // Validate positive number field (int or float, e.g. epoch ms timestamp)
+    function isPositiveNumber(field) {
+      return (request.resource.data[field] is int ||
+              request.resource.data[field] is float) &&
              request.resource.data[field] > 0;
+    }
+
+    // Validate bounded number field (int or float, e.g. chunk count/index)
+    function isBoundedNumber(val, minVal, maxVal) {
+      return (val is int || val is float) &&
+             val >= minVal &&
+             val <= maxVal;
     }
 
     // Distinguish root room document IDs from overflow chunk document IDs
@@ -96,17 +104,17 @@ service cloud.firestore {
     function isValidRootTripDoc(data) {
       return hasOnlyAllowedFields(['payload', 'chunkCount', 'updatedAt']) &&
              hasRequiredFields(['payload', 'chunkCount', 'updatedAt']) &&
-             validStringLength('payload', 1, 500000) &&
-             data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 50 &&
-             isPositiveInt('updatedAt');
+             validStringLength('payload', 1, 950000) &&
+             isBoundedNumber(data.chunkCount, 1, 100) &&
+             isPositiveNumber('updatedAt');
     }
 
     function isValidChunkTripDoc(data) {
       return hasOnlyAllowedFields(['chunk', 'chunkIndex', 'updatedAt']) &&
              hasRequiredFields(['chunk', 'chunkIndex', 'updatedAt']) &&
-             validStringLength('chunk', 1, 500000) &&
-             data.chunkIndex is int && data.chunkIndex >= 1 && data.chunkIndex <= 50 &&
-             isPositiveInt('updatedAt');
+             validStringLength('chunk', 1, 950000) &&
+             isBoundedNumber(data.chunkIndex, 1, 100) &&
+             isPositiveNumber('updatedAt');
     }
 
     // ===============================================================
