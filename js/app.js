@@ -605,6 +605,12 @@ function selectDay(idx) {
   renderItinerary();
 }
 
+function autoResizeTextarea(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(el.scrollHeight, 44) + 'px';
+}
+
 function renderItinerary() {
   renderDayPills();
   const day = appData.days[appData.selectedDayIndex];
@@ -613,10 +619,46 @@ function renderItinerary() {
   document.getElementById('current-day-badge').textContent = `Ngày ${appData.selectedDayIndex + 1}`;
   document.getElementById('day-date-input').value = day.date || '';
   document.getElementById('day-region-select').value = day.region || 'Tokyo';
-  document.getElementById('day-title-input').value = day.title || '';
-  document.getElementById('day-transit-input').value = day.transit || '';
-  document.getElementById('day-stay-input').value = day.stay || '';
+  const titleEl = document.getElementById('day-title-input');
+  const transitEl = document.getElementById('day-transit-input');
+  const stayEl = document.getElementById('day-stay-input');
+  titleEl.value = day.title || '';
+  transitEl.value = day.transit || '';
+  stayEl.value = day.stay || '';
+  autoResizeTextarea(titleEl);
+  autoResizeTextarea(transitEl);
+  autoResizeTextarea(stayEl);
   document.getElementById('day-stay-map-input').value = day.stayMapUrl || '';
+
+  const transitOptsEl = document.getElementById('day-transit-options');
+  if (transitOptsEl) {
+    const opts = day.transitOptions;
+    if (opts && (opts.fastest || opts.cheapest)) {
+      const renderOptCard = (opt, badgeText, badgeCls, borderCls) => {
+        if (!opt) return '';
+        return `
+          <div class="bg-sumi/70 border ${borderCls} rounded-xl p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${badgeCls}">${badgeText}</span>
+              <div class="flex items-center gap-2 text-xs">
+                ${opt.duration ? `<span class="text-washi font-semibold">⏱ ${escapeHtml(opt.duration)}</span>` : ''}
+                ${opt.price ? `<span class="text-gold font-semibold">• ${escapeHtml(opt.price)}</span>` : ''}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-washi leading-snug">${escapeHtml(opt.mode || '')}</p>
+            ${opt.note ? `<p class="text-[11px] text-ash leading-relaxed">${escapeHtml(opt.note)}</p>` : ''}
+          </div>
+        `;
+      };
+      transitOptsEl.innerHTML =
+        renderOptCard(opts.fastest, '⚡ Nhanh nhất', 'bg-sky-500/15 text-sky-300 border border-sky-400/30', 'border-sky-500/30') +
+        renderOptCard(opts.cheapest, '💸 Rẻ nhất', 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30', 'border-emerald-500/30');
+      transitOptsEl.classList.remove('hidden');
+    } else {
+      transitOptsEl.innerHTML = '';
+      transitOptsEl.classList.add('hidden');
+    }
+  }
 
   const stayBtn = document.getElementById('btn-navigate-stay');
   if (stayBtn) {
@@ -1000,9 +1042,54 @@ function autoDetectPlatformPreview(url) {
   lucide.createIcons();
 }
 
+const CITY_PRESETS_BY_REGION = {
+  Tokyo: ['Ginza', 'Shibuya', 'Omotesando', 'Harajuku', 'Shinjuku', 'Asakusa', 'Akihabara', 'Shibamata', 'Tsukiji', 'Yanaka', 'Nihonbashi', 'Ueno', 'Kawagoe'],
+  Hokkaido: ['Sapporo', 'Susukino', 'Otaru', 'Akanko', 'Asahikawa', 'Furano', 'Noboribetsu', 'New Chitose (CTS)'],
+  Tohoku: ['Sendai', 'Matsushima', 'Tendo Onsen', 'Ginzan Onsen', 'Nyuto Onsenkyo'],
+  'Khác': []
+};
+
+function onVaultRegionFilterChange() {
+  const citySelect = document.getElementById('vault-filter-city');
+  if (citySelect) citySelect.value = 'ALL';
+  renderVault();
+}
+
+function populateVaultCityFilter(regionFilter) {
+  const citySelect = document.getElementById('vault-filter-city');
+  if (!citySelect) return;
+  const current = citySelect.value || 'ALL';
+  const citiesSet = new Set();
+  (appData.vault || []).forEach(v => {
+    if (regionFilter !== 'ALL' && v.region !== regionFilter) return;
+    if (v.city && String(v.city).trim()) citiesSet.add(String(v.city).trim());
+  });
+  const sorted = Array.from(citiesSet).sort((a, b) => a.localeCompare(b, 'vi'));
+  citySelect.innerHTML = `<option value="ALL">${regionFilter === 'ALL' ? 'Tất cả TP/Quận' : `Tất cả ở ${escapeHtml(regionFilter)}`}</option>` +
+    sorted.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  if (sorted.includes(current)) {
+    citySelect.value = current;
+  } else {
+    citySelect.value = 'ALL';
+  }
+}
+
+function updateVaultCitySuggestions() {
+  const dl = document.getElementById('vault-city-suggestions');
+  const reg = document.getElementById('vault-region')?.value || 'Tokyo';
+  if (!dl) return;
+  const set = new Set(CITY_PRESETS_BY_REGION[reg] || []);
+  (appData.vault || []).forEach(v => {
+    if (v.region === reg && v.city && String(v.city).trim()) set.add(String(v.city).trim());
+  });
+  dl.innerHTML = Array.from(set).sort((a, b) => a.localeCompare(b, 'vi')).map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+}
+
 function renderVault() {
   const search = (document.getElementById('vault-search').value || '').toLowerCase();
   const regionFilter = document.getElementById('vault-filter-region').value;
+  populateVaultCityFilter(regionFilter);
+  const cityFilter = document.getElementById('vault-filter-city')?.value || 'ALL';
   const platformFilter = document.getElementById('vault-filter-platform').value;
 
   const allTags = new Set();
@@ -1026,10 +1113,11 @@ function renderVault() {
 
   const filtered = (appData.vault || []).filter(item => {
     if (regionFilter !== 'ALL' && item.region !== regionFilter) return false;
+    if (cityFilter !== 'ALL' && (item.city || '').trim() !== cityFilter) return false;
     if (platformFilter !== 'ALL' && item.platform !== platformFilter) return false;
     if (activeVaultTag !== 'ALL' && !(item.tags || []).includes(activeVaultTag)) return false;
     if (search) {
-      const hay = `${item.title} ${item.notes || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+      const hay = `${item.title} ${item.city || ''} ${item.notes || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
       if (!hay.includes(search)) return false;
     }
     return true;
@@ -1090,10 +1178,10 @@ function renderVault() {
           ${coverHtml}
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="px-2 py-0.5 rounded-md bg-gold/15 text-gold font-semibold">${escapeHtml(item.platform || 'Web')}</span>
-            <span class="px-2 py-0.5 rounded-md bg-sumi border border-borderDark text-ash">${escapeHtml(item.region || 'Khác')}</span>
+            <span class="px-2 py-0.5 rounded-md bg-sumi border border-borderDark text-ash">${escapeHtml(item.region || 'Khác')}${item.city ? ` • <span class="text-gold">${escapeHtml(item.city)}</span>` : ''}</span>
           </div>
           <h3 class="font-serif text-lg font-bold text-washi leading-snug ${hasSubItems ? 'hover:text-gold transition-colors' : ''}">${escapeHtml(item.title)}</h3>
-          ${item.notes ? `<p class="text-xs text-ash leading-relaxed line-clamp-3">${escapeHtml(item.notes)}</p>` : ''}
+          ${item.notes ? `<p class="text-xs text-ash leading-relaxed whitespace-pre-line break-words">${escapeHtml(item.notes)}</p>` : ''}
           ${hasSubItems ? `
             <button type="button" onclick="openVaultDetailModal('${item.id}')"
               class="w-full py-2 px-3 rounded-xl bg-sumi hover:bg-charcoal border border-gold/40 text-gold text-xs font-medium flex items-center justify-center gap-1.5 transition-colors">
@@ -1851,6 +1939,8 @@ function openVaultModal(vaultId = null) {
   document.getElementById('vault-map-url').value = item ? (item.mapUrl || (isGoogleMapsUrl(item.url) ? item.url : '')) : '';
   document.getElementById('vault-title').value = item ? item.title : '';
   document.getElementById('vault-region').value = item ? (item.region || 'Tokyo') : 'Tokyo';
+  document.getElementById('vault-city').value = item ? (item.city || '') : '';
+  updateVaultCitySuggestions();
   document.getElementById('vault-tags').value = item ? (item.tags || []).join(', ') : '';
   document.getElementById('vault-notes').value = item ? (item.notes || '') : '';
   renderVaultReviewLinksInputs(getVaultReviewLinks(item));
@@ -1885,6 +1975,7 @@ function saveVaultItem(e) {
     platform: reviewLinks.length > 0 ? reviewLinks[0].platform : detectPlatform(explicitMapUrl),
     title: document.getElementById('vault-title').value.trim(),
     region: document.getElementById('vault-region').value,
+    city: (document.getElementById('vault-city')?.value || '').trim(),
     tags: parseTags(document.getElementById('vault-tags').value),
     notes: document.getElementById('vault-notes').value.trim(),
     images: [...tempModalImages.vault],

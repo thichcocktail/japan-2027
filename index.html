@@ -39,6 +39,7 @@
     };
   </script>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/v2.css" />
 </head>
 <body class="min-h-screen flex flex-col washi-texture selection:bg-velvet selection:text-washi">
 
@@ -195,8 +196,8 @@
               </select>
             </div>
 
-            <input id="day-title-input" type="text" placeholder="Tiêu đề chặng đường (VD: Tokyo → Ginzan Onsen)" onchange="updateDayField('title', this.value)"
-              class="w-full bg-transparent font-serif text-2xl sm:text-3xl font-bold text-washi focus:outline-none border-b border-transparent focus:border-gold/50 pb-1" />
+            <textarea id="day-title-input" rows="1" placeholder="Tiêu đề chặng đường (VD: Tokyo → Ginzan Onsen)" onchange="updateDayField('title', this.value)" oninput="autoResizeTextarea(this)"
+              class="w-full bg-transparent font-serif text-2xl sm:text-3xl font-bold text-washi leading-tight resize-none overflow-hidden focus:outline-none border-b border-transparent focus:border-gold/50 pb-1 break-words"></textarea>
           </div>
 
           <div class="flex items-center gap-2 self-end lg:self-start">
@@ -218,8 +219,8 @@
             </div>
             <div class="flex-1 min-w-0">
               <label class="block text-[11px] uppercase tracking-wider text-ash font-semibold mb-1">Tuyến Tàu / Di Chuyển Công Cộng</label>
-              <input id="day-transit-input" type="text" placeholder="VD: JR Yamagata Shinkansen Tsubasa → Oishida + Bus" onchange="updateDayField('transit', this.value)"
-                class="w-full bg-transparent text-sm text-washi focus:outline-none placeholder-ash/40" />
+              <textarea id="day-transit-input" rows="2" placeholder="VD: JR Yamagata Shinkansen Tsubasa → Oishida + Bus" onchange="updateDayField('transit', this.value)" oninput="autoResizeTextarea(this)"
+                class="w-full bg-transparent text-sm text-washi leading-relaxed resize-none overflow-hidden focus:outline-none placeholder-ash/40 break-words"></textarea>
             </div>
           </div>
 
@@ -236,15 +237,20 @@
                   <span>Dẫn đường về đây</span>
                 </button>
               </div>
-              <input id="day-stay-input" type="text" placeholder="VD: Notoya Ryokan (Đã bao gồm bữa tối Kaiseki & Onsen)" onchange="updateDayField('stay', this.value)"
-                class="w-full bg-transparent text-sm text-washi focus:outline-none placeholder-ash/40" />
-              <div class="flex items-center gap-2 pt-1 border-t border-borderDark/60">
+              <textarea id="day-stay-input" rows="2" placeholder="VD: Notoya Ryokan (Đã bao gồm bữa tối Kaiseki & Onsen)" onchange="updateDayField('stay', this.value)" oninput="autoResizeTextarea(this)"
+                class="w-full bg-transparent text-sm text-washi leading-relaxed resize-none overflow-hidden focus:outline-none placeholder-ash/40 break-words"></textarea>
+              <div class="flex items-center gap-2 pt-1 border-t border-borderDark/60 min-w-0">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold shrink-0"></i>
                 <input id="day-stay-map-input" type="url" placeholder="Dán link Google Maps khách sạn/ryokan tại đây..." onchange="updateDayField('stayMapUrl', this.value)"
-                  class="w-full bg-transparent text-xs text-gold/90 focus:outline-none placeholder-ash/40" />
+                  class="w-full min-w-0 bg-transparent text-xs text-gold/90 truncate focus:outline-none placeholder-ash/40" />
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Inter-city Transit Comparison: Fastest vs Cheapest -->
+        <div id="day-transit-options" class="hidden mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Rendered dynamically when day.transitOptions is set -->
         </div>
       </div>
 
@@ -279,26 +285,33 @@
           </div>
         </div>
 
-        <!-- Search & Platform/Region Filters -->
+        <!-- Search & Platform/Region/City Filters -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
-          <div class="sm:col-span-5 relative">
+          <div class="sm:col-span-4 relative">
             <i data-lucide="search" class="w-4 h-4 text-ash absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="vault-search" type="text" oninput="renderVault()" placeholder="Tìm tên quán, địa điểm, ghi chú..."
               class="w-full bg-sumi border border-borderDark rounded-xl pl-10 pr-4 py-2.5 text-sm text-washi focus:outline-none focus:border-gold" />
           </div>
 
           <div class="sm:col-span-3">
-            <select id="vault-filter-region" onchange="renderVault()"
+            <select id="vault-filter-region" onchange="onVaultRegionFilterChange()"
               class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold">
-              <option value="ALL">Tất cả khu vực</option>
+              <option value="ALL">Tất cả vùng</option>
               <option value="Tokyo">Tokyo</option>
-              <option value="Tohoku">Tohoku (Ginzan, Sendai, Aomori...)</option>
-              <option value="Hokkaido">Hokkaido (Hakodate, Otaru, Sapporo...)</option>
+              <option value="Hokkaido">Hokkaido</option>
+              <option value="Tohoku">Tohoku</option>
               <option value="Khác">Khác</option>
             </select>
           </div>
 
-          <div class="sm:col-span-4">
+          <div class="sm:col-span-2">
+            <select id="vault-filter-city" onchange="renderVault()"
+              class="w-full bg-sumi border border-borderDark rounded-xl px-3 py-2.5 text-sm text-gold focus:outline-none focus:border-gold">
+              <option value="ALL">Tất cả TP/Quận</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-3">
             <select id="vault-filter-platform" onchange="renderVault()"
               class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold">
               <option value="ALL">Tất cả nguồn link</option>
@@ -620,20 +633,26 @@
           <p class="text-[11px] text-ash/70">Có thể thêm 1, 2, 3... link review khác nhau cho cùng 1 địa điểm. Để trống nhãn sẽ tự nhận diện nền tảng.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="sm:col-span-2">
             <label class="block text-xs text-ash uppercase tracking-wider mb-1.5">Tên địa điểm / Tiêu đề video *</label>
             <input id="vault-title" type="text" required placeholder="VD: Chợ hải sản Sankaku Otaru"
               class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-washi focus:outline-none focus:border-gold" />
           </div>
           <div>
-            <label class="block text-xs text-ash uppercase tracking-wider mb-1.5">Khu vực</label>
-            <select id="vault-region" class="w-full bg-sumi border border-borderDark rounded-xl px-3 py-2.5 text-sm text-washi focus:outline-none focus:border-gold">
+            <label class="block text-xs text-ash uppercase tracking-wider mb-1.5">Vùng</label>
+            <select id="vault-region" onchange="updateVaultCitySuggestions()" class="w-full bg-sumi border border-borderDark rounded-xl px-3 py-2.5 text-sm text-washi focus:outline-none focus:border-gold">
               <option value="Tokyo">Tokyo</option>
-              <option value="Tohoku">Tohoku</option>
               <option value="Hokkaido">Hokkaido</option>
+              <option value="Tohoku">Tohoku</option>
               <option value="Khác">Khác</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gold uppercase tracking-wider mb-1.5">Thành phố / Quận / Thị trấn</label>
+            <input id="vault-city" type="text" list="vault-city-suggestions" placeholder="VD: Sapporo, Otaru, Ginza..."
+              class="w-full bg-sumi border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-gold focus:outline-none focus:border-gold" />
+            <datalist id="vault-city-suggestions"></datalist>
           </div>
         </div>
 
@@ -1031,5 +1050,6 @@
 
   <script src="js/default-data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/v2-enhancements.js"></script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+/* ==================== V2 PRO-TRAVELER UX ENHANCEMENTS ==================== */
+.v2-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+.v2-pill-cash { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.v2-pill-cashless { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+.v2-pill-knee { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+.v2-pill-book { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+/* Floating mobile-friendly utility buttons */
+#v2-fab-group {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v2-fab {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.v2-fab:active { transform: scale(0.93); }
+
+/* Big-text Taxi / Staff Card */
+.v2-big-card {
+  font-size: 1.5rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+/* Clean offline PDF/Print stylesheet */
+@media print {
+  header nav, #demo-banner, #auth-gate, #v2-fab-group, #v2-toolkit-modal, #v2-search-modal, #v2-taxi-modal, #toast, button { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .bg-panel, .bg-charcoal, .bg-sumi { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+  .text-washi, .text-gold, .text-ash { color: #111 !important; }
+}
+
+/* Bigger comfortable tap targets for gloved hands on phones */
+@media (max-width: 640px) {
+  .tab-btn { min-height: 42px; }
+  #v2-quick-strip button { min-height: 38px; }
+  .v2-close-btn { min-width: 40px; min-height: 40px; }
+}
