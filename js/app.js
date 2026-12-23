@@ -27,7 +27,11 @@ const DEFAULT_DATA = window.DEFAULT_TRIP_DATA || {
   selectedDayIndex: 0,
   days: [],
   vault: [],
-  checklist: []
+  checklist: [],
+  expenses: [],
+  expenseCategories: [],
+  cashTopups: [],
+  expenseBudgets: { dailyJpy: 0, byCategory: {} }
 };
 
 let appData = loadData();
@@ -49,6 +53,10 @@ function loadData() {
       if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
         if (!Array.isArray(parsed.vault)) parsed.vault = [];
         if (!Array.isArray(parsed.checklist)) parsed.checklist = JSON.parse(JSON.stringify(DEFAULT_DATA.checklist || []));
+        if (!Array.isArray(parsed.expenses)) parsed.expenses = [];
+        if (!Array.isArray(parsed.expenseCategories)) parsed.expenseCategories = [];
+        if (!Array.isArray(parsed.cashTopups)) parsed.cashTopups = [];
+        if (!parsed.expenseBudgets || typeof parsed.expenseBudgets !== 'object') parsed.expenseBudgets = { dailyJpy: 0, byCategory: {} };
         return parsed;
       }
     }
@@ -70,6 +78,7 @@ function saveData(silent = false) {
   }
   updateBudgets();
   updateVaultBadge();
+  if (typeof updateExpenseBadge === 'function') updateExpenseBadge();
   if (IS_DEMO) {
     if (!silent) showToast('DEMO: thay đổi chỉ tạm trên máy này, không đồng bộ');
     return;
@@ -280,6 +289,7 @@ async function startFirestoreSyncForUser(app, configObj, roomId, isManualConnect
           renderChecklist();
           renderBudgetBreakdown();
           updateVaultBadge();
+          if (typeof renderExpensesView === 'function') renderExpensesView();
           cloudState.isApplyingRemote = false;
         }
       } catch (e) {
@@ -406,9 +416,11 @@ function showToast(msg) {
 
 // ==================== NAVIGATION & BUDGETS ====================
 function switchTab(tab) {
-  ['itinerary', 'vault', 'prep'].forEach(t => {
-    document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+  ['itinerary', 'vault', 'expenses', 'prep'].forEach(t => {
+    const view = document.getElementById(`view-${t}`);
+    if (view) view.classList.toggle('hidden', t !== tab);
     const btn = document.getElementById(`tab-${t}`);
+    if (!btn) return;
     if (t === tab) {
       btn.classList.add('bg-velvet', 'text-washi', 'shadow');
       btn.classList.remove('text-ash');
@@ -418,6 +430,7 @@ function switchTab(tab) {
     }
   });
   if (tab === 'vault') renderVault();
+  if (tab === 'expenses' && typeof renderExpensesView === 'function') renderExpensesView();
   if (tab === 'prep') {
     renderChecklist();
     renderBudgetBreakdown();
@@ -2367,6 +2380,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   renderItinerary();
   updateVaultBadge();
+  if (typeof updateExpenseBadge === 'function') updateExpenseBadge();
   lucide.createIcons();
 
   if (IS_DEMO) {

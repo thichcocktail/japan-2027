@@ -338,9 +338,15 @@
                   class="px-3 py-1.5 rounded-lg bg-velvet hover:bg-velvetHover text-washi text-xs font-semibold shrink-0">+ Giỏ</button>
               </div>
               <div id="v2-shop-list" class="space-y-1 max-h-36 overflow-y-auto empty:hidden"></div>
-              <div id="v2-shop-total" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                <span class="text-emerald-200 font-semibold">Tổng giỏ (<span id="v2-shop-jpy">¥0</span>)</span>
-                <span id="v2-shop-vnd" class="text-gold font-bold text-sm">0 ₫</span>
+              <div id="v2-shop-total" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-xl px-3 py-2 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-emerald-200 font-semibold">Tổng giỏ (<span id="v2-shop-jpy">¥0</span>)</span>
+                  <span id="v2-shop-vnd" class="text-gold font-bold text-sm">0 ₫</span>
+                </div>
+                <button type="button" onclick="v2PushCartToExpense()"
+                  class="w-full py-1.5 rounded-lg bg-gold hover:bg-goldDim text-sumi font-bold text-[11px] flex items-center justify-center gap-1">
+                  ⚡ Ghi thẳng vào tab Chi Tiêu
+                </button>
               </div>
               <div id="v2-taxfree-hint" class="hidden text-[11px] text-amber-300 text-center"></div>
             </div>
@@ -617,6 +623,32 @@
   window.v2SetTaxMode = function (mode) {
     v2TaxMode = mode;
     v2CalcVnd();
+  };
+
+  window.v2PushCartToExpense = function () {
+    const cart = loadShopCart();
+    if (!cart.length) return;
+    let sumRaw = 0;
+    const summaryParts = [];
+    cart.forEach(it => {
+      const qty = Number(it.qty || 1);
+      const raw = Number(it.jpy || 0) * qty;
+      sumRaw += raw;
+      summaryParts.push(`${it.name || 'Món'} ×${qty} (¥${Math.round(raw).toLocaleString('en-US')})`);
+    });
+    const sumAdj = Math.round(applyTaxMode(sumRaw));
+    const s = loadFxSettings();
+    const paymentLabel = s.mode === 'visa' ? 'Thẻ Visa' : s.mode === 'master' ? 'Thẻ Mastercard' : 'Tiền mặt';
+    const modal = document.getElementById('v2-tools-modal');
+    if (modal) modal.classList.add('hidden');
+    if (typeof window.prefillExpenseFromCart === 'function') {
+      window.prefillExpenseFromCart({
+        jpyAmount: sumAdj,
+        paymentLabel,
+        taxFree: v2TaxMode === 'taxfree',
+        note: summaryParts.join(', ')
+      });
+    }
   };
 
   window.v2AddShopItem = function () {

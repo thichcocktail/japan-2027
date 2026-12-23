@@ -85,20 +85,30 @@ window.DEFAULT_TRIP_DATA = {
                                             "id":  "a-201c",
                                             "slot":  "Chiều",
                                             "time":  "14:00",
+                                            "cost":  0,
                                             "title":  "Mua sắm \u0026 dạo Sweets Avenue — Tầng 2F New Chitose",
                                             "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=New+Chitose+Airport+Domestic+Terminal+2F",
-                                            "cost":  0,
                                             "tags":  [
-                                                         "Mua sắm",
-                                                         "CTS",
-                                                         "Lưu ý gối"
+                                                         "#Mua sắm",
+                                                         "#CTS",
+                                                         "#Lưu ý gối",
+                                                         "#Souvenir",
+                                                         "#ẨmThực",
+                                                         "#Shopping"
                                                      ],
-                                            "notes":  "Tầng 2F Shopping World / Sweets Avenue (mở ~08:00–20:00): Rokkatei, Royce\u0027, LeTAO, quà lưu niệm Hokkaido. Trong nhà phẳng hoàn toàn, có thang máy nối thẳng xuống ga B1F. Mẹo: đồ tươi/lạnh nên mua ít ăn liền hoặc mua lúc bay về (chuyến IJ834 ngày 17/02 giới hạn 7kg xách tay). Quên không lo thiếu tiền mặt nhưng nên giữ sẵn xu ¥100 nếu dùng tủ lạnh giữ đồ (¥400/ngày).",
+                                            "notes":  "Tầng 2F Shopping World / Sweets Avenue (mở ~08:00–20:00): Rokkatei, Royce\u0027, LeTAO, quà lưu niệm Hokkaido. Trong nhà phẳng hoàn toàn, có thang máy nối thẳng xuống ga B1F. Mẹo: đồ tươi/lạnh nên mua ít ăn liền hoặc mua lúc bay về (chuyến IJ834 ngày 17/02 giới hạn 7kg xách tay). Quên không lo thiếu tiền mặt nhưng nên giữ sẵn xu ¥100 nếu dùng tủ lạnh giữ đồ (¥400/ngày).\nTổng hợp 15 đặc sản phiên bản giới hạn chỉ bán tại sân bay New Chitose (chia làm 2 nhóm: bánh hộp để nhiệt độ phòng mang về Việt Nam và bánh tươi/lạnh thưởng thức trong ngày). Bấm vào thẻ để xem chi tiết từng món kèm hình minh họa.\nTổng hợp 15 đặc sản phiên bản giới hạn chỉ bán tại sân bay New Chitose (chia làm 2 nhóm: bánh hộp để nhiệt độ phòng mang về Việt Nam và bánh tươi/lạnh thưởng thức trong ngày). Bấm vào thẻ để xem chi tiết từng món kèm hình minh họa.",
                                             "links":  [
-                                                          "https://www.hokkaido-airports.com/en/new-chitose/"
+                                                          {
+                                                              "label":  "YouTube",
+                                                              "url":  "https://www.youtube.com/watch?v=-I3rN6a_bOs"
+                                                          },
+                                                          {
+                                                              "label":  "YouTube",
+                                                              "url":  "https://www.youtube.com/watch?v=-I3rN6a_bOs"
+                                                          }
                                                       ],
                                             "images":  [
-
+                                                           "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format\u0026fit=crop\u0026w=900\u0026q=80"
                                                        ]
                                         },
                                         {
@@ -440,8 +450,8 @@ window.DEFAULT_TRIP_DATA = {
                      "region":  "Hokkaido",
                      "title":  "Asahikawa → Sapporo \u0026 Đêm Valentine (Base 4N)",
                      "transit":  "JR Kamui/Lilac (Asahikawa → Sapporo ~1h25p, ¥5,440 all-reserved)",
-                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 1/3)",
-                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
+                     "stay":  "Rembrandt Style Sapporo (Minami 7-jo Nishi 5-1-1, Chuo-ku — Đêm 1/3) [App: Trip.com | hủy free trước 23:59 12/02]",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Rembrandt+Style+Sapporo+Minami+7-jo+Nishi+5-1-1+Chuo-ku+Sapporo+Hokkaido",
                      "transitOptions":  {
                                             "fastest":  {
                                                             "mode":  "JR Limited Express Kamui / Lilac (Asahikawa → Sapporo)",
@@ -477,6 +487,26 @@ window.DEFAULT_TRIP_DATA = {
                                                        ]
                                         },
                                         {
+                                            "id":  "a-602-hotel",
+                                            "slot":  "Chiều",
+                                            "time":  "14:00",
+                                            "title":  "Check-in Rembrandt Style Sapporo (3 đêm 14–17/02) [Trip.com]",
+                                            "mapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Rembrandt+Style+Sapporo+Minami+7-jo+Nishi+5-1-1+Chuo-ku+Sapporo+Hokkaido",
+                                            "cost":  27485,
+                                            "tags":  [
+                                                         "Đã đặt",
+                                                         "Khách sạn",
+                                                         "Trip.com"
+                                                     ],
+                                            "notes":  "Địa chỉ: 1-1 Minami 7-jo Nishi 5-chome, Chuo-ku, Sapporo (〒064-0807 北海道札幌中央区南７条西５丁目１−１). App đặt: Trip.com. Tổng: 4.672.434 ₫ (~27.485 ¥ @170₫, đã giảm 675.888 ₫). Tự động trừ thẻ ngày 11/02/2027. Hủy miễn phí trước 23:59 ngày 12/02/2027. Check-in 14:00–00:00, check-out trước 11:00 ngày 17/02. Lưu ý: sát vách quán Mỳ miso đen Menya Yukikaze (Minami 7 Nishi 4)! Thuế lưu trú Hokkaido có thể thu riêng tại KS.",
+                                            "links":  [
+
+                                                      ],
+                                            "images":  [
+
+                                                       ]
+                                        },
+                                        {
                                             "id":  "a-602",
                                             "slot":  "Tối",
                                             "time":  "18:30",
@@ -503,8 +533,8 @@ window.DEFAULT_TRIP_DATA = {
                      "region":  "Hokkaido",
                      "title":  "Sapporo khám phá: Chợ Nijo \u0026 Shiroi Koibito Park",
                      "transit":  "Subway / Đi bộ nhẹ nội đô Sapporo",
-                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 2/3)",
-                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
+                     "stay":  "Rembrandt Style Sapporo (Minami 7-jo Nishi 5-1-1, Chuo-ku — Đêm 2/3) [App: Trip.com | hủy free trước 23:59 12/02]",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Rembrandt+Style+Sapporo+Minami+7-jo+Nishi+5-1-1+Chuo-ku+Sapporo+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-701",
@@ -552,8 +582,8 @@ window.DEFAULT_TRIP_DATA = {
                      "region":  "Hokkaido",
                      "title":  "Phô mai, Bảo tàng bia \u0026 Mỳ miso đen Sapporo",
                      "transit":  "Subway / Bus nội đô Sapporo (bỏ Snowmobile, toàn bộ êm đầu gối)",
-                     "stay":  "Khách sạn khu Sapporo Station / Odori (Đêm 3/3)",
-                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Sapporo+Station+Hokkaido",
+                     "stay":  "Rembrandt Style Sapporo (Minami 7-jo Nishi 5-1-1, Chuo-ku — Đêm 3/3) [App: Trip.com | hủy free trước 23:59 12/02]",
+                     "stayMapUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Rembrandt+Style+Sapporo+Minami+7-jo+Nishi+5-1-1+Chuo-ku+Sapporo+Hokkaido",
                      "activities":  [
                                         {
                                             "id":  "a-801",
