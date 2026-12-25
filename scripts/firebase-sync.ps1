@@ -135,12 +135,21 @@ function Save-SyncState([string]$UpdatedAt) {
     [System.IO.File]::WriteAllText($StateFile, $state, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+function ConvertFrom-LargeJson {
+    param([Parameter(Mandatory = $true)][string]$JsonText)
+    Add-Type -AssemblyName System.Web.Extensions
+    $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    $ser.MaxJsonLength = [int]::MaxValue
+    $ser.RecursionLimit = 100
+    return $ser.DeserializeObject($JsonText)
+}
+
 # 'build' = offline: only regenerate js/default-data.js from the local data file (for local demo preview)
 if ($Action -eq 'build') {
     if (-not (Test-Path $DataFile)) { throw "Data file not found: $DataFile" }
-    $localObj = [System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $localObj = ConvertFrom-LargeJson ([System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8))
     Test-TripDataSchema -Obj $localObj
-    Write-DefaultDataJs -JsonText ($localObj | ConvertTo-Json -Depth 20)
+    Write-DefaultDataJs -JsonText ([System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8))
     Write-Output "Built $DefaultJsFile from $DataFile (local only, nothing pushed)."
     exit 0
 }
@@ -152,21 +161,21 @@ if ($Action -eq 'status') {
     if ($null -eq $remote) {
         Write-Output "REMOTE ($RoomId): Not initialized yet."
     } else {
-        $remoteObj = $remote.payload | ConvertFrom-Json
+        $remoteObj = ConvertFrom-LargeJson $remote.payload
         $remoteActCount = 0
-        foreach ($d in $remoteObj.days) { $remoteActCount += (Count-JsonArray $d.activities) }
+        foreach ($d in $remoteObj['days']) { $remoteActCount += (Count-JsonArray $d['activities']) }
         $byteLen = [System.Text.Encoding]::UTF8.GetByteCount($remote.payload)
         Write-Output ("REMOTE ({0}): days={1} | activities={2} | vault={3} | checklist={4} | chunks={5} | size={6}KB | updatedAt={7}" -f `
-            $RoomId, (Count-JsonArray $remoteObj.days), $remoteActCount, (Count-JsonArray $remoteObj.vault), (Count-JsonArray $remoteObj.checklist), $remote.chunkCount, [math]::Round($byteLen / 1024, 1), $remote.updatedAt)
+            $RoomId, (Count-JsonArray $remoteObj['days']), $remoteActCount, (Count-JsonArray $remoteObj['vault']), (Count-JsonArray $remoteObj['checklist']), $remote.chunkCount, [math]::Round($byteLen / 1024, 1), $remote.updatedAt)
     }
 
     if (Test-Path $DataFile) {
         $localRaw = [System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8)
-        $localObj = $localRaw | ConvertFrom-Json
+        $localObj = ConvertFrom-LargeJson $localRaw
         $localActCount = 0
-        foreach ($d in $localObj.days) { $localActCount += (Count-JsonArray $d.activities) }
+        foreach ($d in $localObj['days']) { $localActCount += (Count-JsonArray $d['activities']) }
         Write-Output ("LOCAL  (file): days={0} | activities={1} | vault={2} | checklist={3}" -f `
-            (Count-JsonArray $localObj.days), $localActCount, (Count-JsonArray $localObj.vault), (Count-JsonArray $localObj.checklist))
+            (Count-JsonArray $localObj['days']), $localActCount, (Count-JsonArray $localObj['vault']), (Count-JsonArray $localObj['checklist']))
     } else {
         Write-Output "LOCAL  (file): $DataFile does not exist yet."
     }
@@ -180,7 +189,7 @@ if ($Action -eq 'pull') {
         exit 1
     }
 
-    $parsed = $remote.payload | ConvertFrom-Json
+    $parsed = ConvertFrom-LargeJson $remote.payload
     Test-TripDataSchema -Obj $parsed
 
     if (Test-Path $DataFile) {
@@ -216,7 +225,7 @@ if ($Action -eq 'push') {
     }
 
     $localRaw = [System.IO.File]::ReadAllText($DataFile, [System.Text.Encoding]::UTF8)
-    $localObj = $localRaw | ConvertFrom-Json
+    $localObj = ConvertFrom-LargeJson $localRaw
     Test-TripDataSchema -Obj $localObj
 
     $remote = Get-FullRemotePayload -Token $token -Room $RoomId

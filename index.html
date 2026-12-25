@@ -835,8 +835,9 @@
           </div>
           <select id="act-vault-picker" onchange="attachFromVaultPicker(this.value)"
             class="w-full bg-charcoal border border-borderDark rounded-lg px-3 py-2 text-xs text-washi focus:outline-none focus:border-gold">
-            <option value="">-- Chọn một địa điểm/video từ Kho Link để điền tự động --</option>
+            <option value="">-- Chọn thêm địa điểm từ Kho Link (có thể chọn nhiều) --</option>
           </select>
+          <div id="act-selected-vaults" class="flex flex-wrap gap-1.5 pt-1 empty:hidden"></div>
         </div>
 
         <!-- Attached Links List inside Activity -->
@@ -1145,8 +1146,10 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div id="vdetail-gallery" class="hidden"></div>
         <p id="vdetail-notes" class="text-sm text-ash leading-relaxed whitespace-pre-line"></p>
         <div id="vdetail-tags" class="flex flex-wrap gap-1.5"></div>
+        <div id="vdetail-review-links" class="hidden flex flex-wrap gap-2"></div>
         <div id="vdetail-subitems" class="space-y-3">
           <!-- Sub-items list rendered here -->
         </div>

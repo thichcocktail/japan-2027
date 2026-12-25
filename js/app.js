@@ -38,6 +38,7 @@ let appData = loadData();
 let activeVaultTag = 'ALL';
 let pushingVaultItemId = null;
 let tempModalImages = { act: [], vault: [] };
+let tempActVaultIds = [];
 let lightboxState = { images: [], index: 0, title: '' };
 let cloudState = { active: false, db: null, unsub: null, roomId: '', isApplyingRemote: false };
 
@@ -764,18 +765,108 @@ function renderActivityCard(act) {
         <span class="hidden sm:inline">Gắn Maps</span>
       </button>`;
 
+function findLinkedVaultItems(act) {
+  if (!act || !Array.isArray(appData.vault)) return [];
+  const results = [];
+  const seen = new Set();
+  const pushById = (id) => {
+    if (!id || seen.has(id)) return;
+    const found = appData.vault.find(v => v.id === id);
+    if (found) { seen.add(found.id); results.push(found); }
+  };
+  if (Array.isArray(act.vaultIds)) act.vaultIds.forEach(pushById);
+  if (act.vaultId) pushById(act.vaultId);
+  if (results.length === 0) {
+    const actMap = (act.mapUrl || '').trim();
+    if (actMap) {
+      const byMap = appData.vault.find(v => (v.mapUrl || '').trim() === actMap || (v.url || '').trim() === actMap);
+      if (byMap) pushById(byMap.id);
+    }
+  }
+  return results;
+}
+
+  const linkedItems = findLinkedVaultItems(act);
+  const isMultiPlace = linkedItems.length >= 2;
+  const singleVault = linkedItems.length === 1 ? linkedItems[0] : null;
+  const cardOpenAttr = singleVault
+    ? `onclick="if(!event.target.closest('button,a')) openVaultDetailModal('${singleVault.id}')"`
+    : '';
+  const cardCursorCls = singleVault ? 'cursor-pointer hover:border-gold/70' : 'hover:border-gold/40';
+  const detailBtnHtml = singleVault
+    ? `<button type="button" onclick="openVaultDetailModal('${singleVault.id}')"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-[11px] font-semibold transition-colors">
+        <i data-lucide="info" class="w-3 h-3"></i>
+        Xem chi tiết${(singleVault.images || []).length ? ` & ${singleVault.images.length} ảnh` : ''}
+      </button>`
+    : '';
+  const headerNavHtml = isMultiPlace
+    ? `<span class="px-2 py-1 rounded-lg bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold flex items-center gap-1">
+        <i data-lucide="map-pinned" class="w-3 h-3"></i>
+        ${linkedItems.length} điểm
+      </span>`
+    : navBtnHtml;
+
+  const multiPlacesHtml = isMultiPlace
+    ? `<div class="space-y-2.5 pt-2.5 border-t border-borderDark/70">
+        <div class="text-[11px] uppercase tracking-wider text-gold font-semibold flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          Danh sách địa điểm (${linkedItems.length}) — bấm để xem chi tiết & phóng to ảnh
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${linkedItems.map(v => {
+            const thumb = (v.images && v.images[0]) ? v.images[0] : '';
+            const extraImgs = (v.images && v.images.length > 1) ? v.images.length - 1 : 0;
+            const vMap = (typeof resolveVaultMapTarget === 'function' ? resolveVaultMapTarget(v) : (v.mapUrl || v.url || ''));
+            const subMeta = [v.city, v.region].filter(Boolean).join(' • ');
+            return `
+              <div onclick="if(!event.target.closest('a,button')) openVaultDetailModal('${v.id}')"
+                class="flex flex-col overflow-hidden rounded-xl bg-sumi/90 border border-borderDark hover:border-gold/70 cursor-pointer transition-all group">
+                ${thumb
+                  ? `<div class="relative w-full aspect-[4/3] bg-charcoal overflow-hidden">
+                      <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" onerror="this.src='https://placehold.co/600x450/1E1D1B/D4AF37?text=Japan+2027'"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      ${extraImgs > 0 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-washi text-[10px] font-medium">+${extraImgs} ảnh</span>` : ''}
+                    </div>`
+                  : `<div class="w-full aspect-[4/3] bg-charcoal flex items-center justify-center text-gold/70"><i data-lucide="image" class="w-6 h-6"></i></div>`
+                }
+                <div class="p-3 flex flex-col flex-1 justify-between gap-2">
+                  <div>
+                    <div class="text-xs sm:text-sm font-semibold text-washi leading-snug break-words">${escapeHtml(v.title)}</div>
+                    ${subMeta ? `<div class="text-[11px] text-ash mt-0.5">${escapeHtml(subMeta)}</div>` : ''}
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderDark/60">
+                    <span class="text-[11px] text-gold font-medium">Xem chi tiết</span>
+                    ${vMap
+                      ? `<a href="${escapeHtml(vMap)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                          class="shrink-0 px-2.5 py-1 rounded-lg bg-velvet/80 hover:bg-velvet border border-gold/40 text-washi text-[11px] font-medium flex items-center gap-1 transition-colors"
+                          title="Dẫn đường tới điểm này">
+                          <i data-lucide="navigation" class="w-3 h-3 text-gold"></i>
+                          <span>Dẫn đường</span>
+                        </a>`
+                      : ''
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>`
+    : '';
+
   return `
-    <div class="bg-panel border border-borderDark hover:border-gold/40 rounded-xl p-4 space-y-2.5 transition-all">
+    <div ${cardOpenAttr} class="bg-panel border border-borderDark ${cardCursorCls} rounded-xl p-4 space-y-2.5 transition-all">
       <div class="flex items-start justify-between gap-2">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             ${act.time ? `<span class="px-2 py-0.5 rounded bg-velvet/40 text-gold font-medium">${escapeHtml(act.time)}</span>` : ''}
             ${Number(act.cost) > 0 ? `<span class="text-gold font-semibold">¥${Number(act.cost).toLocaleString('en-US')}</span>` : ''}
           </div>
-          <h4 class="font-semibold text-sm sm:text-base text-washi leading-snug">${escapeHtml(act.title)}</h4>
+          <h4 class="font-semibold text-sm sm:text-base text-washi leading-snug ${singleVault ? 'underline decoration-gold/30 underline-offset-4' : ''}">${escapeHtml(act.title)}</h4>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          ${navBtnHtml}
+          ${headerNavHtml}
           <button onclick="openActivityModal('${act.id}')" title="Sửa" class="p-1.5 rounded-lg text-ash hover:text-gold hover:bg-sumi">
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
           </button>
@@ -786,8 +877,9 @@ function renderActivityCard(act) {
       </div>
 
       ${act.notes ? `<p class="text-xs text-ash leading-relaxed whitespace-pre-line">${escapeHtml(act.notes)}</p>` : ''}
+      ${multiPlacesHtml}
       ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
-      ${linksHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${linksHtml}</div>` : ''}
+      ${(linksHtml || detailBtnHtml) ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${detailBtnHtml}${linksHtml}</div>` : ''}
       ${imagesHtml}
     </div>
   `;
@@ -855,8 +947,11 @@ function openActivityModal(actId = null, defaultSlot = 'Sáng') {
   document.getElementById('act-notes').value = act ? (act.notes || '') : '';
 
   const picker = document.getElementById('act-vault-picker');
-  picker.innerHTML = `<option value="">-- Chọn một địa điểm/video từ Kho Link để điền tự động --</option>` +
-    (appData.vault || []).map(v => `<option value="${v.id}">[${v.region}] ${escapeHtml(v.title)}</option>`).join('');
+  picker.innerHTML = `<option value="">-- Chọn thêm địa điểm từ Kho Link (có thể chọn nhiều) --</option>` +
+    (appData.vault || []).map(v => `<option value="${v.id}">[${v.region}${v.city ? ' • ' + v.city : ''}] ${escapeHtml(v.title)}</option>`).join('');
+
+  tempActVaultIds = act ? findLinkedVaultItems(act).map(v => v.id) : [];
+  renderSelectedActVaults();
 
   const linksContainer = document.getElementById('act-links-container');
   linksContainer.innerHTML = '';
@@ -892,34 +987,52 @@ function addActivityLinkRow(label = '', url = '') {
   lucide.createIcons();
 }
 
+function renderSelectedActVaults() {
+  const wrap = document.getElementById('act-selected-vaults');
+  if (!wrap) return;
+  if (!tempActVaultIds.length) {
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = tempActVaultIds.map(id => {
+    const v = (appData.vault || []).find(x => x.id === id);
+    if (!v) return '';
+    return `
+      <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-gold/15 border border-gold/40 text-gold text-[11px]">
+        <span class="max-w-[200px] truncate">${escapeHtml(v.title)}</span>
+        <button type="button" onclick="removeActVaultId('${id}')" class="hover:text-red-400">✕</button>
+      </span>
+    `;
+  }).join('');
+}
+
+function removeActVaultId(id) {
+  tempActVaultIds = tempActVaultIds.filter(x => x !== id);
+  renderSelectedActVaults();
+}
+
 function attachFromVaultPicker(vaultId) {
   if (!vaultId) return;
   const item = (appData.vault || []).find(v => v.id === vaultId);
   if (!item) return;
+  if (!tempActVaultIds.includes(vaultId)) {
+    tempActVaultIds.push(vaultId);
+    renderSelectedActVaults();
+  }
+  const picker = document.getElementById('act-vault-picker');
+  if (picker) picker.value = '';
   if (!document.getElementById('act-title').value) {
     document.getElementById('act-title').value = item.title;
   }
   const verifiedMap = resolveVaultMapTarget(item);
-  if (verifiedMap && !document.getElementById('act-map-url').value) {
+  if (verifiedMap && tempActVaultIds.length === 1 && !document.getElementById('act-map-url').value) {
     document.getElementById('act-map-url').value = verifiedMap;
   }
-  if (item.tags && item.tags.length) {
-    const cur = parseTags(document.getElementById('act-tags').value);
-    const merged = Array.from(new Set([...cur, ...item.tags]));
-    document.getElementById('act-tags').value = merged.join(', ');
-  }
-  if (item.notes) {
-    const curNote = document.getElementById('act-notes').value;
-    document.getElementById('act-notes').value = curNote ? `${curNote}\n${item.notes}` : item.notes;
-  }
-  if (item.url) {
-    addActivityLinkRow(item.platform || 'Link', item.url);
-  }
-  if (item.images && item.images.length) {
+  if (tempModalImages.act.length === 0 && item.images && item.images.length && tempActVaultIds.length === 1) {
     tempModalImages.act = Array.from(new Set([...tempModalImages.act, ...item.images]));
     renderModalImagePreviews('act');
   }
-  showToast('Đã điền thông tin từ Kho Link');
+  showToast(`Đã gắn: ${item.title} (${tempActVaultIds.length} điểm)`);
 }
 
 function saveActivity(e) {
@@ -943,7 +1056,9 @@ function saveActivity(e) {
     tags: parseTags(document.getElementById('act-tags').value),
     notes: document.getElementById('act-notes').value.trim(),
     links,
-    images: [...tempModalImages.act]
+    images: [...tempModalImages.act],
+    vaultIds: [...tempActVaultIds],
+    ...(tempActVaultIds.length === 1 ? { vaultId: tempActVaultIds[0] } : {})
   };
 
   if (!day.activities) day.activities = [];
@@ -1249,6 +1364,55 @@ function openVaultDetailModal(vaultId) {
   document.getElementById('vdetail-tags').innerHTML = (item.tags || [])
     .map(t => `<span class="text-xs px-2.5 py-0.5 rounded-md bg-sumi border border-borderDark text-gold">${escapeHtml(t)}</span>`)
     .join('');
+
+  // Render full photo gallery for item.images[] (clickable to open fullscreen Lightbox!)
+  const galleryEl = document.getElementById('vdetail-gallery');
+  if (galleryEl) {
+    const imgs = item.images || [];
+    if (imgs.length === 1) {
+      galleryEl.className = 'w-full';
+      galleryEl.innerHTML = `
+        <div class="relative rounded-2xl overflow-hidden border border-borderDark bg-sumi cursor-zoom-in group"
+          onclick="openLightbox('vault', '${item.id}', 0)">
+          <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(item.title)}"
+            onerror="this.src='https://placehold.co/800x500/1E1D1B/D4AF37?text=Japan+2027'"
+            class="w-full max-h-[380px] object-contain mx-auto bg-charcoal" />
+          <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-black/75 text-washi text-[11px] font-medium flex items-center gap-1">
+            <i data-lucide="maximize-2" class="w-3 h-3 text-gold"></i> Phóng to
+          </span>
+        </div>`;
+    } else if (imgs.length >= 2) {
+      galleryEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+      galleryEl.innerHTML = imgs.map((src, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-borderDark bg-charcoal aspect-[4/3] cursor-zoom-in group"
+          onclick="openLightbox('vault', '${item.id}', ${i})">
+          <img src="${escapeHtml(src)}" alt="${escapeHtml(item.title)} ${i + 1}"
+            onerror="this.src='https://placehold.co/600x450/1E1D1B/D4AF37?text=Japan+2027'"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-washi text-[10px]">${i + 1}/${imgs.length}</span>
+        </div>`).join('');
+    } else {
+      galleryEl.className = 'hidden';
+      galleryEl.innerHTML = '';
+    }
+  }
+
+  // Render review / official / booking links inside detail modal
+  const reviewWrap = document.getElementById('vdetail-review-links');
+  if (reviewWrap) {
+    const rLinks = typeof getVaultReviewLinks === 'function' ? getVaultReviewLinks(item) : (item.reviewLinks || []);
+    if (rLinks.length > 0) {
+      reviewWrap.className = 'flex flex-wrap gap-2';
+      reviewWrap.innerHTML = rLinks.map(l => `
+        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sumi hover:bg-charcoal border border-gold/40 text-gold text-xs font-medium transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> ${escapeHtml(l.label || 'Xem thêm')}
+        </a>`).join('');
+    } else {
+      reviewWrap.className = 'hidden';
+      reviewWrap.innerHTML = '';
+    }
+  }
 
   const subItems = item.subItems || [];
   document.getElementById('vdetail-subitems').innerHTML = subItems.map((sub, subIdx) => `

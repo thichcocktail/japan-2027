@@ -42,7 +42,8 @@ Khung chat chính đóng vai trò **0. Tổng Điều Phối (Orchestrator & App
 | **0. Tổng Điều Phối** | Main Chat (`AGENTS.md`) | Router & Cổng Duyệt | Nhận yêu cầu từ user → Gọi đúng chuyên gia → Trình phương án đã xác thực → **Chờ user gật đầu (`ok` / `chốt`)** rồi mới kích hoạt `code-publisher`. |
 | **1. Chuyên Gia Lịch Trình** | `itinerary-planner` | **Read-Only + Web Search** | Tư vấn, sắp xếp và tối ưu lịch trình 14 ngày mùa tuyết (giờ tàu Shinkansen/JR, dự phòng trễ tàu do tuyết, giờ mặt trời lặn sớm ~16:15, hạn chót check-in ăn Kaiseki tại Ryokan, gửi hành lý Takkyubin). |
 | **2. Chuyên Gia Kho Link** | `vault-curator` | **Read-Only + Web/Video/Maps** | Nhận link TikTok, YouTube, Instagram, Tabelog, Google Maps, ảnh hoặc tên quán → Bóc tách & đối chiếu thực tế trên web → Tạo bản nháp thẻ Kho Link (kèm `subItems` nếu video nhiều món) + `mapUrl` chuẩn. |
-| **3. Kỹ Sư Code & Publish** | `code-publisher` | **Local Demo First + Batch Publish** | Pull dữ liệu sống từ Firebase (nếu cần) → Merge dữ liệu đã duyệt hoặc code tính năng/giao diện web **trên máy local trước** → Chạy `-Action build` để user xem Demo (`index.html` ở chế độ `DEMO`). **Chỉ** push Firebase & GitHub `main` khi user ra lệnh publish. |
+| **3. Kỹ Sư Code** | `code-publisher` | **Local Demo First** | Merge dữ liệu đã duyệt hoặc code tính năng/giao diện web **trên máy local trước** → Chạy `firebase-sync.ps1 -Action build` để user xem Demo (`index.html` ở chế độ `DEMO`). |
+| **4. Thợ Publish (Tay chân)** | `release-runner` (`flash_lite`) | **Online Publish Only** | **Chỉ** chạy khi user ra lệnh publish: kiểm tra `status` → push Firestore + `default-data.js` → deploy Firebase Hosting → `git commit & push origin main`. Dùng model **`flash_lite`** siêu tiết kiệm quota! Nếu gặp conflict dữ liệu điện thoại thì dừng lại báo Main Chat. |
 
 ### Quy Tắc Cổng Duyệt 2 Tầng (Local Demo First & Batch Publish)
 - **Khi user hỏi ý kiến lịch trình, nhờ gợi ý, hoặc quăng link/video/địa điểm vào**: Chạy quy trình của `itinerary-planner` hoặc `vault-curator`, xuất bản nháp rõ ràng kèm nguồn xác thực và hỏi user chốt chưa. **Chưa sửa dữ liệu hay push Git ở bước này.**
@@ -87,7 +88,7 @@ Theo yêu cầu của user, khi điều phối subagent qua `invoke_subagent`, *
 
 | Mức `Model` | Khi nào sử dụng | Ví dụ task |
 | :--- | :--- | :--- |
-| **`flash_lite`** | Việc siêu nhẹ, lặp lại, bóc tách/tóm tắt văn bản đơn giản | Tóm tắt ngắn caption/link, format lại bảng, kiểm tra nhanh file nhỏ |
+| **`flash_lite`** | Việc siêu nhẹ, thuần tay chân, lặp lại | **`release-runner` (publish online)**, tóm tắt ngắn caption/link, format lại bảng, kiểm tra nhanh file nhỏ |
 | **`flash`** | Tra cứu web thực tế, kiểm chứng địa chỉ/giờ mở cửa/ảnh, tìm kiếm thông tin gọn | `vault-curator`, `research` tìm thông tin quán ăn, tra cứu 1 tuyến tàu hoặc giờ mùa đông |
 | **`pro`** / **`inherit`** | Suy luận phức tạp nhiều ràng buộc, kiến trúc code, bảo mật | `itinerary-planner` tối ưu lại lịch trình nhiều ngày, `firestore-rules-author`, sửa bug khó / refactor nhiều file |
 
