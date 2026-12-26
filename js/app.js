@@ -723,6 +723,13 @@ function renderItinerary() {
   lucide.createIcons();
 }
 
+function scrollActCarousel(id, dir) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const step = Math.max(200, Math.round(el.clientWidth * 0.78));
+  el.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+
 function renderActivityCard(act) {
   const tagsHtml = (act.tags || []).map(t =>
     `<span class="text-[11px] px-2 py-0.5 rounded-md bg-sumi border border-borderDark text-gold">${escapeHtml(t)}</span>`
@@ -739,18 +746,51 @@ function renderActivityCard(act) {
     `;
   }).join('');
 
-  const images = act.images || [];
-  const imagesHtml = images.length > 0
-    ? `<div class="grid grid-cols-3 gap-2 pt-1">
-        ${images.map((src, i) => `
-          <button type="button" onclick="openLightbox('act', '${act.id}', ${i})"
-            class="group relative aspect-video rounded-lg overflow-hidden border border-borderDark bg-sumi">
-            <img src="${escapeHtml(src)}" alt="Ảnh hoạt động" onerror="this.src='https://placehold.co/400x300/1E1D1B/D4AF37?text=Anh+Loi'"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+  const linkedItems = findLinkedVaultItems(act);
+  const isMultiPlace = linkedItems.length >= 2;
+  const singleVault = linkedItems.length === 1 ? linkedItems[0] : null;
+
+  // Inherit Vault photos automatically when the activity itself has none (keeps Firestore lean — zero Base64 duplication!)
+  const ownImages = act.images || [];
+  const inheritVaultImgs = !isMultiPlace && ownImages.length === 0 && singleVault && Array.isArray(singleVault.images) && singleVault.images.length > 0;
+  const images = inheritVaultImgs ? singleVault.images : ownImages;
+  const imgSrcType = inheritVaultImgs ? 'vault' : 'act';
+  const imgSrcId = inheritVaultImgs ? singleVault.id : act.id;
+  const carouselId = `act-carousel-${act.id}`;
+
+  const imagesHtml = images.length === 1
+    ? `<div class="pt-1">
+        <button type="button" onclick="event.stopPropagation(); openLightbox('${imgSrcType}', '${imgSrcId}', 0)"
+          class="group relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-borderDark bg-sumi block">
+          <img src="${escapeHtml(images[0])}" alt="${escapeHtml(act.title)}" onerror="this.src='https://placehold.co/600x360/1E1D1B/D4AF37?text=Japan+2027'"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-washi text-[10px]">Phóng to</span>
+        </button>
+      </div>`
+    : (images.length >= 2
+      ? `<div class="relative pt-1 group/car">
+          <div id="${carouselId}" class="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1.5" style="scrollbar-width:thin;">
+            ${images.map((src, i) => `
+              <button type="button" onclick="event.stopPropagation(); openLightbox('${imgSrcType}', '${imgSrcId}', ${i})"
+                class="relative shrink-0 w-[82%] sm:w-[76%] snap-center aspect-[16/10] rounded-xl overflow-hidden border border-borderDark bg-sumi block group">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(act.title)} ${i + 1}" onerror="this.src='https://placehold.co/600x380/1E1D1B/D4AF37?text=Japan+2027'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-washi text-[10px] font-medium">${i + 1}/${images.length}</span>
+              </button>
+            `).join('')}
+          </div>
+          <button type="button" aria-label="Ảnh trước"
+            onclick="event.stopPropagation(); scrollActCarousel('${carouselId}', -1)"
+            class="hidden sm:flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-velvet border border-gold/40 text-washi shadow transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-        `).join('')}
-       </div>`
-    : '';
+          <button type="button" aria-label="Ảnh tiếp"
+            onclick="event.stopPropagation(); scrollActCarousel('${carouselId}', 1)"
+            class="hidden sm:flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-velvet border border-gold/40 text-washi shadow transition-colors">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>`
+      : '');
 
   const hasVerifiedMap = Boolean(resolveActivityMapTarget(act));
   const navBtnHtml = hasVerifiedMap
@@ -786,9 +826,6 @@ function findLinkedVaultItems(act) {
   return results;
 }
 
-  const linkedItems = findLinkedVaultItems(act);
-  const isMultiPlace = linkedItems.length >= 2;
-  const singleVault = linkedItems.length === 1 ? linkedItems[0] : null;
   const cardOpenAttr = singleVault
     ? `onclick="if(!event.target.closest('button,a')) openVaultDetailModal('${singleVault.id}')"`
     : '';
